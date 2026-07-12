@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="BreadFactory" format=3 uid="uid://dorkgkfi55kb2"]
+
+[ext_resource type="Script" uid="uid://cga6gx4u8dvfq" path="res://scripts/bread_factory.gd" id="1_vvu0f"]
+
+[resource]
+script = ExtResource("1_vvu0f")
+metadata/_custom_type_script = "uid://cga6gx4u8dvfq"

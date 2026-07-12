@@ -8,15 +8,10 @@ var last_beat := 0.0
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	
-	var file = FileAccess.open("res://shooting_00.bccad", FileAccess.READ)
+	DirAccess.open("res://").remove("res://assets/sprites/forklifter/fork.tres")
 	
-	print(file.get_length(), " yards to the goal")
-	#print(file.get_buffer(file.get_length()))
-	print(file.get_32())
-	print(file.get_16())
-	print(file.get_16())
-	print(file.get_32())
-	
+	var factory = BreadFactory.new()
+	factory.convert_button()
 	#print(file.file_exists("shooting_00.bccad"))
 
 
