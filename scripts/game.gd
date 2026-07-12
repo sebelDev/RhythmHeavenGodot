@@ -10,7 +10,8 @@ func _ready() -> void:
 	
 	var file = FileAccess.open("res://shooting_00.bccad", FileAccess.READ)
 	
-	print(file.get_buffer(file.get_length()))
+	print(file.get_length(), " yards to the goal")
+	#print(file.get_buffer(file.get_length()))
 	print(file.get_32())
 	print(file.get_16())
 	print(file.get_16())
@@ -20,9 +21,9 @@ func _ready() -> void:
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
-	var bpm = 142.0
+	var bpm = 130.0
 	
 	# 60 seconds in a minute
 	# 142 beats in a minute

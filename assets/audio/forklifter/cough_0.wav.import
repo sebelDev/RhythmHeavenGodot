@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dy0o2j87wja6l"
-path="res://.godot/imported/cough.wav-0cb13b79ee29279b30c70ad2e20abe4e.sample"
+path="res://.godot/imported/cough_0.wav-f443f5af2fa3c8e49cd51f61da7cf619.sample"
 
 [deps]
 
-source_file="res://assets/audio/forklifter/cough.wav"
-dest_files=["res://.godot/imported/cough.wav-0cb13b79ee29279b30c70ad2e20abe4e.sample"]
+source_file="res://assets/audio/forklifter/cough_0.wav"
+dest_files=["res://.godot/imported/cough_0.wav-f443f5af2fa3c8e49cd51f61da7cf619.sample"]
 
 [params]
 

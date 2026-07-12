@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://di8e4n8k85vrs"
-path="res://.godot/imported/GROUP_KUSI_00000000.wav-e247f0513d9e5b7573972a5f6a6a003b.sample"
+path="res://.godot/imported/cough_1.wav-31775d56b35f791e734b1c194a4ff100.sample"
 
 [deps]
 
-source_file="res://assets/audio/forklifter/GROUP_KUSI_00000000.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000000.wav-e247f0513d9e5b7573972a5f6a6a003b.sample"]
+source_file="res://assets/audio/forklifter/cough_1.wav"
+dest_files=["res://.godot/imported/cough_1.wav-31775d56b35f791e734b1c194a4ff100.sample"]
 
 [params]
 

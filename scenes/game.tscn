@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfwywweo1h3bc"]
 
 [ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="AudioStream" uid="uid://dhuebyqi0kqv4" path="res://assets/audio/shootemup.wav" id="2_lnu2h"]
+[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/forklifter/KUSIZASI.wav" id="2_lbhrr"]
 [ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/forklifter/flick.wav" id="3_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://b6maiw2npph6p" path="res://icon.svg" id="4_lbhrr"]
 
@@ -12,8 +12,9 @@ font_size = 64
 script = ExtResource("1_yqjtg")
 
 [node name="Song" type="AudioStreamPlayer" parent="." unique_id=513034890]
-stream = ExtResource("2_lnu2h")
+stream = ExtResource("2_lbhrr")
 volume_db = -5.0
+autoplay = true
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1984945465]
 stream = ExtResource("3_lbhrr")
@@ -27,9 +28,11 @@ size_flags_vertical = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1858261199]
+handle_input_locally = false
 size = Vector2i(854, 480)
 size_2d_override = Vector2i(854, 480)
 size_2d_override_stretch = true
+render_target_update_mode = 4
 
 [node name="Icon" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=983901563]
 texture_filter = 1
