@@ -49,6 +49,15 @@ static func from_file(file: FileAccess) -> BRCAD:
 		var sprite = Sprite.new()
 		sprite.parts_count = file.get_16()
 		sprite.unk = file.get_16()
+		
+		for p in sprite.parts_count:
+			var part = SpritePart.new()
+			part.texture_pos = Rect2(file.get_16(), file.get_16(), file.get_16(), file.get_16())
+			part.unk = file.get_32()
+			part.pos = Vector2(file.get_16(), file.get_16())
+			part.scale = Vector2(file.get_32(), file.get_32())
+			sprite.parts.append(part)
+		
 		new.sprites.append(sprite)
 	
 	'''
