@@ -1,9 +1,8 @@
 [gd_scene format=3 uid="uid://bfwywweo1h3bc"]
 
 [ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://scripts/game.gd" id="1_yqjtg"]
-[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/forklifter/KUSIZASI.wav" id="2_lbhrr"]
-[ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/forklifter/flick.wav" id="3_lbhrr"]
-[ext_resource type="Texture2D" uid="uid://b6maiw2npph6p" path="res://icon.svg" id="4_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="2_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/rvlforklifter/flick.wav" id="3_lbhrr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbhrr"]
 font_size = 64
@@ -21,23 +20,21 @@ stream = ExtResource("3_lbhrr")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1171668144]
 texture_filter = 1
-offset_right = 854.0
-offset_bottom = 480.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1858261199]
 handle_input_locally = false
-size = Vector2i(854, 480)
-size_2d_override = Vector2i(854, 480)
+size = Vector2i(834, 456)
+size_2d_override = Vector2i(834, 456)
 size_2d_override_stretch = true
 render_target_update_mode = 4
-
-[node name="Icon" type="Sprite2D" parent="SubViewportContainer/SubViewport" unique_id=983901563]
-texture_filter = 1
-position = Vector2(247, 208)
-texture = ExtResource("4_lbhrr")
 
 [node name="Label2" type="Label" parent="SubViewportContainer/SubViewport" unique_id=1024542224]
 offset_top = 56.0

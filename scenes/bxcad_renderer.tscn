@@ -6,4 +6,4 @@
 [node name="BXCADRenderer" type="Node2D" unique_id=45776838]
 script = ExtResource("1_hae7r")
 bxcad = ExtResource("2_pmy1u")
-sprite_index = 11
+index = 68

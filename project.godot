@@ -17,8 +17,8 @@ config/icon="res://icon.svg"
 
 [display]
 
-window/size/viewport_width=854
-window/size/viewport_height=480
+window/size/viewport_width=834
+window/size/viewport_height=456
 window/size/mode=2
 window/stretch/mode="canvas_items"
 
@@ -53,3 +53,4 @@ b={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/lossless_compression/force_png=true
