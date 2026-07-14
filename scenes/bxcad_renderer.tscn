@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dcs60jlb60to6"]
+
+[ext_resource type="Script" uid="uid://va3car0k2obs" path="res://scripts/bxcad_renderer.gd" id="1_hae7r"]
+[ext_resource type="Resource" uid="uid://chises58dg06y" path="res://FORK.tres" id="2_pmy1u"]
+
+[node name="BXCADRenderer" type="Node2D" unique_id=45776838]
+script = ExtResource("1_hae7r")
+bxcad = ExtResource("2_pmy1u")
+sprite_index = 11

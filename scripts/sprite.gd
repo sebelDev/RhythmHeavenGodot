@@ -3,5 +3,5 @@ class_name Sprite extends Resource
 
 @export_storage var unk: int
 ## [code]SpritePart[/code]s that form this Sprite
-@export var parts: Array[SpritePart]
+@export var parts: Array[SpritePart] = []
 @export_storage var parts_count: int

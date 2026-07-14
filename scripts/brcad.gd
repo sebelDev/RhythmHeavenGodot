@@ -43,19 +43,32 @@ static func from_file(file: FileAccess) -> BRCAD:
 	new.unk1 = file.get_16()
 	
 	#let mut sprites = vec![];
-	#new.sprites = []
 	
 	for i in new.sprite_count:
 		var sprite = Sprite.new()
 		sprite.parts_count = file.get_16()
-		sprite.unk = file.get_16()
+		sprite.unk = file.get_16() #unknown
 		
 		for p in sprite.parts_count:
 			var part = SpritePart.new()
-			part.texture_pos = Rect2(file.get_16(), file.get_16(), file.get_16(), file.get_16())
+			part.texture_pos.position.x = file.get_16()
+			part.texture_pos.position.y = file.get_16()
+			part.texture_pos.size.x = file.get_16()
+			part.texture_pos.size.y = file.get_16()
+			
 			part.unk = file.get_32()
-			part.pos = Vector2(file.get_16(), file.get_16())
-			part.scale = Vector2(file.get_32(), file.get_32())
+			
+			part.pos.x = file.get_16()
+			part.pos.y = file.get_16()
+			
+			part.scale.x = file.get_float()
+			part.scale.y = file.get_float()
+			part.rotation = file.get_float()
+			
+			part.flip_x = file.get_8() == 1
+			part.flip_y = file.get_8() == 1
+			part.opacity = file.get_8()
+			file.get_8() # Terminator/padding
 			sprite.parts.append(part)
 		
 		new.sprites.append(sprite)
