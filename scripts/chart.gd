@@ -21,6 +21,7 @@ func _init(r_root) -> void:
 func rest(duration: int) -> void:
 	
 	var complete_tick: int = current_tick + duration
+	
 	while metronome.tick < complete_tick:
 		await tree.process_frame
 	

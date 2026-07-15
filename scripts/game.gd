@@ -14,7 +14,7 @@ var engine: GameEngine
 
 func _ready() -> void:
 	
-	var chart = Chart.new(self)
+	var chart = load("uid://btd3psd7dft8e").new(self)
 	
 	chart.initialise_game()
 	chart.run()
@@ -28,4 +28,5 @@ func change_engine(scene_path: String) -> void:
 	
 	var packed = ResourceLoader.load(scene_path)
 	engine = packed.instantiate()
+	engine.root = self
 	sub_viewport.add_child(engine)

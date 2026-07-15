@@ -52,9 +52,11 @@ script = ExtResource("1_yqjtg")
 stream = ExtResource("2_lbhrr")
 volume_db = -5.0
 autoplay = true
+bus = &"Music"
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1984945465]
 stream = ExtResource("3_lbhrr")
+bus = &"SFX"
 
 [node name="Metronome" type="Node" parent="." unique_id=2125733985 node_paths=PackedStringArray("song")]
 script = ExtResource("4_lbhrr")

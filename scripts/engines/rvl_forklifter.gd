@@ -1,11 +1,12 @@
-extends Node
+## Game engine of Fork Lifter (Wii)
+class_name RvlForkLifter extends GameEngine
 
+enum FoodType {PEA, BURGER_TOP, BURGER_MIDDLE, BURGER_BOTTOM}
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
+@onready var flick_sound: AudioStreamPlayer = $FlickSound
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+## Flicks a food item, to be stabbed after 2 beats
+func flick_food(tick: int, type: FoodType):
+	
+	flick_sound.play()
+	print("Flicking food..!", tick)

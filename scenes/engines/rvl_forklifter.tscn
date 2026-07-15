@@ -5,24 +5,20 @@
 [ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://scenes/bxcad_renderer.tscn" id="3_x0j6o"]
 [ext_resource type="Texture2D" uid="uid://cc1smnitcv7yj" path="res://assets/sprites/forklifter/fork.png" id="4_3ndjn"]
 [ext_resource type="Texture2D" uid="uid://1p3duqbollgq" path="res://assets/sprites/forklifter/SOME01_2026-07-14_17-54-46.png" id="4_ycqf2"]
+[ext_resource type="Resource" uid="uid://chises58dg06y" path="res://FORK.tres" id="6_q5480"]
+[ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/rvlforklifter/flick.wav" id="7_uxtw8"]
 
 [node name="ForkLifter" unique_id=147668671 instance=ExtResource("1_yqbit")]
 script = ExtResource("2_x0j6o")
 
-[node name="ColorRect" type="ColorRect" parent="." index="0" unique_id=884575899]
+[node name="Background" type="ColorRect" parent="." index="0" unique_id=884575899]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Some0120260714175446" type="Sprite2D" parent="." index="1" unique_id=141746986]
-visible = false
-modulate = Color(1, 1, 1, 0.3764706)
-texture = ExtResource("4_ycqf2")
-centered = false
-
-[node name="BG" type="Sprite2D" parent="." index="2" unique_id=605739329]
+[node name="Floor" type="Sprite2D" parent="." index="1" unique_id=605739329]
 position = Vector2(0, 192)
 scale = Vector2(35, 1)
 texture = ExtResource("4_3ndjn")
@@ -30,14 +26,27 @@ centered = false
 region_enabled = true
 region_rect = Rect2(784, 848, 24, 168)
 
+[node name="Reference" type="Sprite2D" parent="." index="2" unique_id=141746986]
+visible = false
+modulate = Color(1, 1, 1, 0.3764706)
+texture = ExtResource("4_ycqf2")
+centered = false
+
 [node name="Hand" parent="." index="3" unique_id=45776838 instance=ExtResource("3_x0j6o")]
 position = Vector2(5, -100)
+bxcad = ExtResource("6_q5480")
 index = 78
 
 [node name="OtherHand" parent="." index="4" unique_id=1754236972 instance=ExtResource("3_x0j6o")]
 position = Vector2(-234, -304)
+bxcad = ExtResource("6_q5480")
 index = 9
 
 [node name="Bubble" parent="." index="5" unique_id=1111179242 instance=ExtResource("3_x0j6o")]
 position = Vector2(-234, -304)
+bxcad = ExtResource("6_q5480")
 index = 64
+
+[node name="FlickSound" type="AudioStreamPlayer" parent="." index="6" unique_id=1945597268]
+stream = ExtResource("7_uxtw8")
+bus = &"SFX"
