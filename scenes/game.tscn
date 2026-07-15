@@ -2,10 +2,48 @@
 
 [ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://scripts/game.gd" id="1_yqjtg"]
 [ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="2_lbhrr"]
-[ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/rvlforklifter/flick.wav" id="3_lbhrr"]
+[ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="3_lbhrr"]
+[ext_resource type="Script" uid="uid://c1jmh6aapn177" path="res://scripts/metronome.gd" id="4_lbhrr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_lbhrr"]
 font_size = 64
+
+[sub_resource type="Animation" id="Animation_lbhrr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_iywne"]
+resource_name = "e"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(237, 369)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_p57ef"]
+_data = {
+&"RESET": SubResource("Animation_lbhrr"),
+&"e": SubResource("Animation_iywne")
+}
 
 [node name="Game" type="CanvasLayer" unique_id=855579460]
 script = ExtResource("1_yqjtg")
@@ -17,6 +55,10 @@ autoplay = true
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1984945465]
 stream = ExtResource("3_lbhrr")
+
+[node name="Metronome" type="Node" parent="." unique_id=2125733985 node_paths=PackedStringArray("song")]
+script = ExtResource("4_lbhrr")
+song = NodePath("../Song")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1171668144]
 texture_filter = 1
@@ -31,6 +73,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1858261199]
 handle_input_locally = false
+anisotropic_filtering_level = 2
 size = Vector2i(834, 456)
 size_2d_override = Vector2i(834, 456)
 size_2d_override_stretch = true
@@ -44,7 +87,11 @@ text = "HIGH RES HIGH RES"
 label_settings = SubResource("LabelSettings_lbhrr")
 
 [node name="Label" type="Label" parent="." unique_id=808313685]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_right = 597.0
+offset_bottom = 88.0
 text = "HIGH RES HIGH RES"
 label_settings = SubResource("LabelSettings_lbhrr")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Label" unique_id=845907691]
+libraries/ = SubResource("AnimationLibrary_p57ef")
+autoplay = &"e"

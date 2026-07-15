@@ -53,4 +53,5 @@ b={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
-textures/lossless_compression/force_png=true
+textures/vram_compression/compress_with_gpu=false
+textures/default_filters/anisotropic_filtering_level=4

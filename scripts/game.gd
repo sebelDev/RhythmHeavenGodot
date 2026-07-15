@@ -1,40 +1,31 @@
-extends Node
+class_name Game extends Node
 
 @onready var song: AudioStreamPlayer = $Song
 @onready var beep: AudioStreamPlayer = $Beep
 
+@onready var sub_viewport: SubViewport = $SubViewportContainer/SubViewport
+
+@onready var metronome: Metronome = $Metronome
+
 var last_beat := 0.0
 
-# Called when the node enters the scene tree for the first time.
+## The current game engine
+var engine: GameEngine
+
 func _ready() -> void:
 	
-	DirAccess.open("res://").remove("res://assets/sprites/forklifter/fork.tres")
+	var chart = Chart.new(self)
 	
-	var factory = BreadFactory.new()
-	factory.convert_button()
-	#print(file.file_exists("shooting_00.bccad"))
+	chart.initialise_game()
+	chart.run()
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
+func change_engine(scene_path: String) -> void:
 	
-	var bpm = 130.0
+	if engine != null:
+		engine.queue_free()
+		engine = null
 	
-	# 60 seconds in a minute
-	# 142 beats in a minute
-	# (142 / 60) beats in a second
-	var spb = 60.0 / bpm
-	
-	var playback_position = song.get_playback_position() + AudioServer.get_time_since_last_mix()
-	
-	var beat: float = playback_position / spb
-	var tick: int = floor(beat * 48.0)
-	
-	var was_beat = floor(beat) > floor(last_beat)
-	if was_beat:
-		beep.play()
-		#print_rich("[color=green]tick ",tick,"[/color]")
-	else:
-		pass#print_rich("[color=black]tick ",tick,"[/color]")
-	
-	last_beat = beat
+	var packed = ResourceLoader.load(scene_path)
+	engine = packed.instantiate()
+	sub_viewport.add_child(engine)
