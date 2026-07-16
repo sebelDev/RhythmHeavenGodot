@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dxagoloytya5k"
-path="res://.godot/imported/GROUP_KUSI_00000006.wav-503d966b790d1640aa87fbacfa21b12a.sample"
+path="res://.godot/imported/smackonthewrist.wav-ca6f598bdefcec2dd8996fa82237ec8b.sample"
 
 [deps]
 
-source_file="res://assets/audio/rvlforklifter/GROUP_KUSI_00000006.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000006.wav-503d966b790d1640aa87fbacfa21b12a.sample"]
+source_file="res://assets/audio/rvlforklifter/smackonthewrist.wav"
+dest_files=["res://.godot/imported/smackonthewrist.wav-ca6f598bdefcec2dd8996fa82237ec8b.sample"]
 
 [params]
 

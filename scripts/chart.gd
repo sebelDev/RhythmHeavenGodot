@@ -26,7 +26,6 @@ func rest(duration: int) -> void:
 		await tree.process_frame
 	
 	current_tick = complete_tick
-	print(metronome.tick)
 
 
 ## Load stuff?

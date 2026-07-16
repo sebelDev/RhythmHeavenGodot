@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cteorjhvpw4bj"
-path="res://.godot/imported/GROUP_KUSI_00000013.wav-a5e041310a54b7867dd8ef527ecd6a7e.sample"
+path="res://.godot/imported/delicious.wav-cc737ed9dc0e4485bb28e53fc65c27c5.sample"
 
 [deps]
 
-source_file="res://assets/audio/rvlforklifter/GROUP_KUSI_00000013.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000013.wav-a5e041310a54b7867dd8ef527ecd6a7e.sample"]
+source_file="res://assets/audio/rvlforklifter/delicious.wav"
+dest_files=["res://.godot/imported/delicious.wav-cc737ed9dc0e4485bb28e53fc65c27c5.sample"]
 
 [params]
 

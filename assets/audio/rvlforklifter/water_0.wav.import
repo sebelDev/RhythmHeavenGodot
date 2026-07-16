@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bym8yc3bk7dh5"
-path="res://.godot/imported/GROUP_KUSI_00000001.wav-a3cd87efc7171e425cceb6e5f89516f4.sample"
+path="res://.godot/imported/water_0.wav-0c97fa876b40388096997d479f5e4e7e.sample"
 
 [deps]
 
-source_file="res://assets/audio/rvlforklifter/GROUP_KUSI_00000001.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000001.wav-a3cd87efc7171e425cceb6e5f89516f4.sample"]
+source_file="res://assets/audio/rvlforklifter/water_0.wav"
+dest_files=["res://.godot/imported/water_0.wav-0c97fa876b40388096997d479f5e4e7e.sample"]
 
 [params]
 

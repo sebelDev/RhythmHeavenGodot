@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ch4161seeufly"
-path="res://.godot/imported/GROUP_KUSI_00000010.wav-644d78d407f0647089b5aab3564c175a.sample"
+path="res://.godot/imported/slip.wav-097ef5def354fc1ac1d7d00ddf3a6a54.sample"
 
 [deps]
 
-source_file="res://assets/audio/rvlforklifter/GROUP_KUSI_00000010.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000010.wav-644d78d407f0647089b5aab3564c175a.sample"]
+source_file="res://assets/audio/rvlforklifter/slip.wav"
+dest_files=["res://.godot/imported/slip.wav-097ef5def354fc1ac1d7d00ddf3a6a54.sample"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c4yh5uqfvcqa3"
-path="res://.godot/imported/GROUP_KUSI_00000011.wav-f22e9b207d3f2180cec33a0564f02b87.sample"
+path="res://.godot/imported/car.wav-fbec51f989ff50f437eee8856e698988.sample"
 
 [deps]
 
-source_file="res://assets/audio/rvlforklifter/GROUP_KUSI_00000011.wav"
-dest_files=["res://.godot/imported/GROUP_KUSI_00000011.wav-f22e9b207d3f2180cec33a0564f02b87.sample"]
+source_file="res://assets/audio/rvlforklifter/car.wav"
+dest_files=["res://.godot/imported/car.wav-fbec51f989ff50f437eee8856e698988.sample"]
 
 [params]
 
