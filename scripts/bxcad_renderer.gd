@@ -32,10 +32,10 @@ func render() -> void:
 		if index >= bxcad.sprites.size() - 1 or index <= 0:
 			return
 		
-		var sprite: Sprite = bxcad.sprites[index]
+		var sprite: CellSprite = bxcad.sprites[index]
 		
 		var i = 0
-		for part: SpritePart in sprite.parts:
+		for part: CellSpritePart in sprite.parts:
 			var spritepart = Sprite2D.new()
 			
 			spritepart.texture = bxcad.texture

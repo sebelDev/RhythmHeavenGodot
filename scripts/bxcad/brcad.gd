@@ -7,14 +7,20 @@ class_name BRCAD extends BXCAD
 ## Same ting
 @export_storage var unk1: int
 
+## Hm.
+@export_storage var unk2: int
+
 @export var spritesheet_num: int
 
 @export var spritesheet_control: int
 
 @export_storage var sprite_count: int
-@export var sprites: Array[Sprite] = []
+@export var sprites: Array[CellSprite] = []
+
+@export var animations: Array[CellAnimation]
 
 static func from_file(file: FileAccess) -> BRCAD:
+	
 	'''
 	let timestamp = u32::read_from(f, Self::BYTE_ORDER)?;
     let unk0 = u32::read_from(f, Self::BYTE_ORDER)?;
@@ -45,12 +51,12 @@ static func from_file(file: FileAccess) -> BRCAD:
 	#let mut sprites = vec![];
 	
 	for i in new.sprite_count:
-		var sprite = Sprite.new()
+		var sprite = CellSprite.new()
 		sprite.parts_count = file.get_16()
 		sprite.unk = file.get_16() #unknown
 		
 		for p in sprite.parts_count:
-			var part = SpritePart.new()
+			var part = CellSpritePart.new()
 			part.texture_pos.position.x = file.get_16()
 			part.texture_pos.position.y = file.get_16()
 			part.texture_pos.size.x = file.get_16()
@@ -109,6 +115,89 @@ static func from_file(file: FileAccess) -> BRCAD:
 			})
 		}
 		sprites.push(Sprite { unk, parts });
+	'''
+	
+	var animation_count = file.get_16()
+	new.unk2 = file.get_16()
+	
+	for i in animation_count:
+		var animation = CellAnimation.new()
+		var step_count = file.get_16()
+		animation.unk = file.get_16()
+		new.animations.append(animation)
+		
+		for x in step_count:
+			var step = CellAnimationStep.new()
+			step.sprite = file.get_16()
+			step.duration = file.get_16()
+			step.unk0 = file.get_32()
+			step.scale = Vector2(file.get_float(), file.get_float())
+			step.rotation = file.get_float()
+			step.opacity = file.get_8()
+			step.unk1 = file.get_8()
+			
+			animation.steps.append(step)
+		
+			# Terminator padding i assume. The programmer didn't write a comment
+			# what does `f.read_exact(&mut unk1)?;` mean and what's the gdscript equivalent?
+			file.get_real()
+		
+	
+	'''
+	 let animation_count = u16::read_from(f, Self::BYTE_ORDER)?;
+        let unk2 = u16::read_from(f, Self::BYTE_ORDER)?; //unknown
+        let mut animations = vec![];
+        for _ in 0..animation_count {
+            let step_count = u16::read_from(f, Self::BYTE_ORDER)?;
+            let unk = u16::read_from(f, Self::BYTE_ORDER)?; //unknown
+            let mut steps = vec![];
+            for _ in 0..step_count {
+                let sprite = u16::read_from(f, Self::BYTE_ORDER)?;
+                let duration = u16::read_from(f, Self::BYTE_ORDER)?;
+                let unk0 = u32::read_from(f, Self::BYTE_ORDER)?;
+                let scale_x = f32::read_from(f, Self::BYTE_ORDER)?;
+                let scale_y = f32::read_from(f, Self::BYTE_ORDER)?;
+                let rotation = f32::read_from(f, Self::BYTE_ORDER)?;
+                let opacity = u8::read_from(f, Self::BYTE_ORDER)?;
+                let mut unk1 = [0u8; 3];
+                f.read_exact(&mut unk1)?;
+
+                steps.push(AnimationStep {
+                    sprite,
+                    duration,
+                    unk0,
+                    scale_x,
+                    scale_y,
+                    rotation,
+                    opacity,
+                    unk1,
+                });
+            }
+
+            animations.push(Animation {
+                name: None,
+                unk,
+                steps,
+            });
+        }
+        let timestamp = match timestamp {
+            Self::TIMESTAMP => None,
+            _ => Some(timestamp),
+        };
+
+        Ok(BRCAD {
+            timestamp,
+            unk0,
+            spritesheet_num,
+            spritesheet_control,
+            texture_width,
+            texture_height,
+            unk1,
+            sprites,
+            unk2,
+            animations,
+        })
+    }
 	'''
 	
 	return new

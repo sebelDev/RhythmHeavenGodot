@@ -15,6 +15,8 @@ var engine: GameEngine
 
 func _ready() -> void:
 	
+	
+	BreadFactory.new().bxcad_to_resource("res://assets/sprites/forklifter/fork.brcad")
 	var chart = load("uid://btd3psd7dft8e").new(self)
 	
 	chart.initialise_game()

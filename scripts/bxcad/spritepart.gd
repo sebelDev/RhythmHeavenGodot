@@ -1,5 +1,5 @@
-## A small image taken directly from the texture sheet, which grouped with others creates a full frame of the animation, that is, a [code]Sprite[/code]
-class_name SpritePart extends Resource
+## A small image taken directly from the texture sheet, which grouped with others creates a full frame of the animation, that is, a [Sprite]
+class_name CellSpritePart extends Resource
 	
 ## Rectangle that defines the bounds of the SpritePart in the texture itself
 @export var texture_pos: Rect2i
