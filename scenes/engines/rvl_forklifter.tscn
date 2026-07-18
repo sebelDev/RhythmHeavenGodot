@@ -5,11 +5,223 @@
 [ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://scenes/bxcad_renderer.tscn" id="3_x0j6o"]
 [ext_resource type="Texture2D" uid="uid://cc1smnitcv7yj" path="res://assets/sprites/forklifter/fork.png" id="4_3ndjn"]
 [ext_resource type="Texture2D" uid="uid://1p3duqbollgq" path="res://assets/sprites/forklifter/SOME01_2026-07-14_17-54-46.png" id="4_ycqf2"]
-[ext_resource type="Resource" uid="uid://chises58dg06y" path="res://FORK.tres" id="6_q5480"]
+[ext_resource type="Resource" uid="uid://b38d8c8v3va4r" path="res://FORK.tres" id="6_q5480"]
 [ext_resource type="AudioStream" uid="uid://c1vo30vrlaurl" path="res://assets/audio/rvlforklifter/flick.wav" id="7_uxtw8"]
 [ext_resource type="AudioStream" uid="uid://b56m4gn114pp6" path="res://assets/audio/rvlforklifter/whoosh.wav" id="8_1s711"]
+[ext_resource type="AudioStream" uid="uid://c4yh5uqfvcqa3" path="res://assets/audio/rvlforklifter/car.wav" id="8_po7e7"]
 [ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/rvlforklifter/boing.wav" id="9_7jbpc"]
 [ext_resource type="AudioStream" uid="uid://kv7rea630hse" path="res://assets/audio/rvlforklifter/stab_0.wav" id="10_mdaa1"]
+[ext_resource type="AudioStream" uid="uid://dxagoloytya5k" path="res://assets/audio/rvlforklifter/smackonthewrist.wav" id="12_8r1fu"]
+
+[sub_resource type="Animation" id="Animation_ih4kl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fork:index")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fork:render_mode")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fork:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [14.0]
+}
+
+[sub_resource type="Animation" id="Animation_8r1fu"]
+resource_name = "fork"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Fork:index")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Fork:render_mode")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Fork:frame")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.26666668),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 14.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ih4kl"]
+_data = {
+&"RESET": SubResource("Animation_ih4kl"),
+&"fork": SubResource("Animation_8r1fu")
+}
+
+[sub_resource type="Animation" id="Animation_d4uqu"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OtherHand:index")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [9]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("OtherHand:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OtherHand:render_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="Animation" id="Animation_5hbaw"]
+resource_name = "flick0"
+length = 0.05
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OtherHand:index")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [31, 11]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("OtherHand:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OtherHand:render_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.05),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_6gfg5"]
+resource_name = "ready0"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("OtherHand:index")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [29]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("OtherHand:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 5.0]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("OtherHand:render_mode")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6gfg5"]
+_data = {
+&"RESET": SubResource("Animation_d4uqu"),
+&"flick0": SubResource("Animation_5hbaw"),
+&"ready0": SubResource("Animation_6gfg5")
+}
 
 [node name="ForkLifter" unique_id=147668671 instance=ExtResource("1_yqbit")]
 script = ExtResource("2_x0j6o")
@@ -35,15 +247,18 @@ modulate = Color(1, 1, 1, 0.3764706)
 texture = ExtResource("4_ycqf2")
 centered = false
 
-[node name="Hand" parent="." index="3" unique_id=45776838 instance=ExtResource("3_x0j6o")]
+[node name="Fork" parent="." index="3" unique_id=45776838 instance=ExtResource("3_x0j6o")]
 position = Vector2(5, -100)
 bxcad = ExtResource("6_q5480")
-index = 78
+index = 2
+frame = 14.0
+render_mode = 1
 
 [node name="OtherHand" parent="." index="4" unique_id=1754236972 instance=ExtResource("3_x0j6o")]
 position = Vector2(-234, -304)
 bxcad = ExtResource("6_q5480")
 index = 9
+render_mode = 1
 
 [node name="Bubble" parent="." index="5" unique_id=1111179242 instance=ExtResource("3_x0j6o")]
 position = Vector2(-234, -304)
@@ -55,14 +270,31 @@ stream = ExtResource("7_uxtw8")
 max_polyphony = 10
 bus = &"SFX"
 
-[node name="WhooshSound" type="AudioStreamPlayer" parent="." index="7" unique_id=793479379]
+[node name="CarSound" type="AudioStreamPlayer" parent="." index="7" unique_id=1742134129]
+stream = ExtResource("8_po7e7")
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="WhooshSound" type="AudioStreamPlayer" parent="." index="8" unique_id=793479379]
 stream = ExtResource("8_1s711")
 bus = &"SFX"
 
-[node name="Boing" type="AudioStreamPlayer" parent="." index="8" unique_id=1250958435]
+[node name="Boing" type="AudioStreamPlayer" parent="." index="9" unique_id=1250958435]
 stream = ExtResource("9_7jbpc")
 bus = &"SFX"
 
-[node name="StabSound" type="AudioStreamPlayer" parent="." index="9" unique_id=501076260]
+[node name="StabSound" type="AudioStreamPlayer" parent="." index="10" unique_id=501076260]
 stream = ExtResource("10_mdaa1")
 bus = &"SFX"
+
+[node name="SmackSound" type="AudioStreamPlayer" parent="." index="11" unique_id=352337266]
+stream = ExtResource("12_8r1fu")
+pitch_scale = 0.8
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="ForkAnimator" type="AnimationPlayer" parent="." index="12" unique_id=1189327765]
+libraries/ = SubResource("AnimationLibrary_ih4kl")
+
+[node name="HandAnimator" type="AnimationPlayer" parent="." index="13" unique_id=479945692]
+libraries/ = SubResource("AnimationLibrary_6gfg5")

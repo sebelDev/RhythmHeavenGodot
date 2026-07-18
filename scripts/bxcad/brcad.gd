@@ -121,6 +121,7 @@ static func from_file(file: FileAccess) -> BRCAD:
 	new.unk2 = file.get_16()
 	
 	for i in animation_count:
+		
 		var animation = CellAnimation.new()
 		var step_count = file.get_16()
 		animation.unk = file.get_16()
@@ -134,13 +135,18 @@ static func from_file(file: FileAccess) -> BRCAD:
 			step.scale = Vector2(file.get_float(), file.get_float())
 			step.rotation = file.get_float()
 			step.opacity = file.get_8()
-			step.unk1 = file.get_8()
+			
+			# let mut unk1 = [0u8; 3];
+			step.unk1 = []
+			step.unk1.append(file.get_8())
+			step.unk1.append(file.get_8())
+			step.unk1.append(file.get_8())
 			
 			animation.steps.append(step)
 		
 			# Terminator padding i assume. The programmer didn't write a comment
 			# what does `f.read_exact(&mut unk1)?;` mean and what's the gdscript equivalent?
-			file.get_real()
+			#file.get_var()
 		
 	
 	'''

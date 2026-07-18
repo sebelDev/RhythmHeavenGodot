@@ -19,7 +19,7 @@ class_name CellAnimationStep extends Resource
 ## Opacity for the sprite
 @export var opacity: int
 
-@export var unk1: int
+@export var unk1: PackedInt32Array
 
 '''
 #[derive(Serialize, Deserialize, Clone)]

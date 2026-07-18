@@ -2,6 +2,8 @@
 @tool
 class_name BXCADRenderer extends Node2D
 
+enum RenderMode {SPRITE, ANIMATION}
+
 @export var bxcad: BXCAD
 @export var index: int:
 	set(val):
@@ -9,10 +11,25 @@ class_name BXCADRenderer extends Node2D
 		index = max(val, 0)
 		
 		if bxcad != null:
-			index = min(val, bxcad.sprites.size())
+			if render_mode == RenderMode.SPRITE:
+				index = min(val, bxcad.sprites.size())
+			else:
+				index = min(val, bxcad.animations.size())
 		
 		if Engine.is_editor_hint():
 			render()
+
+## Only applicable if rendering animation. See [enum BXCADRenderer.RenderMode]
+@export var frame: float:
+	set(val):
+		
+		frame = max(val, 0)
+		
+		if Engine.is_editor_hint():
+			render()
+
+
+@export var render_mode := RenderMode.SPRITE
 
 @export_tool_button("Render", "CanvasItem") var r = render
 @export_tool_button("Clear children", "Remove") var c = clear
@@ -32,7 +49,32 @@ func render() -> void:
 		if index >= bxcad.sprites.size() - 1 or index <= 0:
 			return
 		
-		var sprite: CellSprite = bxcad.sprites[index]
+		var sprite: CellSprite
+		
+		if render_mode == RenderMode.SPRITE:
+			sprite = bxcad.sprites[index]
+		else:
+			var animation = bxcad.animations[index]
+			
+			# Find the first step that goes past the frame, and pick the previous one
+			var step: CellAnimationStep
+			var current_frame = 0
+			var exceeded = false
+			
+			for s in animation.steps:
+				
+				if current_frame > frame:
+					exceeded = true
+					break
+				
+				current_frame += s.duration
+				step = s
+			
+			if not exceeded:
+				return
+			
+			sprite = bxcad.sprites[step.sprite]
+		
 		
 		var i = 0
 		for part: CellSpritePart in sprite.parts:

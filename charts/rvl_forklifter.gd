@@ -13,7 +13,10 @@ func run() -> void:
 	await rest(96)
 	await rest(96)
 	await rest(96)
-	await rest(48)
+	
+	await rest(24)
+	root.engine.ready_finger(RvlForkLifter.FoodType.PEA)
+	await rest(24)
 	
 	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(24)
@@ -34,3 +37,30 @@ func run() -> void:
 	await rest(96)
 	
 	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	
+	await rest(96)
+	await rest(96)
+	
+	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	
+	await rest(96)
+	
+	for i in 8:
+		root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		await rest(12)
+	
+	await rest(96)
+	
+	for i in 8:
+		root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		await rest(48 / 3)
+	
+	await rest(96)
+	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	await rest(12)
+	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	await rest(48)
+	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	await rest(12)
+	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	await rest(12)
