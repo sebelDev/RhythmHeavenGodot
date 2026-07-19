@@ -7,9 +7,6 @@ class_name Game extends Node
 
 @onready var metronome: Metronome = $Metronome
 
-var leniency := 8
-var barely := 12
-
 ## The current game engine
 var engine: GameEngine
 

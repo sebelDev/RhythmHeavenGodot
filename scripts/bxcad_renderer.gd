@@ -37,7 +37,8 @@ enum RenderMode {SPRITE, ANIMATION}
 func clear() -> void:
 	
 	for child in get_children():
-		child.queue_free()
+		if child.is_in_group("Sprite"):
+			child.queue_free()
 
 
 func render() -> void:
@@ -79,6 +80,7 @@ func render() -> void:
 		var i = 0
 		for part: CellSpritePart in sprite.parts:
 			var spritepart = Sprite2D.new()
+			spritepart.add_to_group("Sprite")
 			
 			spritepart.texture = bxcad.texture
 			
