@@ -358,6 +358,7 @@ bxcad = ExtResource("6_q5480")
 index = 64
 
 [node name="TemplatePea" parent="Visuals" index="6" unique_id=433641856 instance=ExtResource("3_x0j6o")]
+visible = false
 position = Vector2(218, 148.00003)
 scale = Vector2(0.12, 0.12)
 bxcad = ExtResource("6_q5480")
