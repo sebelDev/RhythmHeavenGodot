@@ -39,6 +39,32 @@ tracks/1/keys = {
 "update": 0,
 "values": [Vector2(0.12, 0.12), Vector2(1, 1)]
 }
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CarSound")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.5),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [0.0],
+"method": &"play"
+}]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("CarSound:pitch_scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0.5, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 2.0]
+}
 
 [sub_resource type="Animation" id="Animation_wrnca"]
 length = 0.001
@@ -65,6 +91,18 @@ tracks/1/keys = {
 "transitions": PackedFloat32Array(1),
 "update": 0,
 "values": [Vector2(0.12, 0.12)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CarSound:pitch_scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [2.0]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_dviwv"]
@@ -291,30 +329,25 @@ stream = ExtResource("7_uxtw8")
 max_polyphony = 10
 bus = &"SFX"
 
-[node name="CarSound" type="AudioStreamPlayer" parent="." index="1" unique_id=1742134129]
-stream = ExtResource("8_po7e7")
-max_polyphony = 10
-bus = &"SFX"
-
-[node name="WhooshSound" type="AudioStreamPlayer" parent="." index="2" unique_id=793479379]
+[node name="WhooshSound" type="AudioStreamPlayer" parent="." index="1" unique_id=793479379]
 stream = ExtResource("8_1s711")
 bus = &"SFX"
 
-[node name="Boing" type="AudioStreamPlayer" parent="." index="3" unique_id=1250958435]
+[node name="Boing" type="AudioStreamPlayer" parent="." index="2" unique_id=1250958435]
 stream = ExtResource("9_7jbpc")
 bus = &"SFX"
 
-[node name="StabSound" type="AudioStreamPlayer" parent="." index="4" unique_id=501076260]
+[node name="StabSound" type="AudioStreamPlayer" parent="." index="3" unique_id=501076260]
 stream = ExtResource("10_mdaa1")
 bus = &"SFX"
 
-[node name="SmackSound" type="AudioStreamPlayer" parent="." index="5" unique_id=352337266]
+[node name="SmackSound" type="AudioStreamPlayer" parent="." index="4" unique_id=352337266]
 stream = ExtResource("12_8r1fu")
 pitch_scale = 1.3
 max_polyphony = 10
 bus = &"SFX"
 
-[node name="Visuals" type="Node2D" parent="." index="6" unique_id=2046881099]
+[node name="Visuals" type="Node2D" parent="." index="5" unique_id=2046881099]
 
 [node name="Background" type="ColorRect" parent="Visuals" index="0" unique_id=884575899]
 anchors_preset = 15
@@ -367,13 +400,19 @@ index = 1
 [node name="Fly" type="AnimationPlayer" parent="Visuals/TemplatePea" index="0" unique_id=1436306493]
 libraries/ = SubResource("AnimationLibrary_dviwv")
 
-[node name="ForkAnimator" type="AnimationPlayer" parent="." index="7" unique_id=1189327765]
+[node name="CarSound" type="AudioStreamPlayer" parent="Visuals/TemplatePea" index="2" unique_id=1742134129]
+stream = ExtResource("8_po7e7")
+pitch_scale = 2.0
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="ForkAnimator" type="AnimationPlayer" parent="." index="6" unique_id=1189327765]
 libraries/ = SubResource("AnimationLibrary_ih4kl")
 
-[node name="HandAnimator" type="AnimationPlayer" parent="." index="8" unique_id=479945692]
+[node name="HandAnimator" type="AnimationPlayer" parent="." index="7" unique_id=479945692]
 libraries/ = SubResource("AnimationLibrary_6gfg5")
 
-[node name="BXCADRenderer" parent="." index="9" unique_id=357624115 instance=ExtResource("3_x0j6o")]
+[node name="BXCADRenderer" parent="." index="8" unique_id=357624115 instance=ExtResource("3_x0j6o")]
 position = Vector2(-704, -232)
 bxcad = ExtResource("6_q5480")
 index = 21
