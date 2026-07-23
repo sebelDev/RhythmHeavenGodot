@@ -19,6 +19,11 @@ class_name BRCAD extends BXCAD
 
 @export var animations: Array[CellAnimation]
 
+static func from_bytes(bytes: PackedByteArray) -> BRCAD:
+	
+	return
+
+
 static func from_file(file: FileAccess) -> BRCAD:
 	
 	'''
