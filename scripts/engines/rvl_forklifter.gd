@@ -1,13 +1,15 @@
 ## Game engine of Fork Lifter (Wii)
 class_name RvlForkLifter extends GameEngine
 
-enum FoodType {PEA, BURGER_TOP, BURGER_MIDDLE, BURGER_BOTTOM}
+enum FoodType {PEA, BURGER_TOP, BURGER_MIDDLE, BURGER_BOTTOM, NOTHING}
 
 @onready var flick_sound: AudioStreamPlayer = $FlickSound
 @onready var whoosh_sound: AudioStreamPlayer = $WhooshSound
 @onready var boing: AudioStreamPlayer = $Boing
 @onready var stab_sound: AudioStreamPlayer = $StabSound
 @onready var smack_sound: AudioStreamPlayer = $SmackSound
+@onready var swallow_sound: AudioStreamPlayer = $Swallow
+@onready var cough_sound: AudioStreamPlayer = $Cough
 
 @onready var fork_animator: AnimationPlayer = $ForkAnimator
 @onready var hand_animator: AnimationPlayer = $HandAnimator
@@ -18,10 +20,19 @@ enum FoodType {PEA, BURGER_TOP, BURGER_MIDDLE, BURGER_BOTTOM}
 
 var inputs: PackedInt32Array = []
 
+## Contains the results of each input on the fork. Cleared whenever eaten
+var food_on_fork: PackedInt32Array = []
+
+## Determines what food will be under the finger after the next flick.
+var next_food: FoodType = FoodType.PEA
+
 ## Flicks a food item, to be stabbed after 2 beats
-func flick_food(tick: int, type: FoodType):
+func flick_food(tick: int, type := FoodType.PEA):
 	
 	hand_animator.stop()
+	hand_animator.animation_finished.connect(func(_name):
+		hand_animator.play_backwards("ready%s" % next_food)
+	, CONNECT_ONE_SHOT)
 	hand_animator.play("flick%s" % type)
 	
 	flick_sound.play()
@@ -43,6 +54,16 @@ func flick_food(tick: int, type: FoodType):
 	)
 	
 	visuals.add_child(pea)
+	
+
+
+func is_fork_perfect() -> bool:
+	
+	for r in food_on_fork:
+		if abs(r) > 2:
+			return false
+	
+	return true
 
 
 ## Readies the finger with a specified food.
@@ -56,9 +77,21 @@ func ready_finger(type: FoodType):
 ## If any of the food is a burger part, the special burger-eating sound effect will be used.
 func eat_food() -> void:
 	
-	fork_animator.stop()
+	# There's no food :(
+	if food_on_fork.size() <= 0:
+		return
+	
 	var custom_speed = 1 / (root.metronome.get_spb() * 1)
 	fork_animator.play("eat", 0, custom_speed)
+	
+	get_tree().create_timer(root.metronome.get_spb() * 0.5).timeout.connect(func():
+		if is_fork_perfect():
+			swallow_sound.play()
+		else:
+			cough_sound.play()
+		
+		food_on_fork.clear()
+	)
 
 
 func _process(_delta: float) -> void:
@@ -72,7 +105,8 @@ func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("a"):
 		
-		fork_animator.stop()
+		if fork_animator.is_playing():
+			fork_animator.stop()
 		fork_animator.play("fork")
 		
 		var ghost = true
@@ -93,6 +127,8 @@ func _process(_delta: float) -> void:
 				else:
 					boing.play()
 					AccuracyManager.perfect_loss.emit()
+				
+				food_on_fork.append(result)
 		
 		if ghost:
 			smack_sound.play()
