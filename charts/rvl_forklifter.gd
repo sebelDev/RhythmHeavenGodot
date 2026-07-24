@@ -7,60 +7,69 @@ func initialise_game() -> void:
 
 func run() -> void:
 	
-	root.change_engine("uid://cqskclq1iqs05")
+	# Load the fork lifter engine
+	var viewport = root.create_viewport()
+	var engine: RvlForkLifter = root.load_engine("uid://cqskclq1iqs05")
+	viewport.add_child(engine)
 	
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(96)
 	await rest(96)
+	engine.eat_food()
 	await rest(96)
 	
 	await rest(24)
-	root.engine.ready_finger(RvlForkLifter.FoodType.PEA)
+	engine.ready_finger(RvlForkLifter.FoodType.PEA)
 	await rest(24)
 	
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(24)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(24)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(24)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(24)
 	
 	await rest(24 * 4)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	
 	for i in 8:
-		root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 		await rest(12)
 	
 	await rest(96)
 	
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	
 	await rest(96)
 	await rest(96)
+	engine.eat_food()
 	
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	
 	await rest(96)
 	
 	for i in 8:
-		root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 		await rest(12)
 	
 	await rest(96)
 	
 	for i in 8:
-		root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 		await rest(48 / 3)
 	
 	await rest(96)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(12)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(48)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(12)
-	root.engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	await rest(12)
+	
+	await rest(96)
+	await rest(96)
+	engine.eat_food()

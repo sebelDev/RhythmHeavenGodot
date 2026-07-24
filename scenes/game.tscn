@@ -20,22 +20,3 @@ bus = &"SFX"
 [node name="Metronome" type="Node" parent="." unique_id=2125733985 node_paths=PackedStringArray("song")]
 script = ExtResource("4_lbhrr")
 song = NodePath("../Song")
-
-[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1171668144]
-texture_filter = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-stretch = true
-
-[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1858261199]
-handle_input_locally = false
-anisotropic_filtering_level = 2
-size = Vector2i(834, 456)
-size_2d_override = Vector2i(834, 456)
-size_2d_override_stretch = true
-render_target_update_mode = 4

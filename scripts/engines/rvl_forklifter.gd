@@ -30,12 +30,13 @@ func flick_food(tick: int, type: FoodType):
 	var pea = template_pea.duplicate(DUPLICATE_SCRIPTS)
 	
 	pea.ready.connect(func():
-		print('E')
 		pea.visible = true
 		var animation_player = pea.get_node("Fly")
 		var custom_speed = 1 / (root.metronome.get_spb() * 2)
 		
-		animation_player.play("Fly", -1, custom_speed)
+		animation_player.play("Fly", 0, custom_speed)
+		
+		# Delete when the animation is finished
 		animation_player.animation_finished.connect(func(anim_name):
 			pea.queue_free()
 		)
@@ -49,6 +50,15 @@ func ready_finger(type: FoodType):
 	
 	hand_animator.stop()
 	hand_animator.play("ready%s" % type)
+
+
+## Food currently on the fork is eaten. 
+## If any of the food is a burger part, the special burger-eating sound effect will be used.
+func eat_food() -> void:
+	
+	fork_animator.stop()
+	var custom_speed = 1 / (root.metronome.get_spb() * 1)
+	fork_animator.play("eat", 0, custom_speed)
 
 
 func _process(_delta: float) -> void:
