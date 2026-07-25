@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cqskclq1iqs05"]
 
-[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://scenes/game_engine.tscn" id="1_yqbit"]
-[ext_resource type="Script" uid="uid://coqkxgcpfg4vy" path="res://scripts/engines/rvl_forklifter.gd" id="2_x0j6o"]
-[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://scenes/bxcad_renderer.tscn" id="3_x0j6o"]
+[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/game_engine.tscn" id="1_yqbit"]
+[ext_resource type="Script" uid="uid://coqkxgcpfg4vy" path="res://src/scenes/engines/rvl_forklifter.gd" id="2_x0j6o"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="3_x0j6o"]
 [ext_resource type="Texture2D" uid="uid://cc1smnitcv7yj" path="res://assets/sprites/forklifter/fork.png" id="4_3ndjn"]
 [ext_resource type="Texture2D" uid="uid://1p3duqbollgq" path="res://assets/sprites/forklifter/SOME01_2026-07-14_17-54-46.png" id="4_ycqf2"]
 [ext_resource type="Resource" uid="uid://b38d8c8v3va4r" path="res://FORK.tres" id="6_q5480"]
@@ -309,7 +309,7 @@ tracks/2/keys = {
 
 [sub_resource type="Animation" id="Animation_5hbaw"]
 resource_name = "flick0"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true

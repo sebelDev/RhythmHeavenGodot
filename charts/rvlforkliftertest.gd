@@ -2,7 +2,7 @@ extends Chart
 
 func initialise_game() -> void:
 	
-	pass
+	bpm = 130.0
 
 
 func run() -> void:

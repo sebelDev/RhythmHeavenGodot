@@ -23,13 +23,14 @@ AccuracyManager="*uid://b8i0jad3o55di"
 
 window/size/viewport_width=834
 window/size/viewport_height=456
+window/size/window_width_override=1920
+window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
 
 [file_customization]
 
 folder_colors={
-"res://assets/audio/": "blue",
-"res://scenes/": "orange"
+"res://assets/audio/": "blue"
 }
 
 [input]

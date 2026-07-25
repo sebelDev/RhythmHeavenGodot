@@ -17,6 +17,9 @@ func get_spb() -> float:
 
 func _process(_delta: float) -> void:
 	
+	if song == null:
+		return
+	
 	# 60 seconds in a minute
 	# 142 beats in a minute
 	# (142 / 60) beats in a second

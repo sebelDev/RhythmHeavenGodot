@@ -1,10 +1,10 @@
 [gd_resource type="Resource" script_class="BRCAD" format=3 uid="uid://b38d8c8v3va4r"]
 
-[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://scripts/bxcad/animation.gd" id="1_bylh6"]
-[ext_resource type="Script" uid="uid://dlofjgp4xcn2e" path="res://scripts/bxcad/animation_step.gd" id="2_m3wb3"]
-[ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://scripts/bxcad/brcad.gd" id="3_5llis"]
-[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://scripts/bxcad/sprite.gd" id="4_622lc"]
-[ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://scripts/bxcad/spritepart.gd" id="5_hvee3"]
+[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_bylh6"]
+[ext_resource type="Script" uid="uid://dlofjgp4xcn2e" path="res://src/scripts/bxcad/animation_step.gd" id="2_m3wb3"]
+[ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://src/scripts/bxcad/brcad.gd" id="3_5llis"]
+[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="4_622lc"]
+[ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="5_hvee3"]
 [ext_resource type="Texture2D" uid="uid://cc1smnitcv7yj" path="res://assets/sprites/forklifter/fork.png" id="6_m3wb3"]
 
 [sub_resource type="Resource" id="Resource_x806v"]

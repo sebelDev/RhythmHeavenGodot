@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bfwywweo1h3bc"]
+
+[ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://src/scenes/core/game.gd" id="1_yufto"]
+[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="2_276xm"]
+[ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="3_lcg6w"]
+[ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="4_wvkjt"]
+
+[node name="MainGame" type="CanvasLayer" unique_id=855579460]
+script = ExtResource("1_yufto")
+
+[node name="Song" type="AudioStreamPlayer" parent="." unique_id=513034890]
+stream = ExtResource("2_276xm")
+autoplay = true
+bus = &"Music"
+
+[node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1984945465]
+stream = ExtResource("3_lcg6w")
+bus = &"SFX"
+
+[node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("4_wvkjt")]
+song = NodePath("../Song")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=691158609]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

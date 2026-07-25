@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://dcs60jlb60to6"]
-
-[ext_resource type="Script" uid="uid://va3car0k2obs" path="res://scripts/bxcad_renderer.gd" id="1_hae7r"]
-
-[node name="BXCADRenderer" type="Node2D" unique_id=45776838 groups=["Sprite"]]
-script = ExtResource("1_hae7r")

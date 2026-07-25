@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c0etj1qa0bdgd"]
+
+[ext_resource type="Script" uid="uid://c1jmh6aapn177" path="res://src/scenes/rhythm/metronome.gd" id="1_1bbne"]
+
+[node name="Metronome" type="Node" unique_id=1555292321 node_paths=PackedStringArray("song")]
+script = ExtResource("1_1bbne")
+song = NodePath("")

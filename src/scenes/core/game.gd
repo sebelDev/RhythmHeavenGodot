@@ -20,6 +20,7 @@ func _ready() -> void:
 	var chart = load("uid://bq3706hx8u378").new(self)
 	
 	chart.initialise_game()
+	metronome.bpm = chart.bpm
 	await chart.run()
 
 
@@ -37,14 +38,18 @@ func create_viewport() -> SubViewportContainer:
 	var container = SubViewportContainer.new()
 	var subview = SubViewport.new()
 	
+	add_child(container)
+	container.add_child(subview)
+	
 	subview.size_2d_override_stretch = true
 	subview.size_2d_override = VIEWPORT_SIZE_WII
 	
+	print(subview.size_2d_override)
 	container.stretch = true
-	container.add_child(subview)
+	container.size.x = ProjectSettings.get_setting("display/window/size/viewport_width")
+	container.size.y = ProjectSettings.get_setting("display/window/size/viewport_height")
 	
 	viewports.append(container)
-	add_child(container)
 	
 	return container
 
