@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://cxu6iqbtwntbf" path="res://src/scenes/core/title/gamebutton.tscn" id="1_uoode"]
 [ext_resource type="Script" uid="uid://bq3706hx8u378" path="res://charts/rvlforkliftertest.gd" id="2_u8x4y"]
 [ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="3_awlx1"]
+[ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="4_awlx1"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 
@@ -14,6 +15,14 @@ offset_bottom = 100.0
 theme_override_font_sizes/font_size = 38
 text = "amazing rhythm heaven title screen"
 
+[node name="Label2" type="Label" parent="." unique_id=787580003]
+offset_left = 72.0
+offset_top = 261.0
+offset_right = 200.0
+offset_bottom = 285.0
+theme_override_font_sizes/font_size = 17
+text = "hi tibby"
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=50734216]
 offset_left = 263.0
 offset_top = 123.0
@@ -24,3 +33,8 @@ offset_bottom = 397.0
 layout_mode = 2
 chart = ExtResource("2_u8x4y")
 song = ExtResource("3_awlx1")
+
+[node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]
+position = Vector2(-157, 69)
+scale = Vector2(0.2857143, 0.2857143)
+texture = ExtResource("4_awlx1")
