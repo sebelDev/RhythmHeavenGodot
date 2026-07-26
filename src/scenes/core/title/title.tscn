@@ -3,7 +3,7 @@
 [ext_resource type="FontFile" uid="uid://beet421f72q6" path="res://assets/fonts/kurokane.otf" id="1_t35ua"]
 [ext_resource type="PackedScene" uid="uid://cxu6iqbtwntbf" path="res://src/scenes/core/title/gamebutton.tscn" id="1_uoode"]
 [ext_resource type="Script" uid="uid://bq3706hx8u378" path="res://charts/rvlforkliftertest.gd" id="2_u8x4y"]
-[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="3_awlx1"]
+[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/rvl_forklifter.wav" id="3_awlx1"]
 [ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="4_awlx1"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]

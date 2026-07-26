@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c1fct14jge463"
-path="res://.godot/imported/KUSIZASI.wav-827535602f28b0090ce1bcf5fd6bb112.sample"
+path="res://.godot/imported/rvl_forklifter.wav-d69da0e270de1c98d55e40f0375f5dc6.sample"
 
 [deps]
 
-source_file="res://assets/audio/bgm/KUSIZASI.wav"
-dest_files=["res://.godot/imported/KUSIZASI.wav-827535602f28b0090ce1bcf5fd6bb112.sample"]
+source_file="res://assets/audio/bgm/rvl_forklifter.wav"
+dest_files=["res://.godot/imported/rvl_forklifter.wav-d69da0e270de1c98d55e40f0375f5dc6.sample"]
 
 [params]
 

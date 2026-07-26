@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bfwywweo1h3bc"]
 
 [ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://src/scenes/core/game.gd" id="1_yufto"]
-[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/KUSIZASI.wav" id="2_276xm"]
+[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/rvl_forklifter.wav" id="2_276xm"]
 [ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="3_lcg6w"]
 [ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="4_wvkjt"]
 
