@@ -45,6 +45,14 @@ func flick_food(tick: int, type := FoodType.PEA):
 		var animation_player = pea.get_node("Fly")
 		var custom_speed = 1 / (root.metronome.get_spb() * 2)
 		
+		pea.index = 1
+		if type == FoodType.BURGER_TOP:
+			pea.index = 16
+		elif type == FoodType.BURGER_MIDDLE:
+			pea.index = 31
+		elif type == FoodType.BURGER_BOTTOM:
+			pea.index = 46
+		
 		animation_player.play("Fly", 0, custom_speed)
 		
 		# Delete when the animation is finished

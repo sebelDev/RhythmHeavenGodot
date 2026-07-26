@@ -11,23 +11,27 @@ const VIEWPORT_SIZE_WII := Vector2(834, 456)
 
 var viewports: Array[SubViewportContainer] = []
 
-## The current game engine
-var engine: GameEngine
+@export var chart_script: Script
+@export var song_stream: AudioStream
 
 func _ready() -> void:
 	
-	#BreadFactory.new().bxcad_to_resource("res://assets/sprites/forklifter/fork.brcad")
-	var chart = load("uid://bq3706hx8u378").new(self)
+	song.stream = song_stream
+	song.play()
 	
-	chart.initialise_game()
-	metronome.bpm = chart.bpm
-	await chart.run()
+	# TODO: make a different object handle chart loading and executing to make the game more self-contained
+	if chart_script != null and song_stream != null:
+		var chart = chart_script.new(self)
+		
+		chart.initialise_game()
+		metronome.bpm = chart.bpm
+		await chart.run()
 
 
 func load_engine(scene_path: String) -> GameEngine:
 	
-	var packed = ResourceLoader.load(scene_path)
-	engine = packed.instantiate()
+	var packed = ResourceLoader.load(scene_path) as PackedScene
+	var engine = packed.instantiate()
 	engine.root = self
 	
 	return engine
@@ -52,15 +56,3 @@ func create_viewport() -> SubViewportContainer:
 	viewports.append(container)
 	
 	return container
-
-
-func change_engine(scene_path: String) -> void:
-	
-	if engine != null:
-		engine.queue_free()
-		engine = null
-	
-	var packed = ResourceLoader.load(scene_path)
-	engine = packed.instantiate()
-	engine.root = self
-	viewport.add_child(engine)

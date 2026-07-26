@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://7nyth4ah0blo"]
+
+[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/engines/game_engine.tscn" id="1_ultw8"]
+
+[node name="GameEngine" unique_id=147668671 instance=ExtResource("1_ultw8")]

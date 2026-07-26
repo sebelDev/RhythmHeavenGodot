@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Rhythm Heaven Godot"
-run/main_scene="uid://bfwywweo1h3bc"
+run/main_scene="uid://dpdhgjmfwu5eq"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 AccuracyManager="*uid://b8i0jad3o55di"
+Global="*uid://c3nirthpijabn"
 
 [display]
 

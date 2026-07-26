@@ -32,53 +32,32 @@ func run() -> void:
 	await rest(24)
 	
 	await rest(24 * 4)
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 	
+	engine.eat_food()
 	for i in 8:
 		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
 		await rest(12)
+	engine.next_food = RvlForkLifter.FoodType.BURGER_TOP
 	
 	await rest(96)
 	
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-	
-	await rest(96)
-	await rest(96)
 	engine.eat_food()
 	
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-	
-	await rest(96)
-	
-	for i in 8:
-		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-		await rest(12)
-	
-	await rest(96)
-	
-	for i in 8:
-		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-		await rest(48 / 3)
-	
-	#region
-	await rest(96)
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-	await rest(12)
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	#region Burger test
 	await rest(48)
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-	await rest(12)
-	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-	await rest(12)
+	engine.next_food = RvlForkLifter.FoodType.BURGER_MIDDLE
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.BURGER_TOP)
+	await rest(32)
+	engine.next_food = RvlForkLifter.FoodType.BURGER_BOTTOM
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.BURGER_MIDDLE)
+	await rest(32)
+	engine.next_food = RvlForkLifter.FoodType.PEA
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.BURGER_BOTTOM)
+	await rest(32)
+	
+	await rest(96)
+	await rest(48)
+	engine.eat_food()
 	#endregion
 	
-	await rest(96)
-	await rest(96)
-	engine.eat_food()
-	
-	await rest(48)
-	await rest(24)
-	
-	for i in 48:
-		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-		await rest(randi_range(24, 48))
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)

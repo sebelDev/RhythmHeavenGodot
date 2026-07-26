@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://cxu6iqbtwntbf"]
+
+[ext_resource type="Script" uid="uid://cmjagl7ah3ovr" path="res://src/scenes/core/title/gamebutton.gd" id="1_4tuur"]
+
+[node name="Button" type="Button" unique_id=773116280]
+text = "Fork Lifter"
+script = ExtResource("1_4tuur")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]
