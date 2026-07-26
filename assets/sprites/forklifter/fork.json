@@ -4263,69 +4263,7 @@
             "flip_y": false,
             "opacity": 255
           }
-        ]
-      }
-    ],
-    "unk2": 0,
-    "animations": [
-      {
-        "name": null,
-        "unk": 0,
-        "steps": [
-          {
-            "sprite": 81,
-            "duration": 4,
-            "unk0": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "rotation": 0.0,
-            "opacity": 255,
-            "unk1": [
-              0,
-              0,
-              0
-            ]
-          }
-        ]
-      },
-      {
-        "name": null,
-        "unk": 0,
-        "steps": [
-          {
-            "sprite": 64,
-            "duration": 4,
-            "unk0": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "rotation": 0.0,
-            "opacity": 255,
-            "unk1": [
-              0,
-              0,
-              0
-            ]
-          }
-        ]
-      },
-      {
-        "name": null,
-        "unk": 0,
-        "steps": [
-          {
-            "sprite": 71,
-            "duration": 2,
-            "unk0": 0,
-            "scale_x": 1.0,
-            "scale_y": 1.0,
-            "rotation": 0.0,
-            "opacity": 255,
-            "unk1": [
-              0,
-              0,
-              0
-            ]
-          },
+29012121212121212
           {
             "sprite": 72,
             "duration": 5,

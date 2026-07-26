@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://d34nlb7t00j1a"]
+
+[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/engines/game_engine.tscn" id="1_82vc0"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_0nblj"]
+[ext_resource type="PackedScene" uid="uid://txwbudcqwpov" path="res://src/scenes/engines/rvl_clappytrio/clapper.tscn" id="2_fuajo"]
+[ext_resource type="AudioStream" uid="uid://ue6ovc4hafoq" path="res://assets/audio/rvl_clappytrio/clap_0.wav" id="2_svtyy"]
+[ext_resource type="Script" uid="uid://br1ul1faluooc" path="res://src/scenes/engines/rvl_clappytrio/rvl_clappytrio.gd" id="2_xcor6"]
+[ext_resource type="Texture2D" uid="uid://cqt054pubnw83" path="res://assets/sprites/rvl_clappytrio/SOME01_2026-07-26_16-37-53.png" id="3_0nblj"]
+[ext_resource type="AudioStream" uid="uid://c6d78gl2ge4do" path="res://assets/audio/rvl_clappytrio/clap_1.wav" id="3_unpte"]
+[ext_resource type="AudioStream" uid="uid://dhic447b4jsyc" path="res://assets/audio/rvl_clappytrio/clap_2.wav" id="4_s438j"]
+[ext_resource type="Resource" uid="uid://13ym6sswd42f" path="res://assets/sprites/rvl_clappytrio/handclap.tres" id="5_iyeb5"]
+[ext_resource type="AudioStream" uid="uid://dxj7nj1qbhfqh" path="res://assets/audio/rvl_clappytrio/clap_3.wav" id="5_xcor6"]
+[ext_resource type="Texture2D" uid="uid://b04o2qjfwhk6a" path="res://assets/sprites/rvl_clappytrio/handclap.png" id="6_qwe5v"]
+[ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="6_s438j"]
+[ext_resource type="AudioStream" uid="uid://bsw1vim3d1tmj" path="res://assets/audio/rvl_clappytrio/woosh.wav" id="6_unpte"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qwe5v"]
+streams_count = 4
+stream_0/stream = ExtResource("2_svtyy")
+stream_1/stream = ExtResource("3_unpte")
+stream_2/stream = ExtResource("4_s438j")
+stream_3/stream = ExtResource("5_xcor6")
+
+[node name="GameEngine" unique_id=147668671 node_paths=PackedStringArray("clappers") instance=ExtResource("1_82vc0")]
+script = ExtResource("2_xcor6")
+clappers = [NodePath("Clapper0"), NodePath("Clapper1"), NodePath("Clapper2")]
+
+[node name="Sounds" type="Node" parent="." index="0" unique_id=229190949]
+
+[node name="Clap" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1574661876]
+stream = SubResource("AudioStreamRandomizer_qwe5v")
+max_polyphony = 48
+bus = &"SFX"
+
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1669962254]
+stream = ExtResource("6_s438j")
+bus = &"SFX"
+
+[node name="Ready" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=2061616420]
+stream = ExtResource("6_unpte")
+bus = &"SFX"
+
+[node name="Background" type="Node2D" parent="." index="1" unique_id=1570271575]
+
+[node name="L" type="Sprite2D" parent="Background" index="0" unique_id=1514196828]
+texture = ExtResource("6_qwe5v")
+centered = false
+region_enabled = true
+region_rect = Rect2(16, 16, 416, 456)
+
+[node name="R" type="Sprite2D" parent="Background" index="1" unique_id=2143465026]
+position = Vector2(416, 0)
+texture = ExtResource("6_qwe5v")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(16, 16, 416, 456)
+
+[node name="Sign3" type="Sprite2D" parent="Background" index="2" unique_id=1919375224]
+position = Vector2(192, 126)
+scale = Vector2(26.67, 1)
+texture = ExtResource("6_qwe5v")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(483, 352, 17, 72)
+
+[node name="Sign" type="Sprite2D" parent="Background" index="3" unique_id=1683346443]
+position = Vector2(164, 126)
+texture = ExtResource("6_qwe5v")
+centered = false
+region_enabled = true
+region_rect = Rect2(473, 352, 29, 72)
+
+[node name="Sign2" type="Sprite2D" parent="Background" index="4" unique_id=1036293440]
+position = Vector2(640, 126)
+texture = ExtResource("6_qwe5v")
+centered = false
+flip_h = true
+region_enabled = true
+region_rect = Rect2(473, 352, 29, 72)
+
+[node name="TrioTiming" parent="Background" index="5" unique_id=45776838 instance=ExtResource("2_0nblj")]
+position = Vector2(-96, -347)
+bxcad = ExtResource("5_iyeb5")
+index = 29
+
+[node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1165061865]
+modulate = Color(1, 1, 1, 0.1764706)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("3_0nblj")
+centered = false
+
+[node name="Clapper0" parent="." index="3" unique_id=109880400 instance=ExtResource("2_fuajo")]
+position = Vector2(272, 406)
+
+[node name="Clapper1" parent="." index="4" unique_id=1162573541 instance=ExtResource("2_fuajo")]
+position = Vector2(416, 406)
+
+[node name="Clapper2" parent="." index="5" unique_id=937493624 instance=ExtResource("2_fuajo")]
+position = Vector2(560, 406)

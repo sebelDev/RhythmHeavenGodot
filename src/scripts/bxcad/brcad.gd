@@ -19,14 +19,9 @@ class_name BRCAD extends BXCAD
 
 @export var animations: Array[CellAnimation]
 
-static func from_bytes(bytes: PackedByteArray) -> BRCAD:
-	
-	return
-
-
 static func from_file(file: FileAccess) -> BRCAD:
 	
-	'''
+	''' Basic decoding
 	let timestamp = u32::read_from(f, Self::BYTE_ORDER)?;
     let unk0 = u32::read_from(f, Self::BYTE_ORDER)?;
     let spritesheet_num = u16::read_from(f, Self::BYTE_ORDER)?;
@@ -84,7 +79,7 @@ static func from_file(file: FileAccess) -> BRCAD:
 		
 		new.sprites.append(sprite)
 	
-	'''
+	''' Sprite decoding
 	for _ in 0..sprite_count {
 		let parts_count = u16::read_from(f, Self::BYTE_ORDER)?;
 		let unk = u16::read_from(f, Self::BYTE_ORDER)?; //unknown
@@ -154,7 +149,7 @@ static func from_file(file: FileAccess) -> BRCAD:
 			#file.get_var()
 		
 	
-	'''
+	''' Animation decoding
 	 let animation_count = u16::read_from(f, Self::BYTE_ORDER)?;
         let unk2 = u16::read_from(f, Self::BYTE_ORDER)?; //unknown
         let mut animations = vec![];

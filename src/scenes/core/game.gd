@@ -1,3 +1,4 @@
+## Runs.. a rhythm game... oh wow
 class_name Game extends Node
 
 const VIEWPORT_SIZE_WII := Vector2(834, 456)
