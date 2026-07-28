@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://bq3706hx8u378" path="res://charts/rvlforkliftertest.gd" id="2_u8x4y"]
 [ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/rvl_forklifter.wav" id="3_awlx1"]
 [ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="4_awlx1"]
+[ext_resource type="AudioStream" uid="uid://cp8tqgsig1oup" path="res://assets/audio/bgm/rvl_clappytrio.wav" id="5_7dx72"]
+[ext_resource type="Script" uid="uid://db51v5mrasgqt" path="res://charts/rvl_clappytrio.gd" id="5_47m5e"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 
@@ -40,6 +42,8 @@ song = ExtResource("3_awlx1")
 [node name="Button2" parent="VBoxContainer" unique_id=777163314 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "The Clappy Trio"
+chart = ExtResource("5_47m5e")
+song = ExtResource("5_7dx72")
 
 [node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]
 position = Vector2(-157, 69)
