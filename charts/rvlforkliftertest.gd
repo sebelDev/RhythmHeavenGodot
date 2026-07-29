@@ -9,7 +9,7 @@ func run() -> void:
 	
 	# Load the fork lifter engine
 	var viewport = root.create_viewport()
-	var engine: RvlForkLifter = root.load_engine("uid://cqskclq1iqs05")
+	var engine: GameEngine = root.load_engine("uid://cqskclq1iqs05") as RvlForkLifter
 	viewport.add_child(engine)
 	
 	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
@@ -60,4 +60,18 @@ func run() -> void:
 	engine.eat_food()
 	#endregion
 	
+	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+	
+	await rest(96)
+	await rest(48)
+	
+	engine.queue_free()
+	engine = root.load_engine("uid://dbgny5ip0utgf") as GameEngine
+	viewport.add_child(engine)
+	
+	await rest(48 * 3)
+	
+	engine.queue_free()
+	engine = root.load_engine("uid://cqskclq1iqs05") as RvlForkLifter
+	viewport.add_child(engine)
 	engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)

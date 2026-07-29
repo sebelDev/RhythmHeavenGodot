@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dbgny5ip0utgf"]
+
+[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/engines/game_engine.tscn" id="1_q1skj"]
+[ext_resource type="Texture2D" uid="uid://dix5m1dlhxfc6" path="res://assets/sprites/xci_hooptrundling/main.tex.png" id="2_4x0ii"]
+[ext_resource type="Texture2D" uid="uid://d2c21gx1hpqra" path="res://assets/sprites/xci_hooptrundling/bg.tex.png" id="3_ip57n"]
+
+[node name="HoopTrundling" unique_id=147668671 instance=ExtResource("1_q1skj")]
+
+[node name="Main_tex" type="Sprite2D" parent="." index="0" unique_id=1936692925]
+position = Vector2(344, 192)
+texture = ExtResource("2_4x0ii")
+
+[node name="Bg_tex" type="Sprite2D" parent="." index="1" unique_id=690981017]
+position = Vector2(1152, 24)
+texture = ExtResource("3_ip57n")

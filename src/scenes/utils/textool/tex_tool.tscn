@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://deyqisng0rxhf"]
+
+[ext_resource type="Script" uid="uid://cey7ngvvyi7sq" path="res://src/scenes/utils/textool/tex_tool.gd" id="1_lambj"]
+
+[node name="TexTool" type="Control" unique_id=1297769858]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lambj")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1877173587]
+layout_mode = 0
+offset_left = 115.0
+offset_top = 45.0
+offset_right = 155.0
+offset_bottom = 85.0
+stretch_mode = 2

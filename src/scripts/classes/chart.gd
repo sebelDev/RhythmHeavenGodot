@@ -34,10 +34,7 @@ func rest(duration: int) -> void:
 	
 	var complete_tick: int = current_tick + duration
 	
-	while metronome.tick < complete_tick:
-		await tree.process_frame
-	
-	current_tick = complete_tick
+	await rest_until(complete_tick)
 
 
 ## Load stuff? Set the BPM.

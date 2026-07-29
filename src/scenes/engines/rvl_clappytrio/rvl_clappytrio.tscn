@@ -21,7 +21,7 @@ stream_1/stream = ExtResource("3_unpte")
 stream_2/stream = ExtResource("4_s438j")
 stream_3/stream = ExtResource("5_xcor6")
 
-[node name="GameEngine" unique_id=147668671 node_paths=PackedStringArray("clappers") instance=ExtResource("1_82vc0")]
+[node name="ClappyTrio" unique_id=147668671 node_paths=PackedStringArray("clappers") instance=ExtResource("1_82vc0")]
 script = ExtResource("2_xcor6")
 clappers = [NodePath("Clapper0"), NodePath("Clapper1"), NodePath("Clapper2")]
 
