@@ -35,6 +35,8 @@ func _process(delta: float) -> void:
 			var result = AccuracyManager.get_input_result(root.metronome.tick, i)
 			
 			if result != AccuracyManager.GHOST_INPUT:
+				
+				print(result)
 				ghost = false
 				inputs.erase(i)
 				

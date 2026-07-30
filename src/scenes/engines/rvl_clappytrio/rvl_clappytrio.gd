@@ -4,6 +4,7 @@ class_name RvlClappyTrio extends GameEngine
 
 @onready var boing: AudioStreamPlayer = $Sounds/Boing
 @onready var clap: AudioStreamPlayer = $Sounds/Clap
+@onready var ready_sound: AudioStreamPlayer = $Sounds/Ready
 
 ## What input the player is supposed to clap on
 var next_clap: int = 100
@@ -15,6 +16,18 @@ func single_clap(num: int) -> void:
 	
 	clappers[num].animator.play("clap")
 	clap.play()
+
+
+func ready_cue(determined := false) -> void:
+	
+	ready_sound.play()
+	
+	for c in clappers:
+		
+		if determined:
+			c.animator.play("determined")
+		else:
+			c.animator.play("ready")
 
 
 ## After 2*time ticks, the player has to press the A button to clap.
