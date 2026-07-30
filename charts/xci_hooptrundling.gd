@@ -1,0 +1,53 @@
+extends Chart
+
+func initialise_game():
+	bpm = 100.0
+
+
+func run() -> void:
+	
+	# Load the hoop trundling engine
+	var viewport = root.create_viewport()
+	var engine: GameEngine = root.load_engine("uid://dbgny5ip0utgf") as XciHoopTrundling
+	viewport.add_child(engine)
+	
+	await rest(96)
+	await rest(96)
+	
+	for i in 4:
+		engine.spawn_cue(current_tick)
+		await rest(48 * 4)
+	
+	for i in 4:
+		engine.spawn_cue(current_tick)
+		await rest(48 * 2)
+	
+	for i in 2:
+		engine.spawn_cue(current_tick)
+		await rest(48)
+	
+	for i in 8:
+		engine.spawn_cue(current_tick)
+		await rest(24)
+	
+	for i in 8:
+		engine.spawn_cue(current_tick)
+		await rest(12)
+	
+	await rest(96)
+	
+	# Fork lifter time
+	engine.queue_free()
+	engine = root.load_engine("uid://cqskclq1iqs05") as RvlForkLifter
+	viewport.add_child(engine)
+	
+	for i in 4:
+		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
+		await rest(24)
+	
+	await rest(96)
+	
+	engine.queue_free()
+	engine = root.load_engine("uid://dbgny5ip0utgf") as XciHoopTrundling
+	viewport.add_child(engine)
+	engine.spawn_cue(current_tick)

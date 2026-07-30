@@ -9,10 +9,18 @@ var last_beat: float = 0.0
 
 var tick: float = 0.0
 
+var schedule: Dictionary[int, Array] = {}
+
 ## seconds per beat
 func get_spb() -> float:
 	
 	return 60.0 / bpm
+
+
+## Schedules the callable [param c] to be called on tick [param t]
+func schedule_callable(t: int, c: Callable) -> void:
+	
+	schedule.get_or_add(t, []).append(c)
 
 
 func _process(_delta: float) -> void:
@@ -29,3 +37,11 @@ func _process(_delta: float) -> void:
 	
 	beat = playback_position / spb
 	tick = floor(beat * 48.0)
+	
+	for t in schedule:
+		if tick >= t:
+			for c: Callable in schedule[t]:
+				
+				if c.is_valid():
+					c.call()
+			schedule.erase(t)

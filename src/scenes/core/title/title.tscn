@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="4_awlx1"]
 [ext_resource type="AudioStream" uid="uid://cp8tqgsig1oup" path="res://assets/audio/bgm/rvl_clappytrio.wav" id="5_7dx72"]
 [ext_resource type="Script" uid="uid://db51v5mrasgqt" path="res://charts/rvl_clappytrio.gd" id="5_47m5e"]
+[ext_resource type="Script" uid="uid://kp8ktlyhh5i8" path="res://charts/xci_hooptrundling.gd" id="7_bguy8"]
+[ext_resource type="AudioStream" uid="uid://bmrd1a30wpskp" path="res://assets/audio/practice/groove/tutorial_common_L_00_bpm100.cwv.wav" id="7_sl6gs"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 
@@ -44,6 +46,12 @@ layout_mode = 2
 text = "The Clappy Trio"
 chart = ExtResource("5_47m5e")
 song = ExtResource("5_7dx72")
+
+[node name="Button3" parent="VBoxContainer" unique_id=1181429385 instance=ExtResource("1_uoode")]
+layout_mode = 2
+text = "Hoop Trundling"
+chart = ExtResource("7_bguy8")
+song = ExtResource("7_sl6gs")
 
 [node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]
 position = Vector2(-157, 69)
