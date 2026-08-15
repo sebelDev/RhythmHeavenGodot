@@ -43,13 +43,16 @@ func _process(delta: float) -> void:
 				if abs(result) < 2:
 					po.play()
 					jump_just.play()
+					AccuracyManager.accurate_input.emit(result)
 				else:
+					AccuracyManager.perfect_loss.emit()
 					ghost_jump.play()
 					# Play barely sound after
 					root.metronome.schedule_callable(root.metronome.tick + 24, miss_touch.play)
 					root.metronome.schedule_callable(root.metronome.tick + 24, cough.play)
 		
 		if ghost:
+			AccuracyManager.perfect_loss.emit()
 			ghost_jump.play()
 	
 	

@@ -79,7 +79,7 @@ func run() -> void:
 	
 	for i in 8:
 		engine.flick_food(current_tick, RvlForkLifter.FoodType.PEA)
-		await rest(12)
+		await rest(48 / 3)
 	
 	await rest(96)
 	
@@ -88,3 +88,23 @@ func run() -> void:
 	viewport.add_child(engine)
 	engine.spawn_cue(current_tick)
 	
+	
+	await rest(48 * 4)
+	
+	engine.queue_free()
+	engine = root.load_engine("uid://d34nlb7t00j1a") as RvlClappyTrio
+	viewport.add_child(engine)
+	
+	engine.ready_cue(true)
+	await rest(48)
+	
+	await engine.async_cue_input(self, current_tick, 24)
+	
+	await rest(48)
+	
+	engine.beat_animation()
+	await rest(48)
+	engine.beat_animation()
+	await rest(48)
+	engine.beat_animation()
+	await rest(48)

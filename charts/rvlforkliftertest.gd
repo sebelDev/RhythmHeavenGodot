@@ -66,8 +66,9 @@ func run() -> void:
 	await rest(48)
 	
 	engine.queue_free()
-	engine = root.load_engine("uid://dbgny5ip0utgf") as GameEngine
+	engine = root.load_engine("uid://dbgny5ip0utgf") as XciHoopTrundling
 	viewport.add_child(engine)
+	engine.spawn_cue(current_tick)
 	
 	await rest(48 * 3)
 	
