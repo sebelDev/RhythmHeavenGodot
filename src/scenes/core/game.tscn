@@ -1,28 +1,68 @@
-[gd_scene format=3 uid="uid://bfwywweo1h3bc"]
+[gd_scene format=3 uid="uid://dm0fqcubj50vd"]
 
-[ext_resource type="Script" uid="uid://c2klhwoktekwo" path="res://src/scenes/core/game.gd" id="1_yufto"]
-[ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/rvl_forklifter.wav" id="2_276xm"]
-[ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="3_lcg6w"]
-[ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="4_wvkjt"]
+[ext_resource type="Script" uid="uid://cmx3v6vgaitgy" path="res://src/scenes/core/game.gd" id="1_yufto"]
+[ext_resource type="PackedScene" uid="uid://bfwywweo1h3bc" path="res://src/scenes/core/game_runner.tscn" id="2_7bvoc"]
+[ext_resource type="FontFile" uid="uid://beet421f72q6" path="res://assets/fonts/kurokane.otf" id="3_mqqb4"]
+[ext_resource type="Script" uid="uid://1bag53brdd3i" path="res://src/scenes/core/pause_menu.gd" id="3_wvkjt"]
 
-[node name="MainGame" type="CanvasLayer" unique_id=855579460]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvkjt"]
+bg_color = Color(0, 1, 0, 0.52156866)
+
+[sub_resource type="Theme" id="Theme_brlus"]
+Button/fonts/font = ExtResource("3_mqqb4")
+Button/styles/focus = SubResource("StyleBoxFlat_wvkjt")
+
+[node name="Game" type="Node" unique_id=1008801759]
+process_mode = 3
 script = ExtResource("1_yufto")
 
-[node name="Song" type="AudioStreamPlayer" parent="." unique_id=513034890]
-stream = ExtResource("2_276xm")
-bus = &"Music"
+[node name="MainGame" parent="." unique_id=855579460 instance=ExtResource("2_7bvoc")]
+process_mode = 1
 
-[node name="Beep" type="AudioStreamPlayer" parent="." unique_id=1984945465]
-stream = ExtResource("3_lcg6w")
-bus = &"SFX"
+[node name="PauseMenu" type="CanvasLayer" parent="." unique_id=778719172]
+process_mode = 2
+layer = 10
+visible = false
+script = ExtResource("3_wvkjt")
 
-[node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("4_wvkjt")]
-song = NodePath("../Song")
-
-[node name="ColorRect" type="ColorRect" parent="." unique_id=691158609]
+[node name="ColorRect" type="ColorRect" parent="PauseMenu" unique_id=834889158]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0, 0, 0, 1)
+theme = SubResource("Theme_brlus")
+color = Color(1, 1, 1, 0.4392157)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/ColorRect" unique_id=386160594]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -128.5
+offset_top = -128.5
+offset_right = 128.5
+offset_bottom = 128.5
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Resume" type="Button" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=244432783]
+layout_mode = 2
+text = "Resume"
+
+[node name="Restart" type="Button" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=1629608510]
+layout_mode = 2
+text = "Restart"
+
+[node name="Quit" type="Button" parent="PauseMenu/ColorRect/VBoxContainer" unique_id=579723078]
+layout_mode = 2
+text = "Quit"
+
+[connection signal="unpause" from="PauseMenu" to="." method="_on_pause_menu_unpause"]
+[connection signal="visibility_changed" from="PauseMenu" to="PauseMenu" method="_on_visibility_changed" flags=3]
+[connection signal="pressed" from="PauseMenu/ColorRect/VBoxContainer/Resume" to="PauseMenu" method="_on_resume_pressed"]
+[connection signal="pressed" from="PauseMenu/ColorRect/VBoxContainer/Restart" to="PauseMenu" method="_on_restart_pressed"]
+[connection signal="pressed" from="PauseMenu/ColorRect/VBoxContainer/Quit" to="PauseMenu" method="_on_quit_pressed"]

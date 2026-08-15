@@ -1,65 +1,32 @@
-## Runs.. a rhythm game... oh wow
-class_name Game extends Node
+extends Node
 
-const VIEWPORT_SIZE_FEVER := Vector2(834, 456)
-const VIEWPORT_SIZE_GROOVE := Vector2(1920, 1080)
+@onready var main_game: Game = $MainGame
+@onready var pause_menu: CanvasLayer = $PauseMenu
 
-const SCREEN_SIZES = {
-	GameEngine.GameConsole.WII: VIEWPORT_SIZE_FEVER,
-	GameEngine.GameConsole.SWITCH: VIEWPORT_SIZE_GROOVE
-}
+var paused := false:
+	set(value):
+		paused = value
+		pause_menu.visible = paused
+		get_tree().paused = paused
 
-@onready var song: AudioStreamPlayer = $Song
-@onready var beep: AudioStreamPlayer = $Beep
-
-@onready var viewport: SubViewport = $SubViewportContainer/SubViewport
-
-@onready var metronome: Metronome = $Metronome
-
-var viewports: Array[SubViewportContainer] = []
-
-@export var chart_script: Script
-@export var song_stream: AudioStream
 
 func _ready() -> void:
 	
-	song.stream = song_stream
-	song.play()
-	
-	# TODO: make a different object handle chart loading and executing to make the game more self-contained
-	if chart_script != null and song_stream != null:
-		var chart = chart_script.new(self)
-		
-		chart.initialise_game()
-		metronome.bpm = chart.bpm
-		await chart.run()
+	main_game.song_stream = Global.current_song_stream
+	main_game.chart_script = Global.current_chart_script
+	await main_game.start()
 
 
-func load_engine(scene_path: String) -> GameEngine:
+func _process(delta: float) -> void:
 	
-	var packed = ResourceLoader.load(scene_path) as PackedScene
-	var engine = packed.instantiate()
-	engine.root = self
-	
-	return engine
+	if Input.is_action_just_pressed("pause"):
+		paused = not paused
 
 
-func create_viewport(size := VIEWPORT_SIZE_FEVER) -> SubViewportContainer:
+func _on_pause_menu_unpause() -> void:
+	paused = false
+
+
+func _exit_tree() -> void:
 	
-	var container = SubViewportContainer.new()
-	var subview = SubViewport.new()
-	
-	add_child(container)
-	container.add_child(subview)
-	
-	subview.size_2d_override_stretch = true
-	subview.size_2d_override = size
-	subview.name = "SubViewport"
-	
-	container.stretch = true
-	container.size.x = ProjectSettings.get_setting("display/window/size/viewport_width")
-	container.size.y = ProjectSettings.get_setting("display/window/size/viewport_height")
-	
-	viewports.append(container)
-	
-	return container
+	get_tree().paused = false

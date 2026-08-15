@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://dpdhgjmfwu5eq"]
 
+[ext_resource type="Script" uid="uid://oafcjyc0i2dg" path="res://src/scenes/core/title/title.gd" id="1_lhvge"]
 [ext_resource type="FontFile" uid="uid://beet421f72q6" path="res://assets/fonts/kurokane.otf" id="1_t35ua"]
 [ext_resource type="PackedScene" uid="uid://cxu6iqbtwntbf" path="res://src/scenes/core/title/gamebutton.tscn" id="1_uoode"]
 [ext_resource type="Script" uid="uid://bq3706hx8u378" path="res://charts/rvlforkliftertest.gd" id="2_u8x4y"]
@@ -11,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://bmrd1a30wpskp" path="res://assets/audio/practice/groove/tutorial_common_L_00_bpm100.cwv.wav" id="7_sl6gs"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
+script = ExtResource("1_lhvge")
 
 [node name="Label" type="Label" parent="." unique_id=1977219937]
 offset_left = 57.0
@@ -50,6 +52,12 @@ song = ExtResource("5_7dx72")
 [node name="Button3" parent="VBoxContainer" unique_id=1181429385 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "Hoop Trundling"
+chart = ExtResource("7_bguy8")
+song = ExtResource("7_sl6gs")
+
+[node name="Button4" parent="VBoxContainer" unique_id=2125971664 instance=ExtResource("1_uoode")]
+layout_mode = 2
+text = "Air Rally"
 chart = ExtResource("7_bguy8")
 song = ExtResource("7_sl6gs")
 

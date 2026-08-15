@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://u186vogeso0n"]
+
+[ext_resource type="Script" uid="uid://dparnfuns1w2j" path="res://src/scenes/rhythm/input_tracker.gd" id="1_vveb6"]
+
+[node name="InputTracker" type="Node" unique_id=295016125]
+script = ExtResource("1_vveb6")
