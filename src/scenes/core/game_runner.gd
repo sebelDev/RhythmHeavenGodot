@@ -15,6 +15,7 @@ const SCREEN_SIZES = {
 @onready var viewport: SubViewport = $SubViewportContainer/SubViewport
 
 @onready var metronome: Metronome = $Metronome
+@onready var input_tracker: Node = $InputTracker
 
 var viewports: Array[SubViewportContainer] = []
 

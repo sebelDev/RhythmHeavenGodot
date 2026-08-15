@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://c1fct14jge463" path="res://assets/audio/bgm/rvl_forklifter.wav" id="2_276xm"]
 [ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="3_lcg6w"]
 [ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="4_wvkjt"]
+[ext_resource type="PackedScene" uid="uid://u186vogeso0n" path="res://src/scenes/rhythm/input_tracker.tscn" id="5_8uxoj"]
 
 [node name="MainGame" type="CanvasLayer" unique_id=855579460]
 script = ExtResource("1_yufto")
@@ -26,3 +27,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="InputTracker" parent="." unique_id=295016125 node_paths=PackedStringArray("metronome") instance=ExtResource("5_8uxoj")]
+metronome = NodePath("../Metronome")
