@@ -10,11 +10,13 @@ const GHOST_INPUT = 99
 
 @export var metronome: Metronome
 
+## Timing windows
 var ace: int = 4
 var just_0: int = 8
 var just_1: int = 10
 var barely: int = 12
 
+## Cues currently in line
 var cues: Array[Cue]
 
 ## If true, no inputs the user makes will go through.
@@ -87,13 +89,9 @@ class Cue extends RefCounted:
 		return GHOST_INPUT
 
 
-
-func _process(_delta: float) -> void:
+## Delete all missed/invalid cues
+func cleanup_cues(current_tick: int) -> void:
 	
-	if metronome == null:
-		return
-	
-	# Delete all missed/invalid cues
 	for cue in cues:
 		
 		if not is_instance_valid(cue.engine):
@@ -101,7 +99,7 @@ func _process(_delta: float) -> void:
 			cues.erase(cue)
 			continue
 		
-		if metronome.tick > cue.tick + barely:
+		if current_tick > cue.tick + barely:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			
@@ -109,23 +107,49 @@ func _process(_delta: float) -> void:
 				cue.callback_miss.call(cue)
 			
 			continue
+
+
+## Acts as if the button was just pressed. Returns cues that were responded to.
+func process_button_down(actions: PackedStringArray) -> Array[Cue]:
+	
+	if inputs_disabled:
+		return []
+	
+	var responses: Array[Cue] = []
+	
+	for cue in cues:
+		
+		if not is_instance_valid(cue.engine):
+			print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
+			cues.erase(cue)
+			continue
+		
+		var result = cue.get_result(metronome.tick, self)
+		
+		if result == GHOST_INPUT:
+			continue
+		
+		responses.append(cue)
+		cue.callback_response.call(cue, result)
+		cues.erase(cue)
+	
+	return responses
+
+
+func process_button_up(actions: PackedStringArray) -> Array[Cue]:
+	
+	if inputs_disabled:
+		return []
+	
+	return []
+
+
+func _process(_delta: float) -> void:
+	
+	if metronome == null:
+		return
+	
+	cleanup_cues(metronome.tick)
 	
 	if inputs_disabled:
 		return
-	
-	if Input.is_action_just_pressed("a"):
-		
-		for cue in cues:
-			
-			if not is_instance_valid(cue.engine):
-				print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
-				cues.erase(cue)
-				continue
-			
-			var result = cue.get_result(metronome.tick, self)
-			
-			if result == GHOST_INPUT:
-				continue
-			
-			cue.callback_response.call(cue, result)
-			cues.erase(cue)

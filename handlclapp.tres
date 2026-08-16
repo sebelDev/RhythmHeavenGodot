@@ -3,9 +3,11 @@
 [ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_ou5ck"]
 [ext_resource type="Script" uid="uid://ca0mk8m48c72x" path="res://src/scripts/bxcad/bccad.gd" id="2_dfu5r"]
 [ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="3_u1vkl"]
+[ext_resource type="Texture2D" uid="uid://ckp4qofk2om6e" path="res://assets/sprites/ctr_lockstep/backbeat.png" id="4_dfu5r"]
 
 [resource]
 script = ExtResource("2_dfu5r")
 timestamp = 20131007
 texture_width = 1024
 texture_height = 1024
+texture = ExtResource("4_dfu5r")

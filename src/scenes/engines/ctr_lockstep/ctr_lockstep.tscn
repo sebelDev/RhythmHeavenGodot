@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/engines/game_engine.tscn" id="1_dd3jr"]
 [ext_resource type="Texture2D" uid="uid://clyj18qrucuxg" path="res://assets/sprites/ctr_lockstep/reference_0.png" id="2_5u1c6"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="3_uvpk4"]
+[ext_resource type="Resource" uid="uid://mpn7hsq1bky5" path="res://random_bccad.tres" id="4_uvpk4"]
 
 [node name="Lockstep" unique_id=147668671 instance=ExtResource("1_dd3jr")]
 
@@ -9,3 +11,8 @@
 modulate = Color(1, 1, 1, 0.45882353)
 position = Vector2(200, 120)
 texture = ExtResource("2_5u1c6")
+
+[node name="BXCADRenderer" parent="." index="1" unique_id=45776838 instance=ExtResource("3_uvpk4")]
+position = Vector2(-280, -266)
+bxcad = ExtResource("4_uvpk4")
+index = 26

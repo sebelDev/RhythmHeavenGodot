@@ -45,7 +45,7 @@ func render() -> void:
 	
 	clear()
 	
-	if bxcad is BRCAD:
+	if bxcad is BRCAD or bxcad is BCCAD:
 		
 		if index >= bxcad.sprites.size() - 1 or index <= 0:
 			return
@@ -101,6 +101,7 @@ func render() -> void:
 			spritepart.flip_h = part.flip_x
 			spritepart.flip_v = part.flip_y
 			
+			spritepart.modulate = part.multiply_color
 			spritepart.modulate.a = part.opacity
 			
 			spritepart.name = "Part%s" % i

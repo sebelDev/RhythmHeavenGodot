@@ -31,7 +31,7 @@ class_name CellSpritePart extends Resource
 ## A color to apply the screen blending mode with for the part in order to lighten it
 @export var screen_color: Color = Color(0, 0, 0)
 
-@export var unk1: int
+@export var unk1: Variant
 
 ## Seems to identify certain parts for the code to apply effects or other
 ## textures too, or use them as interactive pieces (see: Feed Goat game)
@@ -39,4 +39,4 @@ class_name CellSpritePart extends Resource
 @export var unk2: int
 
 ## Stereoscopic depth for the part. Not that we use this though =)
-var depth: Variant
+@export var depth: StereoDepth

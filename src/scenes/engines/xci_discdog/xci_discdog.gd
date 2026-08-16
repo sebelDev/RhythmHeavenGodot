@@ -19,6 +19,8 @@ func cue_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	@warning_ignore("narrowing_conversion")
 	
+	print(result)
+	
 	if abs(result) < 3:
 		# Catch sound. Timed relative to the player's input
 		root.metronome.schedule_callable(root.metronome.tick + 48, s_catch.play)
@@ -52,5 +54,7 @@ func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("a"):
 		
 		s_jump.play()
+		var responses = root.input_tracker.process_button_down(["a"])
 		
-		print(root.metronome.tick)
+		if responses.size() <= 0:
+			AccuracyManager.perfect_loss.emit()

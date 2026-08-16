@@ -31,15 +31,24 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 	offset += 4
 	
 	for i in sprite_count:
+		print("sprite",i)
 		
 		var sprite = CellSprite.new()
+		new.sprites.append(sprite)
 		
 		var parts_count = bytes.decode_u32(offset)
 		offset += 4
 		
+		if parts_count == null or parts_count <= 0:
+			print("Oops.")
+			continue
+		
 		for x in parts_count:
 			
+			print("part",x)
+			
 			var part = CellSpritePart.new()
+			sprite.parts.append(part)
 			part.texture_pos = Rect2(
 				bytes.decode_u16(offset),
 				bytes.decode_u16(offset + 2),
@@ -48,7 +57,7 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 			)
 			offset += 8
 			
-			part.pos = Vector2(bytes.decode_u16(offset), bytes.decode_u16(offset + 2))
+			part.pos = Vector2(bytes.decode_s16(offset), bytes.decode_s16(offset + 2))
 			offset += 4
 			part.scale = Vector2(bytes.decode_float(offset), bytes.decode_float(offset + 4))
 			offset += 8
@@ -61,10 +70,30 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 			part.flip_y = bytes.decode_u8(offset) == 1
 			offset += 1
 			
-			part.multiply_color = Color()
+			@warning_ignore("integer_division")
+			@warning_ignore("narrowing_conversion")
+			part.multiply_color = Color(bytes.decode_u8(offset) / 255, bytes.decode_u8(offset + 1) / 255, bytes.decode_u8(offset + 2) / 255)
+			offset += 3
+			@warning_ignore("integer_division")
+			part.screen_color = Color(bytes.decode_u8(offset) / 255, bytes.decode_u8(offset + 1) / 255, bytes.decode_u8(offset + 2) / 255)
+			offset += 3
+			part.opacity = bytes.decode_u8(offset)
 			offset += 1
+			
+			part.unk1 = []
+			for y in 12:
+				part.unk1.append(bytes.decode_u8(offset))
+				offset += 1
+			
+			part.designation_id = bytes.decode_u8(offset)
+			offset += 1
+			part.unk2 = bytes.decode_u16(offset)
+			offset += 2
+			
+			part.depth = StereoDepth.new(bytes.decode_float(offset), bytes.decode_float(offset + 4), bytes.decode_float(offset + 8), bytes.decode_float(offset + 12))
+			offset += 16
 	
-	'''
+	''' Sprite decoding
 	let sprite_count = u32::read_from(f, Self::BYTE_ORDER)?;
 	let mut sprites = vec![];
 	for _ in 0..sprite_count {
@@ -118,7 +147,15 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 		}
 		sprites.push(Sprite { parts });
 	}
-
+	
+	'''
+	
+	var anim_count = bytes.decode_u8(offset)
+	
+	for i in anim_count:
+		var name = bytes.get_string_from_utf8()
+	
+	''' Animation decoding
 	let anim_count = u32::read_from(f, Self::BYTE_ORDER)?;
 	let mut animations = vec![];
 	for _ in 0..anim_count {

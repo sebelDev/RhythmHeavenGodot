@@ -9,9 +9,11 @@ func _ready() -> void:
 	var file = FileAccess.open("res://assets/sprites/ctr_lockstep/backbeat.bccad", FileAccess.READ)
 	file.big_endian = false
 	
+	print("let's go")
 	var buf = file.get_buffer(file.get_length())
+	print("let's gooo")
 	var res = BCCAD.from_bytes(buf)
-	ResourceSaver.save(res, "res://handlclapp.tres")
+	ResourceSaver.save(res, "res://random_bccad.tres")
 	print("save")
 
 
