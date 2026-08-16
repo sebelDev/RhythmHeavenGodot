@@ -10,6 +10,9 @@
 [ext_resource type="Script" uid="uid://db51v5mrasgqt" path="res://charts/rvl_clappytrio.gd" id="5_47m5e"]
 [ext_resource type="Script" uid="uid://kp8ktlyhh5i8" path="res://charts/xci_hooptrundling.gd" id="7_bguy8"]
 [ext_resource type="AudioStream" uid="uid://bmrd1a30wpskp" path="res://assets/audio/practice/groove/tutorial_common_L_00_bpm100.cwv.wav" id="7_sl6gs"]
+[ext_resource type="Script" uid="uid://cgplp867gnmkw" path="res://charts/disc_dog_test.gd" id="10_s3s7e"]
+[ext_resource type="AudioStream" uid="uid://bi0alm016rhsd" path="res://assets/audio/practice/groove/tutorial_flydisc_A_00_bpm111.cwv.wav" id="11_le4ny"]
+[ext_resource type="AudioStream" uid="uid://driydht38x2hk" path="res://assets/audio/bgm/ctr_lockstep.wav" id="12_le4ny"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 script = ExtResource("1_lhvge")
@@ -57,9 +60,15 @@ song = ExtResource("7_sl6gs")
 
 [node name="Button4" parent="VBoxContainer" unique_id=2125971664 instance=ExtResource("1_uoode")]
 layout_mode = 2
-text = "Air Rally"
-chart = ExtResource("7_bguy8")
-song = ExtResource("7_sl6gs")
+text = "Disc Dog"
+chart = ExtResource("10_s3s7e")
+song = ExtResource("11_le4ny")
+
+[node name="Button5" parent="VBoxContainer" unique_id=443891234 instance=ExtResource("1_uoode")]
+layout_mode = 2
+text = "Lockstep (Megamix)"
+chart = ExtResource("10_s3s7e")
+song = ExtResource("12_le4ny")
 
 [node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]
 position = Vector2(-157, 69)

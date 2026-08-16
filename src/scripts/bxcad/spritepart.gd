@@ -1,4 +1,5 @@
 ## A small image taken directly from the texture sheet, which grouped with others creates a full frame of the animation, that is, a [Sprite]
+## This is supposed to be BRCAD/BCCAD neutral because I'm not making two separate types for this.
 class_name CellSpritePart extends Resource
 	
 ## Rectangle that defines the bounds of the SpritePart in the texture itself
@@ -23,3 +24,19 @@ class_name CellSpritePart extends Resource
 
 ## Opacity for the part
 @export var opacity: int
+
+## A color to apply the multiply blending mode with for the part in order to darken or tint it
+@export var multiply_color: Color = Color(1, 1, 1)
+
+## A color to apply the screen blending mode with for the part in order to lighten it
+@export var screen_color: Color = Color(0, 0, 0)
+
+@export var unk1: int
+
+## Seems to identify certain parts for the code to apply effects or other
+## textures too, or use them as interactive pieces (see: Feed Goat game)
+@export var designation_id: int
+@export var unk2: int
+
+## Stereoscopic depth for the part. Not that we use this though =)
+var depth: Variant

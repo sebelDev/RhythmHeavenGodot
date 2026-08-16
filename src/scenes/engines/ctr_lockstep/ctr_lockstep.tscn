@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://ca6s5ch6y1v7x"]
+
+[ext_resource type="PackedScene" uid="uid://cui4tch3it35b" path="res://src/scenes/engines/game_engine.tscn" id="1_dd3jr"]
+[ext_resource type="Texture2D" uid="uid://clyj18qrucuxg" path="res://assets/sprites/ctr_lockstep/reference_0.png" id="2_5u1c6"]
+
+[node name="Lockstep" unique_id=147668671 instance=ExtResource("1_dd3jr")]
+
+[node name="Reference0" type="Sprite2D" parent="." index="0" unique_id=631327500]
+modulate = Color(1, 1, 1, 0.45882353)
+position = Vector2(200, 120)
+texture = ExtResource("2_5u1c6")

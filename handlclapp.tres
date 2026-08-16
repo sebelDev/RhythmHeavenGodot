@@ -1,15 +1,11 @@
-[gd_resource type="Resource" script_class="BRCAD" format=3]
+[gd_resource type="Resource" script_class="BCCAD" format=3 uid="uid://cm4g6aw187xqf"]
 
-[ext_resource type="Script" path="res://src/scripts/bxcad/animation.gd" id="1_ou5ck"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/brcad.gd" id="2_dfu5r"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/sprite.gd" id="3_u1vkl"]
+[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_ou5ck"]
+[ext_resource type="Script" uid="uid://ca0mk8m48c72x" path="res://src/scripts/bxcad/bccad.gd" id="2_dfu5r"]
+[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="3_u1vkl"]
 
 [resource]
 script = ExtResource("2_dfu5r")
-unk0 = 218765834
-unk1 = 1024
-unk2 = 1024
-spritesheet_control = 13
-timestamp = 2303741511
-texture_width = 18760
-texture_height = 17490
+timestamp = 20131007
+texture_width = 1024
+texture_height = 1024

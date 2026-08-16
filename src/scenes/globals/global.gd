@@ -6,12 +6,14 @@ var current_song_stream: AudioStream
 
 func _ready() -> void:
 	
-	'''
-	var file = FileAccess.open("res://assets/sprites/rvl_clappytrio/handclap.png", FileAccess.READ)
-	var res = BRCAD.from_file(file)
+	var file = FileAccess.open("res://assets/sprites/ctr_lockstep/backbeat.bccad", FileAccess.READ)
+	file.big_endian = false
+	
+	var buf = file.get_buffer(file.get_length())
+	var res = BCCAD.from_bytes(buf)
 	ResourceSaver.save(res, "res://handlclapp.tres")
 	print("save")
-	'''
+
 
 func load_game(chart: Script = null, song: AudioStream = null) -> void:
 	

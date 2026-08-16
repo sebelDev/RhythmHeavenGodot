@@ -1,10 +1,19 @@
 class_name InputTracker extends Node
 
+## Emitted when the player does a missed action that should lose a perfect
+signal perfect_loss
+
+## Emitted by game engines when an accurate input is made
+signal accurate_input(result: int)
+
+const GHOST_INPUT = 99
+
 @export var metronome: Metronome
 
-var ace := 4
-var just := 8
-var barely := 12
+var ace: int = 4
+var just_0: int = 8
+var just_1: int = 10
+var barely: int = 12
 
 var cues: Array[Cue]
 
@@ -55,9 +64,28 @@ class Cue extends RefCounted:
 		label = l_label
 	
 	
-	func get_result(current_tick: int) -> int:
+	func get_result(current_tick: int, tracker: InputTracker) -> int:
 		
-		return 0
+		# Positive if late. Negative if early
+		var diff = current_tick - tick
+		
+		# Made it!
+		if abs(diff) <= tracker.ace:
+			return 0
+		elif abs(diff) <= tracker.just_0:
+			return 1 * sign(diff)
+		elif abs(diff) <= tracker.just_1:
+			return 2 * sign(diff)
+		elif abs(diff) <= tracker.barely:
+			return 3 * sign(diff)
+		
+		# A.
+		if accept_ghost:
+			return 3 * sign(diff)
+		
+		# The input didn't make it within any timing windows
+		return GHOST_INPUT
+
 
 
 func _process(_delta: float) -> void:
@@ -69,7 +97,7 @@ func _process(_delta: float) -> void:
 	for cue in cues:
 		
 		if not is_instance_valid(cue.engine):
-			print("Erased %s cue for tick %s" % [cue.label, cue.tick])
+			print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			continue
 		
@@ -81,3 +109,23 @@ func _process(_delta: float) -> void:
 				cue.callback_miss.call(cue)
 			
 			continue
+	
+	if inputs_disabled:
+		return
+	
+	if Input.is_action_just_pressed("a"):
+		
+		for cue in cues:
+			
+			if not is_instance_valid(cue.engine):
+				print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
+				cues.erase(cue)
+				continue
+			
+			var result = cue.get_result(metronome.tick, self)
+			
+			if result == GHOST_INPUT:
+				continue
+			
+			cue.callback_response.call(cue, result)
+			cues.erase(cue)

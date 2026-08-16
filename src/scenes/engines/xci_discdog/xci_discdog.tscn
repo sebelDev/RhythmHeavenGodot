@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://bmn2a600g0lgu" path="res://assets/audio/xci_discdog/flydisc_00_lost_00.fj.wav" id="8_ay6d4"]
 [ext_resource type="AudioStream" uid="uid://cvub581ux08x6" path="res://assets/audio/xci_discdog/flydisc_00_jump_00.fj.wav" id="8_trcgp"]
 [ext_resource type="Texture2D" uid="uid://blesr1ctas5w" path="res://assets/sprites/xci_discdog/576678.png" id="13_nuv3f"]
+[ext_resource type="AudioStream" uid="uid://0arib1kt44cy" path="res://assets/audio/xci_discdog/flydisc_00_miss_00.fj.wav" id="14_codd2"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ay6d4"]
 streams_count = 3
@@ -61,6 +62,10 @@ bus = &"SFX"
 
 [node name="Lost" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1503107776]
 stream = ExtResource("8_ay6d4")
+bus = &"SFX"
+
+[node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=161728549]
+stream = ExtResource("14_codd2")
 bus = &"SFX"
 
 [node name="Label" type="Label" parent="." index="2" unique_id=1775509755]

@@ -11,22 +11,30 @@ class_name XciDiscDog extends GameEngine
 @onready var s_alright_1: AudioStreamPlayer = $Sounds/Alright1
 
 @onready var s_lost: AudioStreamPlayer = $Sounds/Lost
+@onready var s_miss: AudioStreamPlayer = $Sounds/Miss
 
 
 ## Alright!
-func cue_response(cue: InputTracker.Cue, _result: int) -> void:
+func cue_response(cue: InputTracker.Cue, result: int) -> void:
 	
-	# Catch sound (X_ __)
-	root.metronome.schedule_callable(cue.tick + 48, s_catch.play)
+	@warning_ignore("narrowing_conversion")
 	
-	# Alright! (_X X_)
-	root.metronome.schedule_callable(cue.tick + 62, s_alright_0.play)
-	root.metronome.schedule_callable(cue.tick + 96, s_alright_0.play)
+	if abs(result) < 3:
+		# Catch sound. Timed relative to the player's input
+		root.metronome.schedule_callable(root.metronome.tick + 48, s_catch.play)
+		
+		# Alright! Timed relative to the beat
+		root.metronome.schedule_callable(cue.tick + 72, s_alright_0.play)
+		root.metronome.schedule_callable(cue.tick + 96, s_alright_1.play)
+	else:
+		
+		# Miss :(
+		root.metronome.schedule_callable(root.metronome.tick + 48, s_miss.play)
 
 
-func cue_miss(_cue: InputTracker.Cue) -> void:
+func cue_miss(cue: InputTracker.Cue) -> void:
 	
-	s_lost.play()
+	root.metronome.schedule_callable(cue.tick + 48, s_lost.play)
 
 
 func whistle_cue(current_tick: int) -> void:
