@@ -13,6 +13,7 @@
 [ext_resource type="Script" uid="uid://cgplp867gnmkw" path="res://charts/disc_dog_test.gd" id="10_s3s7e"]
 [ext_resource type="AudioStream" uid="uid://bi0alm016rhsd" path="res://assets/audio/practice/groove/tutorial_flydisc_A_00_bpm111.cwv.wav" id="11_le4ny"]
 [ext_resource type="AudioStream" uid="uid://driydht38x2hk" path="res://assets/audio/bgm/ctr_lockstep.wav" id="12_le4ny"]
+[ext_resource type="Script" uid="uid://drxx338w5xamj" path="res://charts/ctr_lockstep.gd" id="12_up1eb"]
 
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 script = ExtResource("1_lhvge")
@@ -67,7 +68,7 @@ song = ExtResource("11_le4ny")
 [node name="Button5" parent="VBoxContainer" unique_id=443891234 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "Lockstep (Megamix)"
-chart = ExtResource("10_s3s7e")
+chart = ExtResource("12_up1eb")
 song = ExtResource("12_le4ny")
 
 [node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]

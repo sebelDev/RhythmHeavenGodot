@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="3_nv20b"]
 [ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="4_gvrjv"]
 [ext_resource type="Script" uid="uid://d0siio535o21w" path="res://src/scripts/bxcad/stereo_depth.gd" id="5_ph737"]
+[ext_resource type="Texture2D" uid="uid://ckp4qofk2om6e" path="res://assets/sprites/ctr_lockstep/backbeat.png" id="6_rvybl"]
 
 [sub_resource type="Resource" id="Resource_bc0vc"]
 script = ExtResource("5_ph737")
@@ -5042,3 +5043,4 @@ sprites = Array[ExtResource("3_nv20b")]([SubResource("Resource_kkvao"), SubResou
 timestamp = 20131007
 texture_width = 1024
 texture_height = 1024
+texture = ExtResource("6_rvybl")

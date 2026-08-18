@@ -3,6 +3,7 @@ class_name Game extends Node
 
 const VIEWPORT_SIZE_FEVER := Vector2(834, 456)
 const VIEWPORT_SIZE_GROOVE := Vector2(1920, 1080)
+const VIEWPORT_SIZE_MEGAMIX := Vector2(200, 240)
 
 const SCREEN_SIZES = {
 	GameEngine.GameConsole.WII: VIEWPORT_SIZE_FEVER,

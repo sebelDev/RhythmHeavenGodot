@@ -21,6 +21,12 @@ class_name CellAnimationStep extends Resource
 
 @export var unk1: PackedInt32Array
 
+## BCCAD exclusive.
+@export var pos: Vector2
+@export var depth: float
+@export var multiply_color: Color
+@export var unk: Variant
+
 '''
 #[derive(Serialize, Deserialize, Clone)]
 pub struct AnimationStep {
