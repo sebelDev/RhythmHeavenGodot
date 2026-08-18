@@ -9,6 +9,9 @@ class_name CellAnimation extends Resource
 
 @export var steps: Array[CellAnimationStep] = []
 
+## BCCAD exclusive.
+@export var interpolation: int
+
 '''
 /// A cell animation for BRCAD, composed of different frames/[`Sprite`]s
 #[derive(Serialize, Deserialize, Clone)]

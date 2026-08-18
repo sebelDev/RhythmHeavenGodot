@@ -40,12 +40,12 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 		offset += 4
 		
 		if parts_count == null or parts_count <= 0:
-			print("Oops.")
+			#print("Oops.")
 			continue
 		
 		for x in parts_count:
 			
-			print("part",x)
+			#print("part",x)
 			
 			var part = CellSpritePart.new()
 			sprite.parts.append(part)
@@ -150,10 +150,71 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 	
 	'''
 	
-	var anim_count = bytes.decode_u8(offset)
+	var anim_count = bytes.decode_u32(offset)
+	offset += 4
+	
+	if anim_count <= 0:
+		return new
 	
 	for i in anim_count:
-		var name = bytes.get_string_from_utf8()
+		
+		var anim = CellAnimation.new()
+		new.animations.append(anim)
+		
+		# The length of the name is stored as a u8 number right before the string.
+		# Not that the code from flour would've said.
+		var name_length = bytes.decode_u8(offset)
+		offset += 1
+		
+		var name_binary := PackedByteArray([])
+		for x in offset:
+			name_binary.append(bytes.get(offset))
+			offset += 1
+		
+		var e = bytes.get(23160)
+		print(e)
+		
+		anim.name = name_binary.get_string_from_utf8()
+		
+		anim.interpolation = bytes.decode_s32(offset)
+		offset += 4
+		
+		#23160
+		var step_count = bytes.decode_u32(offset)
+		offset += 4
+		
+		for x in step_count:
+			var step = CellAnimationStep.new()
+			anim.steps.append(step)
+			
+			step.sprite = bytes.decode_u16(offset)
+			offset += 2
+			
+			step.duration = bytes.decode_u16(offset)
+			offset += 2
+			
+			step.pos = Vector2(bytes.decode_s16(offset), bytes.decode_s16(offset + 2))
+			offset += 4
+			
+			step.depth = bytes.decode_float(offset)
+			offset += 4
+			
+			step.scale = Vector2(bytes.decode_float(offset), bytes.decode_float(offset + 4))
+			offset += 8
+			
+			step.rotation = bytes.decode_float(offset)
+			offset += 4
+			
+			step.multiply_color = Color(bytes.decode_u8(offset) / 255, bytes.decode_u8(offset + 1) / 255, bytes.decode_u8(offset + 2) / 255)
+			offset += 3
+			
+			step.unk = []
+			for y in 3:
+				step.unk.append(bytes.decode_u8(offset))
+				offset += 1
+			
+			step.opacity = bytes.decode_u16(offset)
+			offset += 2
 	
 	''' Animation decoding
 	let anim_count = u32::read_from(f, Self::BYTE_ORDER)?;

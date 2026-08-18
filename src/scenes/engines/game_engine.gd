@@ -12,3 +12,24 @@ var accept_inputs := true
 func test() -> void:
 	
 	print("testing testing hello?")
+
+
+## Function for controlling inputs. Controlled by [member accept_inputs] 
+## FYI this is called BEFORE [method engine_process]
+func handle_inputs() -> void:
+	
+	pass
+
+
+## Function that runs every frame.
+func engine_process() -> void:
+	
+	pass
+
+
+func _process(delta: float) -> void:
+	
+	if accept_inputs:
+		handle_inputs()
+	
+	engine_process()
