@@ -53,6 +53,9 @@ class Cue extends RefCounted:
 	## The engine this cue came from.
 	var engine: GameEngine
 	
+	## Extra information
+	var metadata: Variant
+	
 	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine: GameEngine, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
 		
 		tick = t_tick

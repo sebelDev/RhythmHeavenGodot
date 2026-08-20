@@ -1,6 +1,6 @@
 class_name GameEngine extends Node
 
-enum GameConsole {WII, SWITCH}
+enum GameConsole {WII, SWITCH, DS3}
 
 var root: Game
 

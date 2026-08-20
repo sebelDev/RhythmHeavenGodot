@@ -30,3 +30,5 @@ color = Color(0, 0, 0, 1)
 
 [node name="InputTracker" parent="." unique_id=295016125 node_paths=PackedStringArray("metronome") instance=ExtResource("5_8uxoj")]
 metronome = NodePath("../Metronome")
+
+[connection signal="beat_passed" from="Metronome" to="Beep" method="play"]
