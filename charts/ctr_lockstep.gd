@@ -78,7 +78,7 @@ func run() -> void:
 	
 	await rest(72)
 	
-	for i in 2:
+	for i in 1:
 		
 		if i < 4:
 			root.metronome.schedule_callable(current_tick + 48, lockstep.cue_hoop.play)

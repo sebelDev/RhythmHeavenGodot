@@ -65,3 +65,11 @@ func create_viewport(size := VIEWPORT_SIZE_FEVER) -> SubViewportContainer:
 	viewports.append(container)
 	
 	return container
+
+
+func _input(event: InputEvent) -> void:
+	
+	if event.is_action_pressed("fastforward"):
+		song.pitch_scale = 3.0
+	elif event.is_action_released("fastforward"):
+		song.pitch_scale = 1.0

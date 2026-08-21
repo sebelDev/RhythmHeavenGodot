@@ -45,6 +45,7 @@ stream = ExtResource("6_m28sq")
 
 [node name="StepRight" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=600984745]
 stream = ExtResource("7_x8pqi")
+volume_db = -5.0
 
 [node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=511227761]
 stream = ExtResource("7_42m27")
