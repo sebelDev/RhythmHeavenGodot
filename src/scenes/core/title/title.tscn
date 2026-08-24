@@ -18,6 +18,11 @@
 [node name="Title" type="CanvasLayer" unique_id=1048791716]
 script = ExtResource("1_lhvge")
 
+[node name="Icon" type="Sprite2D" parent="." unique_id=1029186652]
+position = Vector2(106, 192)
+scale = Vector2(0.2857143, 0.2857143)
+texture = ExtResource("4_awlx1")
+
 [node name="Label" type="Label" parent="." unique_id=1977219937]
 offset_left = 57.0
 offset_top = 44.0
@@ -36,42 +41,48 @@ theme_override_fonts/font = ExtResource("1_t35ua")
 theme_override_font_sizes/font_size = 17
 text = "hi tibby"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=50734216]
-offset_left = 263.0
-offset_top = 123.0
-offset_right = 600.0
-offset_bottom = 397.0
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1047826879]
+clip_contents = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 243.0
+offset_top = 120.0
+offset_right = -213.0
+offset_bottom = -62.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Button" parent="VBoxContainer" unique_id=773116280 instance=ExtResource("1_uoode")]
+[node name="VBoxContainer" type="VBoxContainer" parent="ScrollContainer" unique_id=50734216]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Button" parent="ScrollContainer/VBoxContainer" unique_id=773116280 instance=ExtResource("1_uoode")]
 layout_mode = 2
 chart = ExtResource("2_u8x4y")
 song = ExtResource("3_awlx1")
 
-[node name="Button2" parent="VBoxContainer" unique_id=777163314 instance=ExtResource("1_uoode")]
+[node name="Button2" parent="ScrollContainer/VBoxContainer" unique_id=777163314 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "The Clappy Trio"
 chart = ExtResource("5_47m5e")
 song = ExtResource("5_7dx72")
 
-[node name="Button3" parent="VBoxContainer" unique_id=1181429385 instance=ExtResource("1_uoode")]
+[node name="Button3" parent="ScrollContainer/VBoxContainer" unique_id=1181429385 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "Hoop Trundling"
 chart = ExtResource("7_bguy8")
 song = ExtResource("7_sl6gs")
 
-[node name="Button4" parent="VBoxContainer" unique_id=2125971664 instance=ExtResource("1_uoode")]
+[node name="Button4" parent="ScrollContainer/VBoxContainer" unique_id=2125971664 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "Disc Dog"
 chart = ExtResource("10_s3s7e")
 song = ExtResource("11_le4ny")
 
-[node name="Button5" parent="VBoxContainer" unique_id=443891234 instance=ExtResource("1_uoode")]
+[node name="Button5" parent="ScrollContainer/VBoxContainer" unique_id=443891234 instance=ExtResource("1_uoode")]
 layout_mode = 2
 text = "Lockstep (Megamix)"
 chart = ExtResource("12_up1eb")
 song = ExtResource("12_le4ny")
-
-[node name="Icon" type="Sprite2D" parent="VBoxContainer" unique_id=1029186652]
-position = Vector2(-157, 69)
-scale = Vector2(0.2857143, 0.2857143)
-texture = ExtResource("4_awlx1")
