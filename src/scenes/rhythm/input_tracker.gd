@@ -51,12 +51,12 @@ class Cue extends RefCounted:
 	var callback_miss: Callable
 	
 	## The engine this cue came from.
-	var engine: GameEngine
+	var engine
 	
 	## Extra information
 	var metadata: Variant
 	
-	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine: GameEngine, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
+	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
 		
 		tick = t_tick
 		callback_response = c_response

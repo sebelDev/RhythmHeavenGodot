@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5l4nnm0qw857"]
+
+[ext_resource type="Script" uid="uid://c5en64fnd6oso" path="res://src/scenes/core/viewport_container.gd" id="1_jryoa"]
+
+[node name="ViewportContainer" type="SubViewportContainer" unique_id=1231679619]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+script = ExtResource("1_jryoa")
+
+[node name="Viewport" type="SubViewport" parent="." unique_id=1578590948]
+handle_input_locally = false
+size = Vector2i(1920, 1080)
+size_2d_override = Vector2i(1920, 1080)
+size_2d_override_stretch = true
+render_target_update_mode = 4

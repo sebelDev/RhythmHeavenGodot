@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Rhythm Heaven Godot"
-run/main_scene="uid://dpdhgjmfwu5eq"
+run/main_scene="uid://dojxbe1amkj5v"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://cqkd1v1r2riol"
 
@@ -26,8 +26,8 @@ Global="*uid://c3nirthpijabn"
 
 [display]
 
-window/size/viewport_width=834
-window/size/viewport_height=456
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/size/window_width_override=1920
 window/size/window_height_override=1080
 window/stretch/mode="canvas_items"
