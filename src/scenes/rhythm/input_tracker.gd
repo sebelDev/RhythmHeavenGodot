@@ -27,7 +27,8 @@ var inputs_disabled := false
 ## Represents a future input that is supposd to be made
 class Cue extends RefCounted:
 	
-	enum InputType {PRESS, HOLD, RELEASE}
+	## Hold until means the input can be held or released
+	enum InputType {PRESS, RELEASE, HOLDUNTIL}
 	
 	## A label for this cue for debugging purposes
 	var label: String = "Cue"
@@ -113,7 +114,7 @@ func cleanup_cues(current_tick: int) -> void:
 
 
 ## Acts as if the button was just pressed. Returns cues that were responded to.
-func process_button_down(actions: PackedStringArray) -> Array[Cue]:
+func process_button_down(action: String) -> Array[Cue]:
 	
 	if inputs_disabled:
 		return []
@@ -127,19 +128,28 @@ func process_button_down(actions: PackedStringArray) -> Array[Cue]:
 			cues.erase(cue)
 			continue
 		
+		if cue.type != cue.InputType.PRESS:
+			continue
+		
+		if action not in cue.actions:
+			continue
+		
 		var result = cue.get_result(metronome.tick, self)
 		
 		if result == GHOST_INPUT:
 			continue
 		
-		responses.append(cue)
-		cue.callback_response.call(cue, result)
-		cues.erase(cue)
+		cue.actions.erase(action)
+		
+		if len(cue.actions) <= 0:
+			responses.append(cue)
+			cue.callback_response.call(cue, result)
+			cues.erase(cue)
 	
 	return responses
 
 
-func process_button_up(actions: PackedStringArray) -> Array[Cue]:
+func process_button_up(action: String) -> Array[Cue]:
 	
 	if inputs_disabled:
 		return []

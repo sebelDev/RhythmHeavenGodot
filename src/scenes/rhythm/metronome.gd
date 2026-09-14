@@ -3,6 +3,7 @@ class_name Metronome extends Node
 signal beat_passed
 
 @export var song: AudioStreamPlayer
+@export var wavmark: WAVMark
 
 var bpm = 130.0
 
@@ -54,6 +55,9 @@ func _process(_delta: float) -> void:
 		return
 	
 	last_beat = beat
+	
+	if wavmark:
+		bpm = wavmark.bpm
 	
 	# 60 seconds in a minute
 	# 142 beats in a minute

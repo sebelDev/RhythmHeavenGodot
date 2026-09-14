@@ -1,8 +1,7 @@
 ## Instructs. This script is meant to be
 @abstract class_name Chart extends RefCounted
 
-var root: Game
-var metronome: Metronome
+var root: Node
 
 var tree: SceneTree
 
@@ -12,10 +11,11 @@ var current_tick: int = 0
 ## What BPM to run thesong at
 var bpm: float
 
+var preloads: Variant
+
 func _init(r_root) -> void:
 	
 	root = r_root
-	metronome = root.metronome
 	
 	tree = root.get_tree()
 
@@ -23,7 +23,7 @@ func _init(r_root) -> void:
 ## Asynchronous function. Rests until a certain time in ticks
 func rest_until(tick: int) -> void:
 	
-	while metronome.tick < tick:
+	while root.metronome.tick < tick:
 		await tree.process_frame
 	
 	current_tick = tick
@@ -37,8 +37,18 @@ func rest(duration: int) -> void:
 	await rest_until(complete_tick)
 
 
-## Load stuff? Set the BPM.
-@abstract func initialise_game()
+## This function is for if you don't know your 48 times tables.
+func rest_b(beats: int) -> void:
+	var complete_tick: int = current_tick + (beats * 48)
+	await rest_until(complete_tick)
+
+
+## A.
+@abstract func setup()
+
+
+@abstract func load_first_engine() -> GameEngine
+
 
 ## A
 @abstract func run() -> void

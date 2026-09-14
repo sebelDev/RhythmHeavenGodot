@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://5k4hmqbqptd"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_pwqkm"]
+[ext_resource type="Script" uid="uid://dr2chv7yfh74s" path="res://src/scenes/engines/xci_feedingthebeast/xci_feedingthebeast.gd" id="2_h44qh"]
+[ext_resource type="AudioStream" uid="uid://bmy0doeodv7mx" path="res://assets/audio/sfx/xci_feedingthebeast/hungry_00_bite_free_00.fj.wav" id="3_057tr"]
+[ext_resource type="Texture2D" uid="uid://cup4ro3vnrkca" path="res://assets/sprites/xci_feedingthebeast/main.png" id="4_u5p4u"]
+
+[node name="FeedingTheBeast" unique_id=138980457 instance=ExtResource("1_pwqkm")]
+script = ExtResource("2_h44qh")
+
+[node name="Sounds" type="Node" parent="." index="0" unique_id=497535706]
+
+[node name="BiteFree" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1690517389]
+stream = ExtResource("3_057tr")
+bus = &"SFX"
+
+[node name="Main" type="Sprite2D" parent="Sounds" index="1" unique_id=449534368]
+position = Vector2(690, 447)
+texture = ExtResource("4_u5p4u")
