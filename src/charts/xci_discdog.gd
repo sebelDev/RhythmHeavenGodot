@@ -19,8 +19,55 @@ func run() -> void:
 	
 	await rest_b(2)
 	
+	#region First part
 	engine.throw_disc(current_tick)
 	await rest_b(8)
 	engine.throw_disc(current_tick)
 	await rest_b(16)
 	engine.throw_disc(current_tick)
+	await rest_b(16)
+	engine.throw_disc(current_tick)
+	await rest_b(12)
+	
+	engine.throw_disc(current_tick)
+	await rest_b(8)
+	engine.throw_disc(current_tick)
+	print('Alright?')
+	await rest_b(12)
+	engine.throw_disc(current_tick, true)
+	await rest_b(16)
+	#endregion
+	
+	#region Second part
+	engine.throw_disc(current_tick)
+	await rest_b(16)
+	engine.throw_disc(current_tick)
+	await rest_b(12)
+	
+	engine.throw_disc(current_tick)
+	await rest_b(8)
+	print('Silent throw comes next. Get ready.')
+	engine.throw_disc(current_tick)
+	await rest_b(12)
+	print("FIRST SILENT THROW. HERE WE GO.")
+	engine.throw_disc(current_tick, true)
+	await rest_b(8)
+	#endregion
+	
+	#region Part after the first dramatic throw
+	engine.throw_disc(current_tick)
+	await rest_b(8)
+	engine.throw_disc(current_tick)
+	await rest_b(10)
+	engine.throw_disc(current_tick)
+	print("E?")
+	await rest_b(10)
+	engine.throw_disc(current_tick)
+	print("Loop.")
+	await rest_b(12)
+	engine.throw_disc(current_tick)
+	await rest_b(12)
+	engine.throw_disc(current_tick)
+	#endregion
+	
+	print('Chart end.')

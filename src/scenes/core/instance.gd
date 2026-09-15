@@ -12,6 +12,8 @@ class_name GameRoot extends Node
 
 func _ready() -> void:
 	
+	game_meta = Global.game_to_load
+	
 	song.stream = game_meta.wavmark.song
 	metronome.wavmark = game_meta.wavmark
 	

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://iqdrm80wvjmt"]
+
+[ext_resource type="Script" uid="uid://drklnp8erw2rj" path="res://src/charts/xci_discdog.gd" id="1_eem6l"]
+[ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_hspb4"]
+[ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_km7iw"]
+[ext_resource type="AudioStream" uid="uid://bovt8mnhhqh5w" path="res://assets/audio/bgm/xci_discdog.wav" id="4_inlyy"]
+
+[sub_resource type="Resource" id="Resource_1b048"]
+script = ExtResource("3_km7iw")
+bpm = 119
+song = ExtResource("4_inlyy")
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[resource]
+script = ExtResource("2_hspb4")
+name = "Disc Dog"
+description = "catch discs."
+wavmark = SubResource("Resource_1b048")
+chart = ExtResource("1_eem6l")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

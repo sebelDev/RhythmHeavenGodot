@@ -12,14 +12,15 @@
 [ext_resource type="AudioStream" uid="uid://bg4oh7ijm5kd4" path="res://assets/audio/sfx/xci_discdog/flydisc_00_catch_00.fj.wav" id="8_ay6d4"]
 [ext_resource type="AudioStream" uid="uid://dxyr7ikxebmht" path="res://assets/audio/sfx/xci_discdog/flydisc_00_passing_00.fj.wav" id="9_k1d7w"]
 [ext_resource type="AudioStream" uid="uid://0arib1kt44cy" path="res://assets/audio/sfx/xci_discdog/flydisc_00_miss_00.fj.wav" id="9_qnyfd"]
+[ext_resource type="AudioStream" uid="uid://bjs0gd1ecr8dd" path="res://assets/audio/sfx/xci_discdog/flydisc_00_jump_02.fj.wav" id="10_nuv3f"]
 
 [node name="DiscDog" unique_id=138980457 instance=ExtResource("1_0iq0h")]
 script = ExtResource("2_bwf1q")
 
 [node name="576678" type="Sprite2D" parent="." index="0" unique_id=460936532]
-position = Vector2(920, 605)
+position = Vector2(912, 520)
 rotation = 0.086972944
-scale = Vector2(0.63, 0.63)
+scale = Vector2(0.48, 0.48)
 texture = ExtResource("7_uijpg")
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=1345137107]
@@ -48,14 +49,18 @@ bus = &"SFX"
 stream = ExtResource("5_ad0fo")
 bus = &"SFX"
 
-[node name="Catch" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1449603914]
+[node name="JumpGrowl" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=580924851]
+stream = ExtResource("10_nuv3f")
+bus = &"SFX"
+
+[node name="Catch" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1449603914]
 stream = ExtResource("8_ay6d4")
 bus = &"SFX"
 
-[node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1865800276]
+[node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1865800276]
 stream = ExtResource("9_qnyfd")
 bus = &"SFX"
 
-[node name="Passing" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=239881275]
+[node name="Passing" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=239881275]
 stream = ExtResource("9_k1d7w")
 bus = &"SFX"

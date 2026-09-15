@@ -27,14 +27,18 @@ var inputs_disabled := false
 ## Represents a future input that is supposd to be made
 class Cue extends RefCounted:
 	
-	## Hold until means the input can be held or released when the timing window is met.
-	## (e.g. rhythm tweezers long hairs, can do cans)
-	enum InputType {PRESS, RELEASE, HOLDUNTIL}
+	enum InputType {PRESS, RELEASE}
 	
 	## A label for this cue for debugging purposes
 	var label: String = "Cue"
 	
 	var type: InputType
+	
+	## Only applies to release inputs.
+	## Means this input will be treated as an ace if the middle of its timing window is passed
+	## (e.g. rhythm tweezers long hairs, can do cans)
+	## However, if released too early, it will just act like a regular release input
+	var auto_release := false
 	
 	## What tick this cue is supposed to be responded to on
 	var tick: int
@@ -76,6 +80,7 @@ class Cue extends RefCounted:
 		
 		type = t_type
 		actions = a_actions
+		actions_left = actions
 		accept_ghost = a_accept_ghost
 		label = l_label
 	
@@ -113,18 +118,30 @@ func cleanup_cues(current_tick: int) -> void:
 			cues.erase(cue)
 			continue
 		
+		# Met
+		if cue.type == Cue.InputType.RELEASE and cue.auto_release and current_tick >= cue.tick:
+			cue.callback_response.call(cue, 0)
+			cues.erase(cue)
+			return
+		
 		if current_tick > cue.tick + barely:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			
 			if cue.callback_miss != null:
 				cue.callback_miss.call(cue)
+				continue
+			
+			if cue.actions.size() > cue.actions_left.size() and cue.actions.size() > 1:
+				print("Multibutton input %s failed" % cue.label)
+				if cue.callback_fail != null:
+					cue.callback_fail.call(cue)
 			
 			continue
 
 
-## Acts as if the button was just pressed. Returns cues that were responded to.
-func process_button_down(action: String) -> Array[Cue]:
+## Returns cues that were responded to.
+func process_button(action: String, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
 	
 	if inputs_disabled:
 		return []
@@ -138,10 +155,10 @@ func process_button_down(action: String) -> Array[Cue]:
 			cues.erase(cue)
 			continue
 		
-		if cue.type != cue.InputType.PRESS:
+		if cue.type != type:
 			continue
 		
-		if action not in cue.actions:
+		if action not in cue.actions_left:
 			continue
 		
 		var result = cue.get_result(metronome.tick, self)
@@ -155,16 +172,10 @@ func process_button_down(action: String) -> Array[Cue]:
 			responses.append(cue)
 			cue.callback_response.call(cue, result)
 			cues.erase(cue)
+		else:
+			print('Input partially met')
 	
 	return responses
-
-
-func process_button_up(action: String) -> Array[Cue]:
-	
-	if inputs_disabled:
-		return []
-	
-	return []
 
 
 func _process(_delta: float) -> void:

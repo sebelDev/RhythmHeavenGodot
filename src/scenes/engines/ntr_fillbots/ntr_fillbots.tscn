@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://d1r3ropcihct4"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_rs3o1"]
+[ext_resource type="Script" uid="uid://b14vbn1iag7hu" path="res://src/scenes/engines/ntr_fillbots/ntr_fillbots.gd" id="2_3o8h4"]
+[ext_resource type="AudioStream" uid="uid://ue6ovc4hafoq" path="res://assets/audio/sfx/rvl_clappytrio/clap_0.wav" id="3_3mqp6"]
+[ext_resource type="AudioStream" uid="uid://0arib1kt44cy" path="res://assets/audio/sfx/xci_discdog/flydisc_00_miss_00.fj.wav" id="4_c4v3o"]
+[ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="5_cl3f4"]
+[ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="6_1ygwr"]
+
+[node name="Fillbots" unique_id=138980457 instance=ExtResource("1_rs3o1")]
+script = ExtResource("2_3o8h4")
+
+[node name="Clap" type="AudioStreamPlayer" parent="." index="0" unique_id=1656966608]
+stream = ExtResource("3_3mqp6")
+
+[node name="Miss" type="AudioStreamPlayer" parent="." index="1" unique_id=1156796025]
+stream = ExtResource("4_c4v3o")
+
+[node name="Beep" type="AudioStreamPlayer" parent="." index="2" unique_id=1136996983]
+stream = ExtResource("5_cl3f4")
+
+[node name="Boing" type="AudioStreamPlayer" parent="." index="3" unique_id=1877714443]
+stream = ExtResource("6_1ygwr")

@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dpdhgjmfwu5eq"]
+
+[ext_resource type="Script" uid="uid://penbg65otmqp" path="res://src/scenes/core/title.gd" id="1_bvl2j"]
+[ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="2_maf35"]
+
+[node name="Title" type="CanvasLayer" unique_id=1220300514]
+script = ExtResource("1_bvl2j")
+
+[node name="Label" type="Label" parent="." unique_id=986678409]
+offset_left = 536.0
+offset_top = 151.0
+offset_right = 1132.0
+offset_bottom = 308.0
+theme_override_font_sizes/font_size = 115
+text = "better title"
+
+[node name="DiscDog" type="Button" parent="." unique_id=927133239]
+offset_left = 554.0
+offset_top = 413.0
+offset_right = 562.0
+offset_bottom = 421.0
+text = "disc dog"
+
+[node name="FeedingTheBeast" type="Button" parent="." unique_id=2033855135]
+offset_left = 838.0
+offset_top = 423.0
+offset_right = 909.0
+offset_bottom = 454.0
+text = "feeding the beast"
+
+[node name="Fillbots" type="Button" parent="." unique_id=1303798003]
+offset_left = 651.0
+offset_top = 522.0
+offset_right = 794.0
+offset_bottom = 553.0
+text = "Fillbots"
+
+[node name="Icon" type="Sprite2D" parent="." unique_id=1601718922]
+position = Vector2(1644, 796)
+texture = ExtResource("2_maf35")
+
+[connection signal="pressed" from="DiscDog" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="FeedingTheBeast" to="." method="_on_feeding_the_beast_pressed"]
+[connection signal="pressed" from="Fillbots" to="." method="_on_fillbots_pressed"]

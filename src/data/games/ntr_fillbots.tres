@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://cbvgjxqk6va73"]
+
+[ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="1_5wbk4"]
+[ext_resource type="Script" uid="uid://bew5pg4i0x3ot" path="res://src/charts/ntr_fillbots.gd" id="1_a6fry"]
+[ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="2_yafti"]
+[ext_resource type="AudioStream" uid="uid://bmrd1a30wpskp" path="res://assets/audio/practice/groove/tutorial_common_L_00_bpm100.cwv.wav" id="4_qcn8j"]
+
+[sub_resource type="Resource" id="Resource_5wbk4"]
+script = ExtResource("2_yafti")
+bpm = 100
+song = ExtResource("4_qcn8j")
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[resource]
+script = ExtResource("1_5wbk4")
+name = "Fillbots"
+description = "This factory builds robots. (What did you expect?) It's your job to fuel 'em up once they're built."
+wavmark = SubResource("Resource_5wbk4")
+chart = ExtResource("1_a6fry")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
