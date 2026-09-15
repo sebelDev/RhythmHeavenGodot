@@ -7,7 +7,7 @@
 [node name="Node" type="Node" unique_id=1986369928]
 
 [node name="Bg" type="Sprite2D" parent="." unique_id=1987986674]
-position = Vector2(-756, -156)
+position = Vector2(442, -195)
 texture = ExtResource("1_xi2it")
 
 [node name="Ground" type="Sprite2D" parent="." unique_id=1926862602]
@@ -15,7 +15,7 @@ position = Vector2(311, 2377)
 texture = ExtResource("1_1awl7")
 
 [node name="Main" type="Sprite2D" parent="." unique_id=1250708908]
-position = Vector2(1331, 551)
+position = Vector2(1260, 213)
 texture = ExtResource("2_6saqh")
 
 [node name="Ground2" type="Sprite2D" parent="." unique_id=1884066592]
