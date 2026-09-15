@@ -7,6 +7,5 @@ class_name GameMetadata extends Resource
 @export_group("Loading")
 @export var practice: Script
 
-@export var bgm: AudioStream
 @export var wavmark: WAVMark
 @export var chart: Script

@@ -27,7 +27,8 @@ var inputs_disabled := false
 ## Represents a future input that is supposd to be made
 class Cue extends RefCounted:
 	
-	## Hold until means the input can be held or released
+	## Hold until means the input can be held or released when the timing window is met.
+	## (e.g. rhythm tweezers long hairs, can do cans)
 	enum InputType {PRESS, RELEASE, HOLDUNTIL}
 	
 	## A label for this cue for debugging purposes
@@ -45,11 +46,19 @@ class Cue extends RefCounted:
 	## Which actions are necessary to be inputted
 	var actions: PackedStringArray = ["a"]
 	
+	## Which action are currently needed to be pressed
+	var actions_left: PackedStringArray = ["a"]
+	
 	## The callable to call when this input is responded to. Expected to take the result as an argument.
 	var callback_response: Callable
 	
 	## The callable to call when this input isn't met at all
 	var callback_miss: Callable
+	
+	## When an input with more than one button is missed, however at least one button was pressed.
+	## Does not apply to cues that only require one button
+	## E.g. A+B
+	var callback_fail: Callable
 	
 	## The engine this cue came from.
 	var engine
@@ -57,11 +66,12 @@ class Cue extends RefCounted:
 	## Extra information
 	var metadata: Variant
 	
-	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
+	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, c_fail: Callable, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
 		
 		tick = t_tick
 		callback_response = c_response
 		callback_miss = c_miss
+		callback_fail = c_fail
 		engine = e_engine
 		
 		type = t_type
@@ -139,9 +149,9 @@ func process_button_down(action: String) -> Array[Cue]:
 		if result == GHOST_INPUT:
 			continue
 		
-		cue.actions.erase(action)
+		cue.actions_left.erase(action)
 		
-		if len(cue.actions) <= 0:
+		if len(cue.actions_left) <= 0:
 			responses.append(cue)
 			cue.callback_response.call(cue, result)
 			cues.erase(cue)
