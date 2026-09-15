@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://bb2m2ktcv7lc5"]
+
+[ext_resource type="Script" uid="uid://dqxblnvi8s4nk" path="res://src/charts/xci_feedingthebeast.gd" id="1_2c57f"]
+[ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_q18mj"]
+[ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_5vpwc"]
+[ext_resource type="AudioStream" uid="uid://bhoe76nmp145d" path="res://assets/audio/practice/groove/tutorial_common_J_10_bpm162.cwv.wav" id="4_lbs7d"]
+
+[sub_resource type="Resource" id="Resource_7hsfv"]
+script = ExtResource("3_5vpwc")
+bpm = 162
+song = ExtResource("4_lbs7d")
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[resource]
+script = ExtResource("2_q18mj")
+name = "Feeding the Beast"
+description = "Lol."
+wavmark = SubResource("Resource_7hsfv")
+chart = ExtResource("1_2c57f")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

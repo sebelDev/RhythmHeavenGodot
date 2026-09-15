@@ -39,6 +39,7 @@ func rest(duration: int) -> void:
 
 ## This function is for if you don't know your 48 times tables.
 func rest_b(beats: int) -> void:
+	
 	var complete_tick: int = current_tick + (beats * 48)
 	await rest_until(complete_tick)
 

@@ -2,38 +2,40 @@
 
 [ext_resource type="Script" uid="uid://d0o0qrk5j41ru" path="res://src/scenes/core/instance.gd" id="1_70ejr"]
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_1b048"]
-[ext_resource type="AudioStream" uid="uid://bhoe76nmp145d" path="res://assets/audio/practice/groove/tutorial_common_J_10_bpm162.cwv.wav" id="2_7hsfv"]
-[ext_resource type="Script" uid="uid://dqxblnvi8s4nk" path="res://src/charts/xci_feedingthebeast.gd" id="2_bhq53"]
+[ext_resource type="Script" uid="uid://drklnp8erw2rj" path="res://src/charts/xci_discdog.gd" id="2_7hsfv"]
 [ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="2_yhhwa"]
 [ext_resource type="PackedScene" uid="uid://dmia671nje2pb" path="res://src/scenes/controller.tscn" id="3_1b048"]
 [ext_resource type="PackedScene" uid="uid://u186vogeso0n" path="res://src/scenes/rhythm/input_tracker.tscn" id="3_1qwpf"]
 [ext_resource type="PackedScene" uid="uid://5l4nnm0qw857" path="res://src/scenes/core/viewport_container.tscn" id="4_1qwpf"]
+[ext_resource type="AudioStream" uid="uid://bovt8mnhhqh5w" path="res://assets/audio/bgm/xci_discdog.wav" id="4_k6kbi"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="5_7hsfv"]
+[ext_resource type="FontFile" uid="uid://cjw864v5u1b4h" path="res://assets/fonts/seurat.otf" id="10_7v6tl"]
 
-[sub_resource type="Resource" id="Resource_7hsfv"]
+[sub_resource type="Resource" id="Resource_1b048"]
 script = ExtResource("5_7hsfv")
-bpm = 162
+bpm = 119
+song = ExtResource("4_k6kbi")
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
-[sub_resource type="Resource" id="Resource_uo8ar"]
+[sub_resource type="Resource" id="Resource_xgaqc"]
 script = ExtResource("2_1b048")
-name = "Feeding the Beast"
-description = "Lol."
-bgm = ExtResource("2_7hsfv")
-wavmark = SubResource("Resource_7hsfv")
-chart = ExtResource("2_bhq53")
+name = "Disc Dog"
+description = "catch discs."
+wavmark = SubResource("Resource_1b048")
+chart = ExtResource("2_7hsfv")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="GameRoot" type="Node" unique_id=1518333772]
 script = ExtResource("1_70ejr")
-game_meta = SubResource("Resource_uo8ar")
+game_meta = SubResource("Resource_xgaqc")
 
 [node name="Controller" parent="." unique_id=493332985 instance=ExtResource("3_1b048")]
 
 [node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("2_yhhwa")]
 song = NodePath("../Song")
 
-[node name="InputTracker" parent="." unique_id=295016125 instance=ExtResource("3_1qwpf")]
+[node name="InputTracker" parent="." unique_id=295016125 node_paths=PackedStringArray("metronome") instance=ExtResource("3_1qwpf")]
+metronome = NodePath("../Metronome")
 
 [node name="Song" type="AudioStreamPlayer" parent="." unique_id=1937351678]
 
@@ -46,3 +48,12 @@ grow_vertical = 2
 color = Color(0, 0, 0, 1)
 
 [node name="MainViewportContainer" parent="." unique_id=1231679619 instance=ExtResource("4_1qwpf")]
+
+[node name="FFIndicator" type="Label" parent="." unique_id=688323368]
+offset_left = 628.0
+offset_top = 499.0
+offset_right = 1117.0
+offset_bottom = 592.0
+theme_override_fonts/font = ExtResource("10_7v6tl")
+theme_override_font_sizes/font_size = 68
+text = "(fast forward)"

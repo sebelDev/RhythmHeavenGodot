@@ -5,13 +5,14 @@ class_name GameRoot extends Node
 @onready var controller: Controller = $Controller
 @export var game_meta: GameMetadata
 @onready var song: AudioStreamPlayer = $Song
+@onready var ff_indicator: Label = $FFIndicator
 
 @onready var main_viewport_container: SubViewportContainer = $MainViewportContainer
 
 
 func _ready() -> void:
 	
-	song.stream = game_meta.bgm
+	song.stream = game_meta.wavmark.song
 	metronome.wavmark = game_meta.wavmark
 	
 	var chart: Chart = game_meta.chart.new(self)
@@ -24,3 +25,14 @@ func _ready() -> void:
 func start() -> void:
 	
 	pass
+
+
+func _process(delta: float) -> void:
+	
+	if Input.is_action_pressed("fastforward"):
+		song.pitch_scale += 0.1
+		ff_indicator.visible = true
+		ff_indicator.text = "x%s speed" % song.pitch_scale
+	else:
+		ff_indicator.visible = false
+		song.pitch_scale = 1.0
