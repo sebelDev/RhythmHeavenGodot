@@ -26,7 +26,8 @@ func miss(cue: InputTracker.Cue) -> void:
 	
 	print("Missed disc :(")
 	
-	$Sounds/Passing.play()
+	root.metronome.schedule_callable(cue.tick + 48, $Sounds/Passing.play)
+	root.metronome.schedule_callable(cue.tick + 96, $Sounds/Lost.play)
 	root.input_tracker.perfect_loss.emit()
 
 
@@ -51,8 +52,8 @@ func engine_handle_inputs() -> void:
 	
 	if root.controller.is_action_just_pressed("a") and next_jump <= root.metronome.tick:
 		
-		# Almost 2 beats before next jump
-		next_jump = root.metronome.tick + 88
+		# Next jump is >>AFTER<< 4 beats
+		next_jump = root.metronome.tick + 48 * 4
 		
 		var responses = root.input_tracker.process_button("a")
 		

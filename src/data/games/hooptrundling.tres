@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://datw0dbqxfshq"]
+
+[ext_resource type="Script" uid="uid://dqdv0u3vdd86w" path="res://src/charts/xci_hooptrundling.gd" id="1_eehms"]
+[ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="1_icleg"]
+[ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="2_0x73q"]
+[ext_resource type="AudioStream" uid="uid://bmrd1a30wpskp" path="res://assets/audio/practice/groove/tutorial_common_L_00_bpm100.cwv.wav" id="3_eehms"]
+
+[sub_resource type="Resource" id="Resource_icleg"]
+script = ExtResource("2_0x73q")
+bpm = 100
+song = ExtResource("3_eehms")
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[resource]
+script = ExtResource("1_icleg")
+name = "Hoop Trundling"
+description = "pa pi pu pe po!"
+wavmark = SubResource("Resource_icleg")
+chart = ExtResource("1_eehms")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

@@ -6,6 +6,7 @@
 [ext_resource type="AudioStream" uid="uid://0arib1kt44cy" path="res://assets/audio/sfx/xci_discdog/flydisc_00_miss_00.fj.wav" id="4_c4v3o"]
 [ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="5_cl3f4"]
 [ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="6_1ygwr"]
+[ext_resource type="AudioStream" uid="uid://c0g0etoexm5a6" path="res://assets/audio/sfx/rvl_clappytrio/bump.wav" id="7_1x68i"]
 
 [node name="Fillbots" unique_id=138980457 instance=ExtResource("1_rs3o1")]
 script = ExtResource("2_3o8h4")
@@ -21,3 +22,6 @@ stream = ExtResource("5_cl3f4")
 
 [node name="Boing" type="AudioStreamPlayer" parent="." index="3" unique_id=1877714443]
 stream = ExtResource("6_1ygwr")
+
+[node name="Bop" type="AudioStreamPlayer" parent="." index="4" unique_id=49690792]
+stream = ExtResource("7_1x68i")

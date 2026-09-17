@@ -70,6 +70,9 @@ class Cue extends RefCounted:
 	## Extra information
 	var metadata: Variant
 	
+	## Results logged for multibutton inputs
+	var results: PackedInt32Array = []
+	
 	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, c_fail: Callable, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
 		
 		tick = t_tick
@@ -80,7 +83,7 @@ class Cue extends RefCounted:
 		
 		type = t_type
 		actions = a_actions
-		actions_left = actions
+		actions_left = actions.duplicate()
 		accept_ghost = a_accept_ghost
 		label = l_label
 	
@@ -128,14 +131,17 @@ func cleanup_cues(current_tick: int) -> void:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			
-			if cue.callback_miss != null:
-				cue.callback_miss.call(cue)
-				continue
-			
+			print(cue.actions.size(), cue.actions_left.size())
 			if cue.actions.size() > cue.actions_left.size() and cue.actions.size() > 1:
+				
 				print("Multibutton input %s failed" % cue.label)
 				if cue.callback_fail != null:
 					cue.callback_fail.call(cue)
+					continue
+			
+			if cue.callback_miss != null:
+				cue.callback_miss.call(cue)
+				continue
 			
 			continue
 
@@ -166,14 +172,21 @@ func process_button(action: String, type: Cue.InputType = Cue.InputType.PRESS) -
 		if result == GHOST_INPUT:
 			continue
 		
+		cue.results.append(result)
 		cue.actions_left.erase(action)
 		
 		if len(cue.actions_left) <= 0:
+			
+			#if len(cue.actions) > 1 and len(cue.results) > 0:
+				#print(cue.results)
+				#result = min(cue.results)
+			
 			responses.append(cue)
 			cue.callback_response.call(cue, result)
 			cues.erase(cue)
 		else:
-			print('Input partially met')
+			print('Input partially met, result ', result)
+			cue.results.append(result)
 	
 	return responses
 

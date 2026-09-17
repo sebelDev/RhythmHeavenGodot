@@ -24,3 +24,12 @@ func multibutton_test(current_tick: int) -> void:
 	
 	var cue = InputTracker.Cue.new(current_tick + 96, multibutton_response, multibutton_miss, self, multibutton_fail, InputTracker.Cue.InputType.PRESS, ["a", "b"])
 	root.input_tracker.cues.append(cue)
+
+
+func engine_handle_inputs() -> void:
+	
+	if root.controller.is_action_just_pressed("a"):
+		root.input_tracker.process_button("a")
+	
+	if root.controller.is_action_just_pressed("b"):
+		root.input_tracker.process_button("b")

@@ -35,6 +35,13 @@ offset_right = 794.0
 offset_bottom = 553.0
 text = "Fillbots"
 
+[node name="HoopTrundling" type="Button" parent="." unique_id=1108325904]
+offset_left = 767.0
+offset_top = 562.0
+offset_right = 910.0
+offset_bottom = 593.0
+text = "Hoop Trundling"
+
 [node name="Icon" type="Sprite2D" parent="." unique_id=1601718922]
 position = Vector2(1644, 796)
 texture = ExtResource("2_maf35")
@@ -42,3 +49,4 @@ texture = ExtResource("2_maf35")
 [connection signal="pressed" from="DiscDog" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="FeedingTheBeast" to="." method="_on_feeding_the_beast_pressed"]
 [connection signal="pressed" from="Fillbots" to="." method="_on_fillbots_pressed"]
+[connection signal="pressed" from="HoopTrundling" to="." method="_on_hoop_trundling_pressed"]

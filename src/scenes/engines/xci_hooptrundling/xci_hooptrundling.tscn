@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://dbgny5ip0utgf"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_q1skj"]
+[ext_resource type="Script" uid="uid://lby2yrykogdo" path="res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.gd" id="2_ip57n"]
+[ext_resource type="Texture2D" uid="uid://dix5m1dlhxfc6" path="res://assets/sprites/xci_hooptrundling/main.tex.png" id="3_gdrku"]
+[ext_resource type="AudioStream" uid="uid://cwos6e81m5f80" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_com_00.fj.cwv.wav" id="4_k0183"]
+[ext_resource type="AudioStream" uid="uid://i7jot7srvrtg" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_com_01.fj.cwv.wav" id="5_07lwi"]
+[ext_resource type="AudioStream" uid="uid://dpf1xvq3t8mh6" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_free_00.fj.cwv.wav" id="6_ju8wy"]
+[ext_resource type="AudioStream" uid="uid://dmfvremlpqpx2" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_just_00.fj.cwv.wav" id="7_kkgwy"]
+[ext_resource type="AudioStream" uid="uid://dqc87m046b6gf" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_just_01.fj.cwv.wav" id="8_18cdm"]
+[ext_resource type="AudioStream" uid="uid://cenm560r70h74" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_passing_00.fj.cwv.wav" id="9_5qp8w"]
+[ext_resource type="AudioStream" uid="uid://3piejndj10c3" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_touch_00.fj.cwv.wav" id="9_07lwi"]
+[ext_resource type="AudioStream" uid="uid://bjfdnxrfih7qe" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_miss_touch_00.fj.cwv.wav" id="10_ju8wy"]
+[ext_resource type="AudioStream" uid="uid://lt80b70k6y3t" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_pa_00.fj.cwv.wav" id="11_kkgwy"]
+[ext_resource type="AudioStream" uid="uid://dgypy1wlmyqvd" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_pi_00.fj.cwv.wav" id="12_18cdm"]
+[ext_resource type="AudioStream" uid="uid://tfeatjd41ity" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_pu_00.fj.cwv.wav" id="13_6c87e"]
+[ext_resource type="AudioStream" uid="uid://bsfctsu021gm4" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_pe_00.fj.cwv.wav" id="14_6m8w1"]
+[ext_resource type="AudioStream" uid="uid://bmvn8g4775opd" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_po_00.fj.cwv.wav" id="15_5qp8w"]
+[ext_resource type="AudioStream" uid="uid://dw2pfuqnj5efl" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_miss_hit_00.fj.cwv.wav" id="17_ra03r"]
+[ext_resource type="AudioStream" uid="uid://873a7kuw2c3e" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_hit_00.fj.cwv.wav" id="18_n0u0e"]
+
+[node name="HoopTrundling" unique_id=138980457 instance=ExtResource("1_q1skj")]
+script = ExtResource("2_ip57n")
+
+[node name="Main_tex" type="Sprite2D" parent="." index="0" unique_id=355736102]
+position = Vector2(940, 483)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("3_gdrku")
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1162886554]
+
+[node name="JumpCom00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1597642522]
+stream = ExtResource("4_k0183")
+bus = &"SFX"
+
+[node name="JumpCom01" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1442913119]
+stream = ExtResource("5_07lwi")
+bus = &"SFX"
+
+[node name="JumpFree" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1182735582]
+stream = ExtResource("6_ju8wy")
+bus = &"SFX"
+
+[node name="JumpJust00" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=646829802]
+stream = ExtResource("7_kkgwy")
+bus = &"SFX"
+
+[node name="JumpJust01" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1752929677]
+stream = ExtResource("8_18cdm")
+bus = &"SFX"
+
+[node name="RingPassing" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1553564442]
+stream = ExtResource("9_5qp8w")
+bus = &"SFX"
+
+[node name="TouchVoice" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=401700185]
+stream = ExtResource("9_07lwi")
+bus = &"SFX"
+
+[node name="Touch" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=479325993]
+stream = ExtResource("10_ju8wy")
+bus = &"SFX"
+
+[node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1270750988]
+stream = ExtResource("11_kkgwy")
+bus = &"SFX"
+
+[node name="Voice1" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=561768534]
+stream = ExtResource("12_18cdm")
+bus = &"SFX"
+
+[node name="Voice2" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=434157956]
+stream = ExtResource("13_6c87e")
+bus = &"SFX"
+
+[node name="Voice3" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1390642055]
+stream = ExtResource("14_6m8w1")
+bus = &"SFX"
+
+[node name="Voice4" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1535873816]
+stream = ExtResource("15_5qp8w")
+bus = &"SFX"
+
+[node name="Voice5" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1601444632]
+stream = ExtResource("15_5qp8w")
+bus = &"SFX"
+
+[node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1512653568]
+stream = ExtResource("17_ra03r")
+bus = &"SFX"
+
+[node name="MissVoice" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=2113425061]
+stream = ExtResource("18_n0u0e")
+bus = &"SFX"
