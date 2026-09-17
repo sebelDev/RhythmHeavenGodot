@@ -1,10 +1,10 @@
 class_name XciHoopTrundling extends GameEngine
 
-var bubbles = [false, false, false, false, false]
+var bubbles = [false, false, false, false]
 
 func play_vocal(i: int) -> void:
 	
-	if bubbles[i]:
+	if bubbles.get(i) == true:
 		return
 	
 	$Sounds/JumpCom00.play()

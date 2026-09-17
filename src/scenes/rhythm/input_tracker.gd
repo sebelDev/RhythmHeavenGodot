@@ -12,8 +12,8 @@ const GHOST_INPUT = 99
 
 ## Timing windows
 var ace: int = 4
-var just_0: int = 8
-var just_1: int = 10
+var just_0: int = 6
+var just_1: int = 8
 var barely: int = 12
 
 ## Cues currently in line
