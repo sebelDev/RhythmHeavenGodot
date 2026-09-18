@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c1jmh6aapn177" path="res://src/scenes/rhythm/metronome.gd" id="1_1bbne"]
 
-[node name="Metronome" type="Node" unique_id=1555292321 node_paths=PackedStringArray("song")]
+[node name="Metronome" type="Node" unique_id=1555292321]
 script = ExtResource("1_1bbne")
-song = NodePath("")
+
+[node name="Label" type="Label" parent="." unique_id=222584314]
+offset_left = 29.0
+offset_top = 119.0
+offset_right = 69.0
+offset_bottom = 142.0

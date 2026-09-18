@@ -5,7 +5,7 @@ signal beat_passed
 @export var song: AudioStreamPlayer
 @export var wavmark: WAVMark
 
-var bpm = 130.0
+@onready var label: Label = $Label
 
 var beat: float = 0.0
 var last_beat: float = 0.0
@@ -25,10 +25,15 @@ var next_playback_position: float
 ## Delta of process
 var time_delta: float
 
+func get_bpm() -> float:
+	
+	return wavmark.get_last_tempo_change(beat).bpm
+
+
 ## seconds per beat
 func get_spb() -> float:
 	
-	return 60.0 / bpm
+	return 60.0 / get_bpm()
 
 
 ## Schedules the callable [param c] to be called on tick [param t]
@@ -56,8 +61,12 @@ func _process(_delta: float) -> void:
 	
 	last_beat = beat
 	
+	var bpm = 0.0
+	var last_tempo_change: TempoChange
+	
 	if wavmark:
-		bpm = wavmark.bpm
+		last_tempo_change = wavmark.get_last_tempo_change(beat)
+		bpm = last_tempo_change.bpm
 	
 	# 60 seconds in a minute
 	# 142 beats in a minute
@@ -66,7 +75,12 @@ func _process(_delta: float) -> void:
 	
 	var current_playback_position = get_playback_position() + AudioServer.get_time_since_last_mix()
 	
-	beat = current_playback_position / spb
+	var tempo_change_i = wavmark.tempo_changes.find(last_tempo_change)
+	var time_at_tempo_change = wavmark.get_time_at_tempo_change(tempo_change_i)
+	beat = (current_playback_position - time_at_tempo_change) / spb
+	beat += last_tempo_change.beat
+	
+	label.text = "BPM %s\nBeat %s" % [bpm, beat]
 	tick = floor(beat * 48.0)
 	
 	if floor(beat) > floor(last_beat):
