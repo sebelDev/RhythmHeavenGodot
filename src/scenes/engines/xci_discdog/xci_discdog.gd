@@ -66,8 +66,11 @@ func engine_handle_inputs() -> void:
 			root.input_tracker.perfect_loss.emit()
 			print("Unnecessary jump..")
 		else:
-			if responses[0].metadata.get("growl"):
-				$Sounds/JumpGrowl.play()
-				return
+			var response = responses.get(0)
+			
+			if response.engine == self:
+				if response.metadata != null and response.metadata.get("growl"):
+					$Sounds/JumpGrowl.play()
+					return
 		
 		$Sounds/Jump.play()

@@ -2,5 +2,5 @@
 
 [ext_resource type="Script" uid="uid://b38rqnpq6ykwj" path="res://src/scenes/engines/game_engine.gd" id="1_44bfb"]
 
-[node name="GameEngine" type="Node" unique_id=138980457]
+[node name="GameEngine" type="CanvasLayer" unique_id=630922295]
 script = ExtResource("1_44bfb")

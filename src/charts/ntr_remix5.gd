@@ -206,11 +206,23 @@ func run() -> void:
 	await rest_b(4)
 	
 	# Change to disc dog
+	engine.can_handle_inputs = false
+	engine.visible = false
 	var disc_dog = preloads["discdog"].instantiate() as XciDiscDog
 	disc_dog.root = root
-	root.main_viewport_container.viewport.remove_child(engine)
 	root.main_viewport_container.viewport.add_child(disc_dog)
 	root.main_viewport_container.resize_to_engine(disc_dog)
 	
-	engine.throw_disc(current_tick)
+	disc_dog.throw_disc(current_tick)
 	await rest_b(2)
+	disc_dog.can_handle_inputs = false
+	engine.can_handle_inputs = true
+	disc_dog.visible = false
+	engine.visible = true
+	
+	engine.spawn_hoop(current_tick)
+	await rest_b(3)
+	disc_dog.visible = true
+	disc_dog.can_handle_inputs = true
+	engine.visible = false
+	engine.can_handle_inputs = false

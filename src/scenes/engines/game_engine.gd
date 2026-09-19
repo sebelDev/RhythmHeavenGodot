@@ -1,4 +1,4 @@
-class_name GameEngine extends Node
+class_name GameEngine extends CanvasLayer
 
 @export var screen_size: Vector2 = Vector2(1920, 1080)
 

@@ -88,6 +88,10 @@ bus = &"SFX"
 stream = ExtResource("18_n0u0e")
 bus = &"SFX"
 
+[node name="Reference" type="Sprite2D" parent="Sounds" index="16" unique_id=904792241]
+texture = ExtResource("19_b1sgt")
+centered = false
+
 [node name="Camera" type="Camera3D" parent="." index="1" unique_id=1433420124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0300903)
 current = true
