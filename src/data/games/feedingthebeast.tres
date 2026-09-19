@@ -4,10 +4,10 @@
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_q18mj"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_5vpwc"]
 [ext_resource type="AudioStream" uid="uid://bhoe76nmp145d" path="res://assets/audio/practice/groove/tutorial_common_J_10_bpm162.cwv.wav" id="4_lbs7d"]
+[ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="5_q18mj"]
 
 [sub_resource type="Resource" id="Resource_7hsfv"]
 script = ExtResource("3_5vpwc")
-bpm = 162
 song = ExtResource("4_lbs7d")
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 

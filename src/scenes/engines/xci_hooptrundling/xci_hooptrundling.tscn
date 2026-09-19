@@ -2,7 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_q1skj"]
 [ext_resource type="Script" uid="uid://lby2yrykogdo" path="res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.gd" id="2_ip57n"]
-[ext_resource type="Texture2D" uid="uid://dix5m1dlhxfc6" path="res://assets/sprites/xci_hooptrundling/main.tex.png" id="3_gdrku"]
 [ext_resource type="AudioStream" uid="uid://cwos6e81m5f80" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_com_00.fj.cwv.wav" id="4_k0183"]
 [ext_resource type="AudioStream" uid="uid://i7jot7srvrtg" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_com_01.fj.cwv.wav" id="5_07lwi"]
 [ext_resource type="AudioStream" uid="uid://dpf1xvq3t8mh6" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_jump_free_00.fj.cwv.wav" id="6_ju8wy"]
@@ -18,25 +17,21 @@
 [ext_resource type="AudioStream" uid="uid://bmvn8g4775opd" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_po_00.fj.cwv.wav" id="15_5qp8w"]
 [ext_resource type="AudioStream" uid="uid://dw2pfuqnj5efl" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_miss_hit_00.fj.cwv.wav" id="17_ra03r"]
 [ext_resource type="AudioStream" uid="uid://873a7kuw2c3e" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_hit_00.fj.cwv.wav" id="18_n0u0e"]
+[ext_resource type="Texture2D" uid="uid://do1y5ah2smwd3" path="res://assets/sprites/xci_hooptrundling/reference.png" id="19_b1sgt"]
 
 [node name="HoopTrundling" unique_id=138980457 instance=ExtResource("1_q1skj")]
 script = ExtResource("2_ip57n")
 
-[node name="Main_tex" type="Sprite2D" parent="." index="0" unique_id=355736102]
-position = Vector2(940, 483)
-scale = Vector2(0.51, 0.51)
-texture = ExtResource("3_gdrku")
-
-[node name="Sounds" type="Node" parent="." index="1" unique_id=1162886554]
+[node name="Sounds" type="Node" parent="." index="0" unique_id=1162886554]
 
 [node name="JumpCom00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1597642522]
 stream = ExtResource("4_k0183")
-max_polyphony = 48
+max_polyphony = 2
 bus = &"SFX"
 
 [node name="JumpCom01" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1442913119]
 stream = ExtResource("5_07lwi")
-max_polyphony = 48
+max_polyphony = 2
 bus = &"SFX"
 
 [node name="JumpFree" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1182735582]
@@ -71,32 +66,26 @@ bus = &"SFX"
 
 [node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1270750988]
 stream = ExtResource("11_kkgwy")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice1" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=561768534]
 stream = ExtResource("12_18cdm")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice2" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=434157956]
 stream = ExtResource("13_6c87e")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice3" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1390642055]
 stream = ExtResource("14_6m8w1")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice4" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1535873816]
 stream = ExtResource("15_5qp8w")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice5" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1601444632]
 stream = ExtResource("15_5qp8w")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1512653568]
@@ -108,3 +97,11 @@ bus = &"SFX"
 stream = ExtResource("18_n0u0e")
 max_polyphony = 48
 bus = &"SFX"
+
+[node name="Camera" type="Camera3D" parent="." index="1" unique_id=1433420124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.0300903)
+current = true
+
+[node name="Reference" type="Sprite3D" parent="." index="2" unique_id=1843358697]
+transform = Transform3D(0.51, 0, 0, 0, 0.51, 0, 0, 0, 0, 0, 0, 0)
+texture = ExtResource("19_b1sgt")

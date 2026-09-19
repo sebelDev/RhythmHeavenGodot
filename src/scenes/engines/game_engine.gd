@@ -1,6 +1,6 @@
 class_name GameEngine extends Node
 
-@export var resolution: Vector2 = Vector2(1920, 1080)
+@export var screen_size: Vector2 = Vector2(1920, 1080)
 
 @export var can_handle_inputs := true
 

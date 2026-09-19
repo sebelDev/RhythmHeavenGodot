@@ -2,6 +2,9 @@ class_name XciHoopTrundling extends GameEngine
 
 var bubbles = [false, false, false, false]
 
+## The next tick the player is allowed to jump
+var next_jump := 0
+
 func play_vocal(i: int) -> void:
 	
 	if bubbles.get(i) == true:
@@ -16,6 +19,7 @@ func spawn_hoop(tick: int) -> void:
 	$Sounds/RingPassing.play()
 	
 	var cue = InputTracker.Cue.new(tick+48*3, jump_response, jump_miss, self, jump_miss)
+	cue.label = "HoopTrundlingJump"
 	root.input_tracker.cues.append(cue)
 	
 	for i in 4:
@@ -46,9 +50,13 @@ func jump_miss(cue: InputTracker.Cue) -> void:
 
 func engine_handle_inputs() -> void:
 	
+	if root.metronome.tick < next_jump:
+		return
+	
 	if root.controller.is_action_just_pressed("a"):
 		
 		var responses = root.input_tracker.process_button("a")
+		next_jump = root.metronome.tick + 20
 		
 		if responses.is_empty():
 			print("Unnecessary jump. >:(")

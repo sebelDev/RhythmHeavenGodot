@@ -8,6 +8,7 @@
 
 [sub_resource type="Resource" id="Resource_km7iw"]
 script = ExtResource("5_hspb4")
+bpm = 119.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_1b048"]
