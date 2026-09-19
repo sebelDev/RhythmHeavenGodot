@@ -44,6 +44,7 @@ bus = &"SFX"
 
 [node name="Throw" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1570813214]
 stream = ExtResource("5_wfotq")
+volume_db = 3.0
 bus = &"SFX"
 
 [node name="Jump" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=251546731]

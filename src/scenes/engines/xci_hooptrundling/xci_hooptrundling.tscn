@@ -26,42 +26,34 @@ script = ExtResource("2_ip57n")
 
 [node name="JumpCom00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1597642522]
 stream = ExtResource("4_k0183")
-max_polyphony = 2
 bus = &"SFX"
 
 [node name="JumpCom01" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1442913119]
 stream = ExtResource("5_07lwi")
-max_polyphony = 2
 bus = &"SFX"
 
 [node name="JumpFree" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1182735582]
 stream = ExtResource("6_ju8wy")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="JumpJust00" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=646829802]
 stream = ExtResource("7_kkgwy")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="JumpJust01" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1752929677]
 stream = ExtResource("8_18cdm")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="RingPassing" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1553564442]
 stream = ExtResource("9_5qp8w")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="TouchVoice" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=401700185]
 stream = ExtResource("9_07lwi")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Touch" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=479325993]
 stream = ExtResource("10_ju8wy")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1270750988]
@@ -90,12 +82,10 @@ bus = &"SFX"
 
 [node name="Miss" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1512653568]
 stream = ExtResource("17_ra03r")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="MissVoice" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=2113425061]
 stream = ExtResource("18_n0u0e")
-max_polyphony = 48
 bus = &"SFX"
 
 [node name="Camera" type="Camera3D" parent="." index="1" unique_id=1433420124]

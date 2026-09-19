@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cfywooa16m82y"]
+
+[ext_resource type="Script" uid="uid://du3g741otymf1" path="res://src/scenes/core/game_button.gd" id="1_j534n"]
+
+[node name="DiscDog" type="Button" unique_id=1258377478]
+offset_right = 71.0
+offset_bottom = 31.0
+text = "disc dog"
+script = ExtResource("1_j534n")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

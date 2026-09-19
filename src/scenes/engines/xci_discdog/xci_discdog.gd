@@ -13,7 +13,7 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		root.metronome.schedule_callable(cue.tick + 48, $Sounds/Catch.play)
 		
 		root.metronome.schedule_callable(cue.tick + 72, $Sounds/Alright0.play)
-		root.metronome.schedule_callable(cue.tick + 96, $Sounds/Alright1.play)
+		root.metronome.schedule_callable(cue.tick + 88, $Sounds/Alright1.play)
 	else:
 		
 		print("Barely")
@@ -31,7 +31,10 @@ func miss(cue: InputTracker.Cue) -> void:
 	root.input_tracker.perfect_loss.emit()
 
 
-func throw_disc(current_tick: int, growl := false) -> void:
+## Throws a disc. Returns the tick the player should input for convenience
+func throw_disc(current_tick: int, growl := false) -> int:
+	
+	var catch_tick = current_tick + 48 * 8
 	
 	# -1
 	$Sounds/Whistle0.play()
@@ -43,9 +46,11 @@ func throw_disc(current_tick: int, growl := false) -> void:
 	root.metronome.schedule_callable(current_tick + 96, $Sounds/Throw.play)
 	
 	# 7
-	var cue = InputTracker.Cue.new(current_tick + 48 * 8, response, miss, self, miss)
+	var cue = InputTracker.Cue.new(catch_tick, response, miss, self, miss)
 	cue.metadata = {"growl": growl}
 	root.input_tracker.cues.append(cue)
+	
+	return catch_tick
 
 
 func engine_handle_inputs() -> void:

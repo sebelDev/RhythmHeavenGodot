@@ -24,7 +24,7 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 			$Sounds/FillLoop.play()
 			
 			next_release_tick = cue.tick + 48*3
-			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE)
+			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
 			root.input_tracker.cues.append(release)
 			
 			ding_if_button_down()
@@ -32,6 +32,7 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 			root.metronome.schedule_callable(cue.tick + 96, ding_if_button_down)
 	
 	else:
+		
 		print('Nope')
 		root.input_tracker.perfect_loss.emit()
 
@@ -62,9 +63,12 @@ func release_response(cue: InputTracker.Cue, result: int) -> void:
 #5  and ahdfl
 func release_missed(cue: InputTracker.Cue) -> void:
 	
+	print("STOP YOU'RE FILLING IT TOO MUCH!!!")
+	
 	$Sounds/FillLoop.stop()
 	
 	root.metronome.schedule_callable(cue.tick + 72, $Sounds/Explosion.play)
+	root.input_tracker.perfect_loss.emit()
 
 
 ## The first build sound plays one beat after this is called
