@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://d1mw47u6fqupr"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_pnsuc"]
+[ext_resource type="Texture2D" uid="uid://cnty270ogygdi" path="res://assets/sprites/rvl_doubledate/SOME01_2026-09-20_11-30-28.png" id="2_6r8v4"]
+[ext_resource type="Script" uid="uid://hwm1suss60ih" path="res://src/scenes/engines/rvl_doubledate/double_date.gd" id="2_43cc2"]
+
+[node name="DoubleDate" unique_id=630922295 instance=ExtResource("1_pnsuc")]
+script = ExtResource("2_43cc2")
+screen_size = Vector2(834, 456)
+
+[node name="Node2D" type="Node2D" parent="." index="0" unique_id=1044300102]
+
+[node name="Reference" type="Sprite2D" parent="Node2D" index="0" unique_id=1244944485]
+scale = Vector2(0.126, 0.126)
+texture = ExtResource("2_6r8v4")
+centered = false

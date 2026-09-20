@@ -17,6 +17,7 @@
 
 [node name="DiscDog" unique_id=138980457 instance=ExtResource("1_0iq0h")]
 script = ExtResource("2_bwf1q")
+metadata/supports_swing = true
 
 [node name="576678" type="Sprite2D" parent="." index="0" unique_id=460936532]
 position = Vector2(912, 520)

@@ -18,12 +18,13 @@ func spawn_hoop(tick: int) -> void:
 	
 	$Sounds/RingPassing.play()
 	
-	var cue = InputTracker.Cue.new(tick+48*3, jump_response, jump_miss, self, jump_miss)
+	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self, jump_miss)
 	cue.label = "HoopTrundlingJump"
 	root.input_tracker.cues.append(cue)
 	
 	for i in 4:
-		root.metronome.schedule_callable(tick+48 + i*24, play_vocal.bind(i))
+		var t = root.metronome.get_tick_swung(tick+48 + i*24)
+		root.metronome.schedule_callable(t, play_vocal.bind(i))
 
 
 func jump_response(cue: InputTracker.Cue, result: int) -> void:
@@ -38,8 +39,8 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 	else:
 		print("*AHEM*")
 		$Sounds/JumpFree.play()
-		root.metronome.schedule_callable(cue.tick + 24, $Sounds/TouchVoice.play)
-		root.metronome.schedule_callable(cue.tick + 24, $Sounds/Touch.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 24), $Sounds/TouchVoice.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 24), $Sounds/Touch.play)
 
 
 func jump_miss(cue: InputTracker.Cue) -> void:
@@ -56,6 +57,8 @@ func engine_handle_inputs() -> void:
 	if root.controller.is_action_just_pressed("a"):
 		
 		var responses = root.input_tracker.process_button("a")
+		
+		# Almost half a beat
 		next_jump = root.metronome.tick + 20
 		
 		if responses.is_empty():

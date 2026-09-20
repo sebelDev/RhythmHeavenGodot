@@ -10,10 +10,13 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		print("Alright!")
 		
 		root.input_tracker.accurate_input.emit(result)
+		
 		root.metronome.schedule_callable(cue.tick + 48, $Sounds/Catch.play)
 		
-		root.metronome.schedule_callable(cue.tick + 72, $Sounds/Alright0.play)
-		root.metronome.schedule_callable(cue.tick + 88, $Sounds/Alright1.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 72), $Sounds/Alright0.play)
+		
+		# Made 8 ticks early regardless of swing because the audio clip is a bit delayed
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 96) - 8, $Sounds/Alright1.play)
 	else:
 		
 		print("Barely")
@@ -66,10 +69,10 @@ func engine_handle_inputs() -> void:
 			root.input_tracker.perfect_loss.emit()
 			print("Unnecessary jump..")
 		else:
-			var response = responses.get(0)
+			var cue = responses.get(0)
 			
-			if response.engine == self:
-				if response.metadata != null and response.metadata.get("growl"):
+			if cue.engine == self:
+				if cue.metadata != null and cue.metadata.get("growl"):
 					$Sounds/JumpGrowl.play()
 					return
 		

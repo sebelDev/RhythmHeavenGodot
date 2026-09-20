@@ -25,7 +25,7 @@ var next_playback_position: float
 ## Delta of process
 var time_delta: float
 
-## Tick 24 becomes this
+## Tick 24 becomes this. Set to 24 for no swing
 var swing: int = 32
 
 func get_bpm() -> float:
@@ -34,14 +34,33 @@ func get_bpm() -> float:
 
 
 ## Applies swing to a tick
-func get_tick_swung(tick: int) -> void:
+func get_tick_swung(tick: int) -> int:
 	
-	var base_tick_beat = tick % 48
+	var base_tick_beat = floor(tick / 48) * 48
 	
 	var offness = tick - base_tick_beat
+	var swung_offness = offness
 	
-	if offness <= 24:
-		offness *= 24 / 32
+	# 0 swung = 0
+	# 24 swung = 32
+	# 48 swung = 48
+	#if swung_offness <= swing:
+	#	swung_offness *= swing / 24
+	#else:
+	#	swung_offness -= swing
+	#	swung_offness *= swing / 24
+	#	swung_offness += 24
+	
+	if swung_offness < 24:
+		swung_offness *= swing / 24
+	elif swung_offness == 24:
+		swung_offness = swing
+	elif swung_offness > 24:
+		swung_offness = swing + (offness - 24) / 24 * (48 - swing)
+	
+	print(offness, " -> ", swung_offness)
+	
+	return base_tick_beat + swung_offness
 
 
 ## seconds per beat

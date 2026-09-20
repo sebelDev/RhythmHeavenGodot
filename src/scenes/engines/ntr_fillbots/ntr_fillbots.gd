@@ -112,7 +112,7 @@ func engine_handle_inputs() -> void:
 		if $Sounds/FillLoop.playing:
 			$Sounds/FillLoop.stop()
 		
-		var responses = root.input_tracker.process_button("a", InputTracker.Cue.InputType.RELEASE)
+		var responses = root.input_tracker.process_button("a", self, InputTracker.Cue.InputType.RELEASE)
 
 
 func engine_process() -> void:

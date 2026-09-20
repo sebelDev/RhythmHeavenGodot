@@ -4,3 +4,4 @@
 
 [node name="GameEngine" type="CanvasLayer" unique_id=630922295]
 script = ExtResource("1_44bfb")
+metadata/supports_swing = false

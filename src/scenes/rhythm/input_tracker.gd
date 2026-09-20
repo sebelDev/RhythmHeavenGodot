@@ -147,7 +147,7 @@ func cleanup_cues(current_tick: int) -> void:
 
 
 ## Returns cues that were responded to.
-func process_button(action: String, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
+func process_button(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
 	
 	if inputs_disabled:
 		return []
@@ -160,6 +160,11 @@ func process_button(action: String, type: Cue.InputType = Cue.InputType.PRESS) -
 			print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			continue
+		
+		# Check if cue belongs to the given engine, if one is provided
+		if engine != null:
+			if cue.engine != engine:
+				continue
 		
 		if cue.type != type:
 			continue
