@@ -25,9 +25,23 @@ var next_playback_position: float
 ## Delta of process
 var time_delta: float
 
+## Tick 24 becomes this
+var swing: int = 32
+
 func get_bpm() -> float:
 	
 	return wavmark.get_last_tempo_change(beat).bpm
+
+
+## Applies swing to a tick
+func get_tick_swung(tick: int) -> void:
+	
+	var base_tick_beat = tick % 48
+	
+	var offness = tick - base_tick_beat
+	
+	if offness <= 24:
+		offness *= 24 / 32
 
 
 ## seconds per beat
