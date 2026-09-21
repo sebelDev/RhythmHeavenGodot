@@ -109,6 +109,7 @@ func run() -> void:
 	await rest_b(10)
 	
 	#region the part that's in swing
+	root.metronome.swing = 32
 	# Change to disc dog
 	engine.queue_free()
 	engine = preloads["discdog"].instantiate() as XciDiscDog
@@ -174,6 +175,8 @@ func run() -> void:
 	)
 	
 	await rest(48*5.5)
+	
+	root.metronome.swing = 24
 	
 	# Change to hoop trundling
 	engine.queue_free()
