@@ -6,7 +6,7 @@
 [ext_resource type="Script" path="res://src/scripts/bxcad/sprite.gd" id="4_y75hg"]
 [ext_resource type="Script" path="res://src/scripts/bxcad/spritepart.gd" id="5_v7m56"]
 
-[sub_resource type="Resource" id="Resource_anor6"]
+[sub_resource type="Resource" id="Resource_4cjic"]
 script = ExtResource("2_4xchm")
 sprite = 5
 duration = 1
@@ -16,7 +16,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_x2kw6"]
+[sub_resource type="Resource" id="Resource_4xchm"]
 script = ExtResource("2_4xchm")
 sprite = 1
 duration = 2
@@ -26,7 +26,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_fkjmd"]
+[sub_resource type="Resource" id="Resource_xutcv"]
 script = ExtResource("2_4xchm")
 sprite = 2
 duration = 2
@@ -36,7 +36,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_7rxvk"]
+[sub_resource type="Resource" id="Resource_y75hg"]
 script = ExtResource("2_4xchm")
 sprite = 3
 duration = 2
@@ -46,7 +46,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_5s2bj"]
+[sub_resource type="Resource" id="Resource_v7m56"]
 script = ExtResource("2_4xchm")
 sprite = 4
 duration = 23
@@ -56,11 +56,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_0v6km"]
+[sub_resource type="Resource" id="Resource_anor6"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_anor6"), SubResource("Resource_x2kw6"), SubResource("Resource_fkjmd"), SubResource("Resource_7rxvk"), SubResource("Resource_5s2bj")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_4cjic"), SubResource("Resource_4xchm"), SubResource("Resource_xutcv"), SubResource("Resource_y75hg"), SubResource("Resource_v7m56")])
 
-[sub_resource type="Resource" id="Resource_2nrhw"]
+[sub_resource type="Resource" id="Resource_x2kw6"]
 script = ExtResource("2_4xchm")
 sprite = 7
 duration = 30
@@ -70,11 +70,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_rnnw8"]
+[sub_resource type="Resource" id="Resource_fkjmd"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_2nrhw")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_x2kw6")])
 
-[sub_resource type="Resource" id="Resource_iphma"]
+[sub_resource type="Resource" id="Resource_7rxvk"]
 script = ExtResource("2_4xchm")
 sprite = 9
 duration = 1
@@ -84,7 +84,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_pir88"]
+[sub_resource type="Resource" id="Resource_5s2bj"]
 script = ExtResource("2_4xchm")
 sprite = 10
 duration = 2
@@ -94,7 +94,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_dktnm"]
+[sub_resource type="Resource" id="Resource_0v6km"]
 script = ExtResource("2_4xchm")
 sprite = 11
 duration = 2
@@ -104,7 +104,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_rt8yy"]
+[sub_resource type="Resource" id="Resource_2nrhw"]
 script = ExtResource("2_4xchm")
 sprite = 12
 duration = 2
@@ -114,7 +114,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_xtdpx"]
+[sub_resource type="Resource" id="Resource_rnnw8"]
 script = ExtResource("2_4xchm")
 sprite = 13
 duration = 2
@@ -124,7 +124,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_5wm5w"]
+[sub_resource type="Resource" id="Resource_iphma"]
 script = ExtResource("2_4xchm")
 sprite = 14
 duration = 21
@@ -134,11 +134,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_cg53a"]
+[sub_resource type="Resource" id="Resource_pir88"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_iphma"), SubResource("Resource_pir88"), SubResource("Resource_dktnm"), SubResource("Resource_rt8yy"), SubResource("Resource_xtdpx"), SubResource("Resource_5wm5w")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_7rxvk"), SubResource("Resource_5s2bj"), SubResource("Resource_0v6km"), SubResource("Resource_2nrhw"), SubResource("Resource_rnnw8"), SubResource("Resource_iphma")])
 
-[sub_resource type="Resource" id="Resource_k2vvi"]
+[sub_resource type="Resource" id="Resource_dktnm"]
 script = ExtResource("2_4xchm")
 sprite = 16
 duration = 1
@@ -148,7 +148,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_l51fn"]
+[sub_resource type="Resource" id="Resource_rt8yy"]
 script = ExtResource("2_4xchm")
 sprite = 17
 duration = 2
@@ -158,7 +158,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_fle28"]
+[sub_resource type="Resource" id="Resource_xtdpx"]
 script = ExtResource("2_4xchm")
 sprite = 18
 duration = 2
@@ -168,7 +168,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_burij"]
+[sub_resource type="Resource" id="Resource_5wm5w"]
 script = ExtResource("2_4xchm")
 sprite = 19
 duration = 2
@@ -178,7 +178,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_tjjo6"]
+[sub_resource type="Resource" id="Resource_cg53a"]
 script = ExtResource("2_4xchm")
 sprite = 20
 duration = 2
@@ -188,7 +188,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_4opxh"]
+[sub_resource type="Resource" id="Resource_k2vvi"]
 script = ExtResource("2_4xchm")
 sprite = 21
 duration = 2
@@ -198,7 +198,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_bsqba"]
+[sub_resource type="Resource" id="Resource_l51fn"]
 script = ExtResource("2_4xchm")
 sprite = 22
 duration = 2
@@ -208,7 +208,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_c0vwq"]
+[sub_resource type="Resource" id="Resource_fle28"]
 script = ExtResource("2_4xchm")
 sprite = 23
 duration = 17
@@ -218,11 +218,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_qf56q"]
+[sub_resource type="Resource" id="Resource_burij"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_k2vvi"), SubResource("Resource_l51fn"), SubResource("Resource_fle28"), SubResource("Resource_burij"), SubResource("Resource_tjjo6"), SubResource("Resource_4opxh"), SubResource("Resource_bsqba"), SubResource("Resource_c0vwq")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_dktnm"), SubResource("Resource_rt8yy"), SubResource("Resource_xtdpx"), SubResource("Resource_5wm5w"), SubResource("Resource_cg53a"), SubResource("Resource_k2vvi"), SubResource("Resource_l51fn"), SubResource("Resource_fle28")])
 
-[sub_resource type="Resource" id="Resource_0uld3"]
+[sub_resource type="Resource" id="Resource_tjjo6"]
 script = ExtResource("2_4xchm")
 sprite = 25
 duration = 1
@@ -232,7 +232,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_kjtep"]
+[sub_resource type="Resource" id="Resource_4opxh"]
 script = ExtResource("2_4xchm")
 sprite = 26
 duration = 2
@@ -242,7 +242,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_k0y7g"]
+[sub_resource type="Resource" id="Resource_bsqba"]
 script = ExtResource("2_4xchm")
 sprite = 27
 duration = 2
@@ -252,7 +252,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_ua581"]
+[sub_resource type="Resource" id="Resource_c0vwq"]
 script = ExtResource("2_4xchm")
 sprite = 28
 duration = 2
@@ -262,7 +262,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_faw4y"]
+[sub_resource type="Resource" id="Resource_qf56q"]
 script = ExtResource("2_4xchm")
 sprite = 29
 duration = 2
@@ -272,7 +272,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_ll85h"]
+[sub_resource type="Resource" id="Resource_0uld3"]
 script = ExtResource("2_4xchm")
 sprite = 31
 duration = 21
@@ -282,11 +282,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_rgnte"]
+[sub_resource type="Resource" id="Resource_kjtep"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_0uld3"), SubResource("Resource_kjtep"), SubResource("Resource_k0y7g"), SubResource("Resource_ua581"), SubResource("Resource_faw4y"), SubResource("Resource_ll85h")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_tjjo6"), SubResource("Resource_4opxh"), SubResource("Resource_bsqba"), SubResource("Resource_c0vwq"), SubResource("Resource_qf56q"), SubResource("Resource_0uld3")])
 
-[sub_resource type="Resource" id="Resource_4g1ij"]
+[sub_resource type="Resource" id="Resource_k0y7g"]
 script = ExtResource("2_4xchm")
 sprite = 33
 duration = 1
@@ -296,7 +296,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_0n7kb"]
+[sub_resource type="Resource" id="Resource_ua581"]
 script = ExtResource("2_4xchm")
 sprite = 34
 duration = 2
@@ -306,7 +306,7 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_46p8h"]
+[sub_resource type="Resource" id="Resource_faw4y"]
 script = ExtResource("2_4xchm")
 sprite = 35
 duration = 27
@@ -316,11 +316,11 @@ opacity = 255
 unk1 = PackedInt32Array(0, 0, 0)
 unk = null
 
-[sub_resource type="Resource" id="Resource_ik6l6"]
+[sub_resource type="Resource" id="Resource_ll85h"]
 script = ExtResource("1_4cjic")
-steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_4g1ij"), SubResource("Resource_0n7kb"), SubResource("Resource_46p8h")])
+steps = Array[ExtResource("2_4xchm")]([SubResource("Resource_k0y7g"), SubResource("Resource_ua581"), SubResource("Resource_faw4y")])
 
-[sub_resource type="Resource" id="Resource_8f4hs"]
+[sub_resource type="Resource" id="Resource_rgnte"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(496, 496)
@@ -328,12 +328,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_xfocu"]
+[sub_resource type="Resource" id="Resource_4g1ij"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_8f4hs")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_rgnte")])
 parts_count = 1
 
-[sub_resource type="Resource" id="Resource_73eok"]
+[sub_resource type="Resource" id="Resource_0n7kb"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(499, 480)
@@ -342,7 +342,7 @@ rotation = -133.56532
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ehljm"]
+[sub_resource type="Resource" id="Resource_46p8h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(483, 485)
@@ -351,7 +351,7 @@ rotation = 77.780945
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_uhuoq"]
+[sub_resource type="Resource" id="Resource_ik6l6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(256, 8, 40, 40)
 pos = Vector2i(490, 485)
@@ -359,7 +359,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lkppj"]
+[sub_resource type="Resource" id="Resource_8f4hs"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(494, 502)
@@ -367,7 +367,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mn701"]
+[sub_resource type="Resource" id="Resource_xfocu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 8, 32, 40)
 pos = Vector2i(511, 516)
@@ -375,7 +375,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ry6q0"]
+[sub_resource type="Resource" id="Resource_73eok"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 8, 32, 40)
 pos = Vector2i(499, 518)
@@ -383,7 +383,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_k6rwy"]
+[sub_resource type="Resource" id="Resource_ehljm"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 64, 32, 32)
 pos = Vector2i(491, 478)
@@ -391,7 +391,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_o53i0"]
+[sub_resource type="Resource" id="Resource_uhuoq"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(479, 480)
@@ -401,7 +401,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_08nh4"]
+[sub_resource type="Resource" id="Resource_lkppj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 112, 32, 32)
 pos = Vector2i(482, 456)
@@ -409,7 +409,7 @@ scale = Vector2(1.5, 1.5)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qlgdo"]
+[sub_resource type="Resource" id="Resource_mn701"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -417,7 +417,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_yeync"]
+[sub_resource type="Resource" id="Resource_ry6q0"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(503, 475)
@@ -426,7 +426,7 @@ rotation = -111.05041
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_vv7bb"]
+[sub_resource type="Resource" id="Resource_k6rwy"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(480, 475)
@@ -436,7 +436,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_vvgoi"]
+[sub_resource type="Resource" id="Resource_o53i0"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(486, 469)
@@ -444,7 +444,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lqu3w"]
+[sub_resource type="Resource" id="Resource_08nh4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(483, 473)
@@ -453,7 +453,7 @@ rotation = 34.24776
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_1yjhi"]
+[sub_resource type="Resource" id="Resource_qlgdo"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(501, 470)
@@ -462,7 +462,7 @@ rotation = 60.755856
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_bcxjy"]
+[sub_resource type="Resource" id="Resource_yeync"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(492, 466)
@@ -472,7 +472,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_764tj"]
+[sub_resource type="Resource" id="Resource_vv7bb"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(496, 469)
@@ -482,12 +482,12 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_7ant4"]
+[sub_resource type="Resource" id="Resource_vvgoi"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_73eok"), SubResource("Resource_ehljm"), SubResource("Resource_uhuoq"), SubResource("Resource_lkppj"), SubResource("Resource_mn701"), SubResource("Resource_ry6q0"), SubResource("Resource_k6rwy"), SubResource("Resource_o53i0"), SubResource("Resource_08nh4"), SubResource("Resource_qlgdo"), SubResource("Resource_yeync"), SubResource("Resource_vv7bb"), SubResource("Resource_vvgoi"), SubResource("Resource_lqu3w"), SubResource("Resource_1yjhi"), SubResource("Resource_bcxjy"), SubResource("Resource_764tj")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_0n7kb"), SubResource("Resource_46p8h"), SubResource("Resource_ik6l6"), SubResource("Resource_8f4hs"), SubResource("Resource_xfocu"), SubResource("Resource_73eok"), SubResource("Resource_ehljm"), SubResource("Resource_uhuoq"), SubResource("Resource_lkppj"), SubResource("Resource_mn701"), SubResource("Resource_ry6q0"), SubResource("Resource_k6rwy"), SubResource("Resource_o53i0"), SubResource("Resource_08nh4"), SubResource("Resource_qlgdo"), SubResource("Resource_yeync"), SubResource("Resource_vv7bb")])
 parts_count = 17
 
-[sub_resource type="Resource" id="Resource_vdefh"]
+[sub_resource type="Resource" id="Resource_lqu3w"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(499, 480)
@@ -496,7 +496,7 @@ rotation = -133.56532
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_cwtsm"]
+[sub_resource type="Resource" id="Resource_1yjhi"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(483, 485)
@@ -505,7 +505,7 @@ rotation = 77.780945
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mk2r2"]
+[sub_resource type="Resource" id="Resource_bcxjy"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(256, 8, 40, 40)
 pos = Vector2i(490, 485)
@@ -513,7 +513,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_y4m8i"]
+[sub_resource type="Resource" id="Resource_764tj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(494, 502)
@@ -521,7 +521,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_dx20l"]
+[sub_resource type="Resource" id="Resource_7ant4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 8, 32, 40)
 pos = Vector2i(511, 516)
@@ -529,7 +529,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_uqxgv"]
+[sub_resource type="Resource" id="Resource_vdefh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 8, 32, 40)
 pos = Vector2i(499, 518)
@@ -537,7 +537,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_6ne7c"]
+[sub_resource type="Resource" id="Resource_cwtsm"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 64, 32, 32)
 pos = Vector2i(491, 478)
@@ -545,7 +545,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_d5vro"]
+[sub_resource type="Resource" id="Resource_mk2r2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(479, 480)
@@ -555,7 +555,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_i8a4i"]
+[sub_resource type="Resource" id="Resource_y4m8i"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -563,7 +563,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_s7hj6"]
+[sub_resource type="Resource" id="Resource_dx20l"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(503, 475)
@@ -572,7 +572,7 @@ rotation = -111.05041
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_7pnua"]
+[sub_resource type="Resource" id="Resource_uqxgv"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(480, 475)
@@ -582,7 +582,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_6re3a"]
+[sub_resource type="Resource" id="Resource_6ne7c"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(486, 469)
@@ -590,7 +590,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qpknt"]
+[sub_resource type="Resource" id="Resource_d5vro"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(483, 473)
@@ -599,7 +599,7 @@ rotation = 34.24776
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2lk1p"]
+[sub_resource type="Resource" id="Resource_i8a4i"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(501, 470)
@@ -608,7 +608,7 @@ rotation = 60.755856
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_s664s"]
+[sub_resource type="Resource" id="Resource_s7hj6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(492, 466)
@@ -618,7 +618,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_uda7c"]
+[sub_resource type="Resource" id="Resource_7pnua"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(496, 469)
@@ -628,12 +628,12 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_72j80"]
+[sub_resource type="Resource" id="Resource_6re3a"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_vdefh"), SubResource("Resource_cwtsm"), SubResource("Resource_mk2r2"), SubResource("Resource_y4m8i"), SubResource("Resource_dx20l"), SubResource("Resource_uqxgv"), SubResource("Resource_6ne7c"), SubResource("Resource_d5vro"), SubResource("Resource_i8a4i"), SubResource("Resource_s7hj6"), SubResource("Resource_7pnua"), SubResource("Resource_6re3a"), SubResource("Resource_qpknt"), SubResource("Resource_2lk1p"), SubResource("Resource_s664s"), SubResource("Resource_uda7c")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_lqu3w"), SubResource("Resource_1yjhi"), SubResource("Resource_bcxjy"), SubResource("Resource_764tj"), SubResource("Resource_7ant4"), SubResource("Resource_vdefh"), SubResource("Resource_cwtsm"), SubResource("Resource_mk2r2"), SubResource("Resource_y4m8i"), SubResource("Resource_dx20l"), SubResource("Resource_uqxgv"), SubResource("Resource_6ne7c"), SubResource("Resource_d5vro"), SubResource("Resource_i8a4i"), SubResource("Resource_s7hj6"), SubResource("Resource_7pnua")])
 parts_count = 16
 
-[sub_resource type="Resource" id="Resource_2w25n"]
+[sub_resource type="Resource" id="Resource_qpknt"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(499, 482)
@@ -642,7 +642,7 @@ rotation = -133.56532
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_t483v"]
+[sub_resource type="Resource" id="Resource_2lk1p"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(483, 487)
@@ -651,7 +651,7 @@ rotation = 77.780945
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_vxwvk"]
+[sub_resource type="Resource" id="Resource_s664s"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(256, 8, 40, 40)
 pos = Vector2i(490, 487)
@@ -659,7 +659,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_yxwhd"]
+[sub_resource type="Resource" id="Resource_uda7c"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(494, 503)
@@ -667,7 +667,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ykaxp"]
+[sub_resource type="Resource" id="Resource_72j80"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 8, 32, 40)
 pos = Vector2i(511, 516)
@@ -675,7 +675,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_hfujx"]
+[sub_resource type="Resource" id="Resource_2w25n"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 8, 32, 40)
 pos = Vector2i(499, 518)
@@ -683,7 +683,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_dg4lh"]
+[sub_resource type="Resource" id="Resource_t483v"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 64, 32, 32)
 pos = Vector2i(491, 480)
@@ -691,7 +691,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_f6pib"]
+[sub_resource type="Resource" id="Resource_vxwvk"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(491, 480)
@@ -699,7 +699,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_yjutu"]
+[sub_resource type="Resource" id="Resource_yxwhd"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(482, 488)
@@ -709,7 +709,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_e3ikp"]
+[sub_resource type="Resource" id="Resource_ykaxp"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(488, 482)
@@ -717,7 +717,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fd4su"]
+[sub_resource type="Resource" id="Resource_hfujx"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(485, 486)
@@ -726,7 +726,7 @@ rotation = 34.24776
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_m7yrn"]
+[sub_resource type="Resource" id="Resource_dg4lh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(504, 483)
@@ -735,7 +735,7 @@ rotation = 60.755856
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_vrorh"]
+[sub_resource type="Resource" id="Resource_f6pib"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(495, 479)
@@ -745,7 +745,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fj8da"]
+[sub_resource type="Resource" id="Resource_yjutu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(499, 482)
@@ -755,12 +755,12 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_plb3e"]
+[sub_resource type="Resource" id="Resource_e3ikp"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_2w25n"), SubResource("Resource_t483v"), SubResource("Resource_vxwvk"), SubResource("Resource_yxwhd"), SubResource("Resource_ykaxp"), SubResource("Resource_hfujx"), SubResource("Resource_dg4lh"), SubResource("Resource_f6pib"), SubResource("Resource_yjutu"), SubResource("Resource_e3ikp"), SubResource("Resource_fd4su"), SubResource("Resource_m7yrn"), SubResource("Resource_vrorh"), SubResource("Resource_fj8da")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_qpknt"), SubResource("Resource_2lk1p"), SubResource("Resource_s664s"), SubResource("Resource_uda7c"), SubResource("Resource_72j80"), SubResource("Resource_2w25n"), SubResource("Resource_t483v"), SubResource("Resource_vxwvk"), SubResource("Resource_yxwhd"), SubResource("Resource_ykaxp"), SubResource("Resource_hfujx"), SubResource("Resource_dg4lh"), SubResource("Resource_f6pib"), SubResource("Resource_yjutu")])
 parts_count = 14
 
-[sub_resource type="Resource" id="Resource_kwxtg"]
+[sub_resource type="Resource" id="Resource_fd4su"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(500, 484)
@@ -769,7 +769,7 @@ rotation = -80.45058
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_beuov"]
+[sub_resource type="Resource" id="Resource_m7yrn"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(482, 489)
@@ -778,7 +778,7 @@ rotation = 64.02246
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_elo8v"]
+[sub_resource type="Resource" id="Resource_vrorh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(256, 8, 40, 40)
 pos = Vector2i(490, 488)
@@ -786,7 +786,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_wf48w"]
+[sub_resource type="Resource" id="Resource_fj8da"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(494, 504)
@@ -794,7 +794,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ay2je"]
+[sub_resource type="Resource" id="Resource_plb3e"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 8, 32, 40)
 pos = Vector2i(510, 516)
@@ -802,7 +802,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_e4m4u"]
+[sub_resource type="Resource" id="Resource_kwxtg"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 8, 32, 40)
 pos = Vector2i(500, 518)
@@ -810,7 +810,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_25o1u"]
+[sub_resource type="Resource" id="Resource_beuov"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 64, 32, 32)
 pos = Vector2i(491, 481)
@@ -818,7 +818,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mfk1h"]
+[sub_resource type="Resource" id="Resource_elo8v"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(491, 488)
@@ -826,7 +826,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_sll04"]
+[sub_resource type="Resource" id="Resource_wf48w"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(480, 491)
@@ -836,7 +836,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qmw5h"]
+[sub_resource type="Resource" id="Resource_ay2je"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(488, 489)
@@ -845,7 +845,7 @@ rotation = 27.940891
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_82toe"]
+[sub_resource type="Resource" id="Resource_e4m4u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(484, 491)
@@ -854,7 +854,7 @@ rotation = 62.188656
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3g7p6"]
+[sub_resource type="Resource" id="Resource_25o1u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(504, 488)
@@ -863,7 +863,7 @@ rotation = 39.333565
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lmljn"]
+[sub_resource type="Resource" id="Resource_mfk1h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(494, 487)
@@ -873,7 +873,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_wipjs"]
+[sub_resource type="Resource" id="Resource_sll04"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(499, 488)
@@ -883,12 +883,12 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_hhn0k"]
+[sub_resource type="Resource" id="Resource_qmw5h"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_kwxtg"), SubResource("Resource_beuov"), SubResource("Resource_elo8v"), SubResource("Resource_wf48w"), SubResource("Resource_ay2je"), SubResource("Resource_e4m4u"), SubResource("Resource_25o1u"), SubResource("Resource_mfk1h"), SubResource("Resource_sll04"), SubResource("Resource_qmw5h"), SubResource("Resource_82toe"), SubResource("Resource_3g7p6"), SubResource("Resource_lmljn"), SubResource("Resource_wipjs")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_fd4su"), SubResource("Resource_m7yrn"), SubResource("Resource_vrorh"), SubResource("Resource_fj8da"), SubResource("Resource_plb3e"), SubResource("Resource_kwxtg"), SubResource("Resource_beuov"), SubResource("Resource_elo8v"), SubResource("Resource_wf48w"), SubResource("Resource_ay2je"), SubResource("Resource_e4m4u"), SubResource("Resource_25o1u"), SubResource("Resource_mfk1h"), SubResource("Resource_sll04")])
 parts_count = 14
 
-[sub_resource type="Resource" id="Resource_drevj"]
+[sub_resource type="Resource" id="Resource_82toe"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(499, 480)
@@ -897,7 +897,7 @@ rotation = -133.56532
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_yvod7"]
+[sub_resource type="Resource" id="Resource_3g7p6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(483, 485)
@@ -906,7 +906,7 @@ rotation = 77.780945
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_6sw2l"]
+[sub_resource type="Resource" id="Resource_lmljn"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(256, 8, 40, 40)
 pos = Vector2i(490, 485)
@@ -914,7 +914,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8dg11"]
+[sub_resource type="Resource" id="Resource_wipjs"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(494, 502)
@@ -922,7 +922,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8unbj"]
+[sub_resource type="Resource" id="Resource_hhn0k"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 8, 32, 40)
 pos = Vector2i(511, 516)
@@ -930,7 +930,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8814d"]
+[sub_resource type="Resource" id="Resource_drevj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 8, 32, 40)
 pos = Vector2i(499, 518)
@@ -938,7 +938,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0l3kv"]
+[sub_resource type="Resource" id="Resource_yvod7"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 64, 32, 32)
 pos = Vector2i(491, 478)
@@ -946,7 +946,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_tyg4k"]
+[sub_resource type="Resource" id="Resource_6sw2l"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(479, 480)
@@ -956,7 +956,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ft26w"]
+[sub_resource type="Resource" id="Resource_8dg11"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 64, 32, 32)
 pos = Vector2i(476, 475)
@@ -966,7 +966,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ugyju"]
+[sub_resource type="Resource" id="Resource_8unbj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(477, 468)
@@ -974,7 +974,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_h4xqa"]
+[sub_resource type="Resource" id="Resource_8814d"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 112, 32, 32)
 pos = Vector2i(475, 463)
@@ -982,7 +982,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_1ulv1"]
+[sub_resource type="Resource" id="Resource_0l3kv"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(501, 474)
@@ -991,7 +991,7 @@ rotation = -133.54572
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_g6tnx"]
+[sub_resource type="Resource" id="Resource_tyg4k"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 64, 32, 32)
 pos = Vector2i(501, 468)
@@ -999,7 +999,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ulf4j"]
+[sub_resource type="Resource" id="Resource_ft26w"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(160, 8, 32, 32)
 pos = Vector2i(499, 462)
@@ -1008,7 +1008,7 @@ rotation = -4.590544
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_60mca"]
+[sub_resource type="Resource" id="Resource_ugyju"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 112, 32, 32)
 pos = Vector2i(496, 458)
@@ -1018,15 +1018,15 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_afb1t"]
+[sub_resource type="Resource" id="Resource_h4xqa"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_drevj"), SubResource("Resource_yvod7"), SubResource("Resource_6sw2l"), SubResource("Resource_8dg11"), SubResource("Resource_8unbj"), SubResource("Resource_8814d"), SubResource("Resource_0l3kv"), SubResource("Resource_tyg4k"), SubResource("Resource_ft26w"), SubResource("Resource_ugyju"), SubResource("Resource_h4xqa"), SubResource("Resource_1ulv1"), SubResource("Resource_g6tnx"), SubResource("Resource_ulf4j"), SubResource("Resource_60mca")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_82toe"), SubResource("Resource_3g7p6"), SubResource("Resource_lmljn"), SubResource("Resource_wipjs"), SubResource("Resource_hhn0k"), SubResource("Resource_drevj"), SubResource("Resource_yvod7"), SubResource("Resource_6sw2l"), SubResource("Resource_8dg11"), SubResource("Resource_8unbj"), SubResource("Resource_8814d"), SubResource("Resource_0l3kv"), SubResource("Resource_tyg4k"), SubResource("Resource_ft26w"), SubResource("Resource_ugyju")])
 parts_count = 15
 
-[sub_resource type="Resource" id="Resource_h3w67"]
+[sub_resource type="Resource" id="Resource_1ulv1"]
 script = ExtResource("4_y75hg")
 
-[sub_resource type="Resource" id="Resource_xmsn4"]
+[sub_resource type="Resource" id="Resource_g6tnx"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 112, 32, 32)
 pos = Vector2i(493, 481)
@@ -1036,7 +1036,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_xf3on"]
+[sub_resource type="Resource" id="Resource_ulf4j"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 112, 32, 32)
 pos = Vector2i(507, 489)
@@ -1046,7 +1046,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_gvgtu"]
+[sub_resource type="Resource" id="Resource_60mca"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(72, 112, 40, 40)
 pos = Vector2i(493, 488)
@@ -1055,7 +1055,7 @@ rotation = 35.153507
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8mwdt"]
+[sub_resource type="Resource" id="Resource_afb1t"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(312, 8, 40, 40)
 pos = Vector2i(485, 503)
@@ -1065,7 +1065,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3r8fu"]
+[sub_resource type="Resource" id="Resource_h3w67"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(128, 112, 32, 40)
 pos = Vector2i(477, 516)
@@ -1074,7 +1074,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_olfw8"]
+[sub_resource type="Resource" id="Resource_xmsn4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(176, 64, 32, 32)
 pos = Vector2i(501, 480)
@@ -1083,7 +1083,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_t2hyj"]
+[sub_resource type="Resource" id="Resource_xf3on"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(512, 485)
@@ -1092,7 +1092,7 @@ rotation = -89.66453
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_43uou"]
+[sub_resource type="Resource" id="Resource_gvgtu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 64, 32, 32)
 pos = Vector2i(490, 475)
@@ -1102,7 +1102,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ntkgh"]
+[sub_resource type="Resource" id="Resource_8mwdt"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(517, 481)
@@ -1111,7 +1111,7 @@ rotation = 160.25835
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_gqqrf"]
+[sub_resource type="Resource" id="Resource_3r8fu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(522, 472)
@@ -1121,7 +1121,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_6fb0o"]
+[sub_resource type="Resource" id="Resource_olfw8"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 64, 32, 32)
 pos = Vector2i(491, 469)
@@ -1131,7 +1131,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_is0s1"]
+[sub_resource type="Resource" id="Resource_t2hyj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 112, 32, 32)
 pos = Vector2i(496, 460)
@@ -1140,7 +1140,7 @@ rotation = 341.00162
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_tmkvi"]
+[sub_resource type="Resource" id="Resource_43uou"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(176, 112, 32, 40)
 pos = Vector2i(484, 514)
@@ -1150,7 +1150,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_4jfxj"]
+[sub_resource type="Resource" id="Resource_ntkgh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(24, 112, 32, 32)
 pos = Vector2i(519, 477)
@@ -1160,7 +1160,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3tm2x"]
+[sub_resource type="Resource" id="Resource_gqqrf"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(24, 112, 32, 32)
 pos = Vector2i(492, 463)
@@ -1170,15 +1170,15 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5x31c"]
+[sub_resource type="Resource" id="Resource_6fb0o"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_xmsn4"), SubResource("Resource_xf3on"), SubResource("Resource_gvgtu"), SubResource("Resource_8mwdt"), SubResource("Resource_3r8fu"), SubResource("Resource_olfw8"), SubResource("Resource_t2hyj"), SubResource("Resource_43uou"), SubResource("Resource_ntkgh"), SubResource("Resource_gqqrf"), SubResource("Resource_6fb0o"), SubResource("Resource_is0s1"), SubResource("Resource_tmkvi"), SubResource("Resource_4jfxj"), SubResource("Resource_3tm2x")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_g6tnx"), SubResource("Resource_ulf4j"), SubResource("Resource_60mca"), SubResource("Resource_afb1t"), SubResource("Resource_h3w67"), SubResource("Resource_xmsn4"), SubResource("Resource_xf3on"), SubResource("Resource_gvgtu"), SubResource("Resource_8mwdt"), SubResource("Resource_3r8fu"), SubResource("Resource_olfw8"), SubResource("Resource_t2hyj"), SubResource("Resource_43uou"), SubResource("Resource_ntkgh"), SubResource("Resource_gqqrf")])
 parts_count = 15
 
-[sub_resource type="Resource" id="Resource_ij7im"]
+[sub_resource type="Resource" id="Resource_is0s1"]
 script = ExtResource("4_y75hg")
 
-[sub_resource type="Resource" id="Resource_4uo6g"]
+[sub_resource type="Resource" id="Resource_tmkvi"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(487, 490)
@@ -1188,7 +1188,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0ttmj"]
+[sub_resource type="Resource" id="Resource_4jfxj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(505, 501)
@@ -1197,7 +1197,7 @@ rotation = 14.616529
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_p57l6"]
+[sub_resource type="Resource" id="Resource_3tm2x"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 160, 32, 32)
 pos = Vector2i(502, 481)
@@ -1205,7 +1205,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_f3ayx"]
+[sub_resource type="Resource" id="Resource_5x31c"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 160, 32, 32)
 pos = Vector2i(502, 463)
@@ -1213,7 +1213,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_v6di7"]
+[sub_resource type="Resource" id="Resource_ij7im"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 160, 32, 32)
 pos = Vector2i(486, 475)
@@ -1221,7 +1221,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_rnmit"]
+[sub_resource type="Resource" id="Resource_4uo6g"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 160, 32, 32)
 pos = Vector2i(512, 477)
@@ -1229,7 +1229,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mxh2f"]
+[sub_resource type="Resource" id="Resource_0ttmj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(477, 473)
@@ -1237,7 +1237,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_kg6q5"]
+[sub_resource type="Resource" id="Resource_p57l6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(506, 479)
@@ -1245,12 +1245,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ujpu5"]
+[sub_resource type="Resource" id="Resource_f3ayx"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_4uo6g"), SubResource("Resource_0ttmj"), SubResource("Resource_p57l6"), SubResource("Resource_f3ayx"), SubResource("Resource_v6di7"), SubResource("Resource_rnmit"), SubResource("Resource_mxh2f"), SubResource("Resource_kg6q5")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_tmkvi"), SubResource("Resource_4jfxj"), SubResource("Resource_3tm2x"), SubResource("Resource_5x31c"), SubResource("Resource_ij7im"), SubResource("Resource_4uo6g"), SubResource("Resource_0ttmj"), SubResource("Resource_p57l6")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_41ur8"]
+[sub_resource type="Resource" id="Resource_v6di7"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(505, 501)
@@ -1259,7 +1259,7 @@ rotation = 14.616529
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jjtq4"]
+[sub_resource type="Resource" id="Resource_rnmit"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 160, 32, 32)
 pos = Vector2i(502, 463)
@@ -1267,7 +1267,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_dlynr"]
+[sub_resource type="Resource" id="Resource_mxh2f"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 160, 32, 32)
 pos = Vector2i(486, 475)
@@ -1275,7 +1275,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ajfh0"]
+[sub_resource type="Resource" id="Resource_kg6q5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(477, 473)
@@ -1283,7 +1283,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_cehvy"]
+[sub_resource type="Resource" id="Resource_ujpu5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 160, 32, 32)
 pos = Vector2i(502, 481)
@@ -1291,7 +1291,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_k0a5u"]
+[sub_resource type="Resource" id="Resource_41ur8"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 208, 32, 32)
 pos = Vector2i(491, 479)
@@ -1300,7 +1300,7 @@ rotation = 81.63431
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mv0af"]
+[sub_resource type="Resource" id="Resource_jjtq4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 160, 32, 32)
 pos = Vector2i(512, 477)
@@ -1308,7 +1308,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qvv1q"]
+[sub_resource type="Resource" id="Resource_dlynr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(506, 479)
@@ -1316,7 +1316,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_gqiqw"]
+[sub_resource type="Resource" id="Resource_ajfh0"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 112, 32, 32)
 pos = Vector2i(482, 456)
@@ -1324,7 +1324,7 @@ scale = Vector2(1.5, 1.5)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_4anas"]
+[sub_resource type="Resource" id="Resource_cehvy"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -1332,12 +1332,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_4igaa"]
+[sub_resource type="Resource" id="Resource_k0a5u"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_41ur8"), SubResource("Resource_jjtq4"), SubResource("Resource_dlynr"), SubResource("Resource_ajfh0"), SubResource("Resource_cehvy"), SubResource("Resource_k0a5u"), SubResource("Resource_mv0af"), SubResource("Resource_qvv1q"), SubResource("Resource_gqiqw"), SubResource("Resource_4anas")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_v6di7"), SubResource("Resource_rnmit"), SubResource("Resource_mxh2f"), SubResource("Resource_kg6q5"), SubResource("Resource_ujpu5"), SubResource("Resource_41ur8"), SubResource("Resource_jjtq4"), SubResource("Resource_dlynr"), SubResource("Resource_ajfh0"), SubResource("Resource_cehvy")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_yy1h5"]
+[sub_resource type="Resource" id="Resource_mv0af"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(416, 464)
@@ -1345,7 +1345,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_esl7u"]
+[sub_resource type="Resource" id="Resource_qvv1q"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 208, 32, 32)
 pos = Vector2i(488, 484)
@@ -1354,7 +1354,7 @@ rotation = 21.665962
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_k2fjn"]
+[sub_resource type="Resource" id="Resource_gqiqw"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(506, 500)
@@ -1363,7 +1363,7 @@ rotation = 14.616529
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_156r4"]
+[sub_resource type="Resource" id="Resource_4anas"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 160, 32, 32)
 pos = Vector2i(503, 480)
@@ -1371,7 +1371,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_shp4t"]
+[sub_resource type="Resource" id="Resource_4igaa"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 160, 32, 32)
 pos = Vector2i(502, 462)
@@ -1380,7 +1380,7 @@ rotation = -15.444365
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0ilg8"]
+[sub_resource type="Resource" id="Resource_yy1h5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 160, 32, 32)
 pos = Vector2i(487, 469)
@@ -1389,7 +1389,7 @@ rotation = 33.649498
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_05gci"]
+[sub_resource type="Resource" id="Resource_esl7u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 160, 32, 32)
 pos = Vector2i(510, 477)
@@ -1398,7 +1398,7 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_1ti4m"]
+[sub_resource type="Resource" id="Resource_k2fjn"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(481, 462)
@@ -1407,7 +1407,7 @@ rotation = 33.649498
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jnf6u"]
+[sub_resource type="Resource" id="Resource_156r4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(503, 476)
@@ -1416,12 +1416,12 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ttfh2"]
+[sub_resource type="Resource" id="Resource_shp4t"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_yy1h5"), SubResource("Resource_esl7u"), SubResource("Resource_k2fjn"), SubResource("Resource_156r4"), SubResource("Resource_shp4t"), SubResource("Resource_0ilg8"), SubResource("Resource_05gci"), SubResource("Resource_1ti4m"), SubResource("Resource_jnf6u")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_mv0af"), SubResource("Resource_qvv1q"), SubResource("Resource_gqiqw"), SubResource("Resource_4anas"), SubResource("Resource_4igaa"), SubResource("Resource_yy1h5"), SubResource("Resource_esl7u"), SubResource("Resource_k2fjn"), SubResource("Resource_156r4")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_w6fu2"]
+[sub_resource type="Resource" id="Resource_0ilg8"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(376, 440)
@@ -1429,7 +1429,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_31sb0"]
+[sub_resource type="Resource" id="Resource_05gci"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(488, 489)
@@ -1439,7 +1439,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_bxsns"]
+[sub_resource type="Resource" id="Resource_1ti4m"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(506, 500)
@@ -1448,7 +1448,7 @@ rotation = 14.616529
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_cnocg"]
+[sub_resource type="Resource" id="Resource_jnf6u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 160, 32, 32)
 pos = Vector2i(503, 481)
@@ -1456,7 +1456,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_alofg"]
+[sub_resource type="Resource" id="Resource_ttfh2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 160, 32, 32)
 pos = Vector2i(502, 464)
@@ -1465,7 +1465,7 @@ rotation = -15.444365
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_pl4vm"]
+[sub_resource type="Resource" id="Resource_w6fu2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 160, 32, 32)
 pos = Vector2i(488, 467)
@@ -1474,7 +1474,7 @@ rotation = 57.983643
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_hrwho"]
+[sub_resource type="Resource" id="Resource_31sb0"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 160, 32, 32)
 pos = Vector2i(510, 477)
@@ -1483,7 +1483,7 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_oo8pk"]
+[sub_resource type="Resource" id="Resource_bxsns"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(486, 458)
@@ -1492,7 +1492,7 @@ rotation = 57.983643
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ejt7b"]
+[sub_resource type="Resource" id="Resource_cnocg"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(503, 476)
@@ -1501,12 +1501,12 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_p7tt4"]
+[sub_resource type="Resource" id="Resource_alofg"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_w6fu2"), SubResource("Resource_31sb0"), SubResource("Resource_bxsns"), SubResource("Resource_cnocg"), SubResource("Resource_alofg"), SubResource("Resource_pl4vm"), SubResource("Resource_hrwho"), SubResource("Resource_oo8pk"), SubResource("Resource_ejt7b")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_0ilg8"), SubResource("Resource_05gci"), SubResource("Resource_1ti4m"), SubResource("Resource_jnf6u"), SubResource("Resource_ttfh2"), SubResource("Resource_w6fu2"), SubResource("Resource_31sb0"), SubResource("Resource_bxsns"), SubResource("Resource_cnocg")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_yy0vr"]
+[sub_resource type="Resource" id="Resource_pl4vm"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(312, 408)
@@ -1514,62 +1514,62 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_uxynx"]
+[sub_resource type="Resource" id="Resource_hrwho"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(488, 489)
 scale = Vector2(1, 1)
 rotation = 65.23011
 flip_x = true
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_oo8pk"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 208, 32, 32)
+pos = Vector2i(506, 500)
+scale = Vector2(1, 1)
+rotation = 14.616529
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_ejt7b"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 160, 32, 32)
+pos = Vector2i(503, 481)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_p7tt4"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 160, 32, 32)
+pos = Vector2i(502, 464)
+scale = Vector2(1, 1)
+rotation = -15.444365
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_yy0vr"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(224, 160, 32, 32)
+pos = Vector2i(488, 467)
+scale = Vector2(1, 1)
+rotation = 57.983643
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_uxynx"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(272, 160, 32, 32)
+pos = Vector2i(510, 477)
+scale = Vector2(1, 1)
+rotation = 31.475319
 opacity = 255
 unk1 = null
 
 [sub_resource type="Resource" id="Resource_yntu4"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 208, 32, 32)
-pos = Vector2i(506, 500)
-scale = Vector2(1, 1)
-rotation = 14.616529
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_qpc3c"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 160, 32, 32)
-pos = Vector2i(503, 481)
-scale = Vector2(1, 1)
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_ysxt1"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 160, 32, 32)
-pos = Vector2i(502, 464)
-scale = Vector2(1, 1)
-rotation = -15.444365
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_2rlfd"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(224, 160, 32, 32)
-pos = Vector2i(488, 467)
-scale = Vector2(1, 1)
-rotation = 57.983643
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_ebgqr"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(272, 160, 32, 32)
-pos = Vector2i(510, 477)
-scale = Vector2(1, 1)
-rotation = 31.475319
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_cunfr"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(486, 458)
 scale = Vector2(1, 1)
@@ -1577,7 +1577,7 @@ rotation = 57.983643
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_i4voq"]
+[sub_resource type="Resource" id="Resource_qpc3c"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(503, 476)
@@ -1586,12 +1586,12 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_43g1m"]
+[sub_resource type="Resource" id="Resource_ysxt1"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_yy0vr"), SubResource("Resource_uxynx"), SubResource("Resource_yntu4"), SubResource("Resource_qpc3c"), SubResource("Resource_ysxt1"), SubResource("Resource_2rlfd"), SubResource("Resource_ebgqr"), SubResource("Resource_cunfr"), SubResource("Resource_i4voq")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_pl4vm"), SubResource("Resource_hrwho"), SubResource("Resource_oo8pk"), SubResource("Resource_ejt7b"), SubResource("Resource_p7tt4"), SubResource("Resource_yy0vr"), SubResource("Resource_uxynx"), SubResource("Resource_yntu4"), SubResource("Resource_qpc3c")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_pty00"]
+[sub_resource type="Resource" id="Resource_2rlfd"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(488, 489)
@@ -1601,7 +1601,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lpxpg"]
+[sub_resource type="Resource" id="Resource_ebgqr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 208, 32, 32)
 pos = Vector2i(506, 500)
@@ -1610,7 +1610,7 @@ rotation = 14.616529
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_dackx"]
+[sub_resource type="Resource" id="Resource_cunfr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 160, 32, 32)
 pos = Vector2i(503, 481)
@@ -1618,7 +1618,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_naafu"]
+[sub_resource type="Resource" id="Resource_i4voq"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 160, 32, 32)
 pos = Vector2i(502, 464)
@@ -1627,7 +1627,7 @@ rotation = -15.444365
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_l8nb3"]
+[sub_resource type="Resource" id="Resource_43g1m"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 160, 32, 32)
 pos = Vector2i(488, 467)
@@ -1636,7 +1636,7 @@ rotation = 57.983643
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_pxo67"]
+[sub_resource type="Resource" id="Resource_pty00"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 160, 32, 32)
 pos = Vector2i(510, 477)
@@ -1645,7 +1645,7 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3wuok"]
+[sub_resource type="Resource" id="Resource_lpxpg"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(486, 458)
@@ -1654,7 +1654,7 @@ rotation = 57.983643
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_02f1f"]
+[sub_resource type="Resource" id="Resource_dackx"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(503, 476)
@@ -1663,15 +1663,15 @@ rotation = 31.475319
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2b8w8"]
+[sub_resource type="Resource" id="Resource_naafu"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_pty00"), SubResource("Resource_lpxpg"), SubResource("Resource_dackx"), SubResource("Resource_naafu"), SubResource("Resource_l8nb3"), SubResource("Resource_pxo67"), SubResource("Resource_3wuok"), SubResource("Resource_02f1f")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_2rlfd"), SubResource("Resource_ebgqr"), SubResource("Resource_cunfr"), SubResource("Resource_i4voq"), SubResource("Resource_43g1m"), SubResource("Resource_pty00"), SubResource("Resource_lpxpg"), SubResource("Resource_dackx")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_83dqt"]
+[sub_resource type="Resource" id="Resource_l8nb3"]
 script = ExtResource("4_y75hg")
 
-[sub_resource type="Resource" id="Resource_aowbi"]
+[sub_resource type="Resource" id="Resource_pxo67"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 304, 32, 32)
 pos = Vector2i(490, 487)
@@ -1680,7 +1680,7 @@ rotation = -51.665634
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3fvx6"]
+[sub_resource type="Resource" id="Resource_3wuok"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(487, 482)
@@ -1689,7 +1689,7 @@ rotation = 35.02948
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mqc6f"]
+[sub_resource type="Resource" id="Resource_02f1f"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(499, 504)
@@ -1698,7 +1698,7 @@ rotation = -21.414598
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_h308i"]
+[sub_resource type="Resource" id="Resource_2b8w8"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(501, 503)
@@ -1707,7 +1707,7 @@ rotation = -11.659709
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lmady"]
+[sub_resource type="Resource" id="Resource_83dqt"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 304, 32, 32)
 pos = Vector2i(497, 496)
@@ -1716,7 +1716,7 @@ rotation = -11.659709
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_et2l5"]
+[sub_resource type="Resource" id="Resource_aowbi"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 256, 32, 32)
 pos = Vector2i(495, 490)
@@ -1725,7 +1725,7 @@ rotation = -11.659709
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5bkic"]
+[sub_resource type="Resource" id="Resource_3fvx6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(496, 483)
@@ -1734,7 +1734,7 @@ rotation = 1.110552
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mxmwx"]
+[sub_resource type="Resource" id="Resource_mqc6f"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(272, 304, 32, 32)
 pos = Vector2i(500, 485)
@@ -1744,7 +1744,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_wfxik"]
+[sub_resource type="Resource" id="Resource_h308i"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(502, 481)
@@ -1754,12 +1754,12 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5co6o"]
+[sub_resource type="Resource" id="Resource_lmady"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_aowbi"), SubResource("Resource_3fvx6"), SubResource("Resource_mqc6f"), SubResource("Resource_h308i"), SubResource("Resource_lmady"), SubResource("Resource_et2l5"), SubResource("Resource_5bkic"), SubResource("Resource_mxmwx"), SubResource("Resource_wfxik")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_pxo67"), SubResource("Resource_3wuok"), SubResource("Resource_02f1f"), SubResource("Resource_2b8w8"), SubResource("Resource_83dqt"), SubResource("Resource_aowbi"), SubResource("Resource_3fvx6"), SubResource("Resource_mqc6f"), SubResource("Resource_h308i")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_vwsml"]
+[sub_resource type="Resource" id="Resource_et2l5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 481)
@@ -1768,7 +1768,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5bpa3"]
+[sub_resource type="Resource" id="Resource_5bkic"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(489, 475)
@@ -1777,7 +1777,7 @@ rotation = 14.296894
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_iyelb"]
+[sub_resource type="Resource" id="Resource_mxmwx"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(497, 504)
@@ -1786,7 +1786,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_i8dd5"]
+[sub_resource type="Resource" id="Resource_wfxik"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(500, 503)
@@ -1795,7 +1795,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ucils"]
+[sub_resource type="Resource" id="Resource_5co6o"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 304, 32, 32)
 pos = Vector2i(497, 496)
@@ -1804,7 +1804,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mkwrr"]
+[sub_resource type="Resource" id="Resource_vwsml"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 256, 32, 32)
 pos = Vector2i(495, 488)
@@ -1813,7 +1813,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lgtqn"]
+[sub_resource type="Resource" id="Resource_5bpa3"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 481)
@@ -1822,7 +1822,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2revk"]
+[sub_resource type="Resource" id="Resource_iyelb"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 480)
@@ -1832,7 +1832,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ykxbn"]
+[sub_resource type="Resource" id="Resource_i8dd5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(500, 475)
@@ -1842,7 +1842,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_h6kpi"]
+[sub_resource type="Resource" id="Resource_ucils"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 112, 32, 32)
 pos = Vector2i(482, 456)
@@ -1850,7 +1850,7 @@ scale = Vector2(1.5, 1.5)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fhprv"]
+[sub_resource type="Resource" id="Resource_mkwrr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -1858,15 +1858,60 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_i5krj"]
+[sub_resource type="Resource" id="Resource_lgtqn"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_vwsml"), SubResource("Resource_5bpa3"), SubResource("Resource_iyelb"), SubResource("Resource_i8dd5"), SubResource("Resource_ucils"), SubResource("Resource_mkwrr"), SubResource("Resource_lgtqn"), SubResource("Resource_2revk"), SubResource("Resource_ykxbn"), SubResource("Resource_h6kpi"), SubResource("Resource_fhprv")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_et2l5"), SubResource("Resource_5bkic"), SubResource("Resource_mxmwx"), SubResource("Resource_wfxik"), SubResource("Resource_5co6o"), SubResource("Resource_vwsml"), SubResource("Resource_5bpa3"), SubResource("Resource_iyelb"), SubResource("Resource_i8dd5"), SubResource("Resource_ucils"), SubResource("Resource_mkwrr")])
 parts_count = 11
 
-[sub_resource type="Resource" id="Resource_oceuu"]
+[sub_resource type="Resource" id="Resource_2revk"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_ykxbn"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(320, 256, 32, 32)
+pos = Vector2i(488, 472)
+scale = Vector2(1, 1)
+rotation = 4.907744
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_h6kpi"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(497, 505)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_fhprv"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(500, 504)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_i5krj"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 304, 32, 32)
+pos = Vector2i(497, 495)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_oceuu"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 256, 32, 32)
+pos = Vector2i(495, 486)
 scale = Vector2(1, 1)
 rotation = -6.464076
 opacity = 255
@@ -1874,51 +1919,6 @@ unk1 = null
 
 [sub_resource type="Resource" id="Resource_xni02"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(320, 256, 32, 32)
-pos = Vector2i(488, 472)
-scale = Vector2(1, 1)
-rotation = 4.907744
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_r7yru"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(497, 505)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_set71"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(500, 504)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_1uq08"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 304, 32, 32)
-pos = Vector2i(497, 495)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_hgr07"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 256, 32, 32)
-pos = Vector2i(495, 486)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_y6vi5"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
 scale = Vector2(1, 1)
@@ -1926,7 +1926,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_tferk"]
+[sub_resource type="Resource" id="Resource_r7yru"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -1936,7 +1936,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lnsjg"]
+[sub_resource type="Resource" id="Resource_set71"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -1946,7 +1946,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_3qrw3"]
+[sub_resource type="Resource" id="Resource_1uq08"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(464, 432)
@@ -1954,15 +1954,60 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_lf07o"]
+[sub_resource type="Resource" id="Resource_hgr07"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_oceuu"), SubResource("Resource_xni02"), SubResource("Resource_r7yru"), SubResource("Resource_set71"), SubResource("Resource_1uq08"), SubResource("Resource_hgr07"), SubResource("Resource_y6vi5"), SubResource("Resource_tferk"), SubResource("Resource_lnsjg"), SubResource("Resource_3qrw3")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_2revk"), SubResource("Resource_ykxbn"), SubResource("Resource_h6kpi"), SubResource("Resource_fhprv"), SubResource("Resource_i5krj"), SubResource("Resource_oceuu"), SubResource("Resource_xni02"), SubResource("Resource_r7yru"), SubResource("Resource_set71"), SubResource("Resource_1uq08")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_1fn4b"]
+[sub_resource type="Resource" id="Resource_y6vi5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_tferk"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(320, 256, 32, 32)
+pos = Vector2i(488, 472)
+scale = Vector2(1, 1)
+rotation = 4.907744
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_lnsjg"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(497, 505)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_3qrw3"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(500, 504)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_lf07o"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 304, 32, 32)
+pos = Vector2i(497, 495)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_1fn4b"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 256, 32, 32)
+pos = Vector2i(495, 486)
 scale = Vector2(1, 1)
 rotation = -6.464076
 opacity = 255
@@ -1970,51 +2015,6 @@ unk1 = null
 
 [sub_resource type="Resource" id="Resource_gnukd"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(320, 256, 32, 32)
-pos = Vector2i(488, 472)
-scale = Vector2(1, 1)
-rotation = 4.907744
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_wv22v"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(497, 505)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_dspap"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(500, 504)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_v1kiu"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 304, 32, 32)
-pos = Vector2i(497, 495)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_tnn46"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 256, 32, 32)
-pos = Vector2i(495, 486)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_vl5q3"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
 scale = Vector2(1, 1)
@@ -2022,7 +2022,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5fjur"]
+[sub_resource type="Resource" id="Resource_wv22v"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -2032,7 +2032,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ypdfy"]
+[sub_resource type="Resource" id="Resource_dspap"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -2042,7 +2042,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ewpxn"]
+[sub_resource type="Resource" id="Resource_v1kiu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(424, 400)
@@ -2050,15 +2050,60 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_kgi1q"]
+[sub_resource type="Resource" id="Resource_tnn46"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_1fn4b"), SubResource("Resource_gnukd"), SubResource("Resource_wv22v"), SubResource("Resource_dspap"), SubResource("Resource_v1kiu"), SubResource("Resource_tnn46"), SubResource("Resource_vl5q3"), SubResource("Resource_5fjur"), SubResource("Resource_ypdfy"), SubResource("Resource_ewpxn")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_y6vi5"), SubResource("Resource_tferk"), SubResource("Resource_lnsjg"), SubResource("Resource_3qrw3"), SubResource("Resource_lf07o"), SubResource("Resource_1fn4b"), SubResource("Resource_gnukd"), SubResource("Resource_wv22v"), SubResource("Resource_dspap"), SubResource("Resource_v1kiu")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_pleyt"]
+[sub_resource type="Resource" id="Resource_vl5q3"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_5fjur"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(320, 256, 32, 32)
+pos = Vector2i(488, 472)
+scale = Vector2(1, 1)
+rotation = 4.907744
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_ypdfy"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(497, 505)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_ewpxn"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(500, 504)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_kgi1q"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 304, 32, 32)
+pos = Vector2i(497, 495)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_pleyt"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 256, 32, 32)
+pos = Vector2i(495, 486)
 scale = Vector2(1, 1)
 rotation = -6.464076
 opacity = 255
@@ -2066,51 +2111,6 @@ unk1 = null
 
 [sub_resource type="Resource" id="Resource_o36yk"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(320, 256, 32, 32)
-pos = Vector2i(488, 472)
-scale = Vector2(1, 1)
-rotation = 4.907744
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_x2bid"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(497, 505)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_b84wm"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(500, 504)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_sikyq"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 304, 32, 32)
-pos = Vector2i(497, 495)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_t25my"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 256, 32, 32)
-pos = Vector2i(495, 486)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_3v8i1"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
 scale = Vector2(1, 1)
@@ -2118,7 +2118,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_r3j83"]
+[sub_resource type="Resource" id="Resource_x2bid"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -2128,7 +2128,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_u0xox"]
+[sub_resource type="Resource" id="Resource_b84wm"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -2138,7 +2138,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_16odu"]
+[sub_resource type="Resource" id="Resource_sikyq"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(376, 360)
@@ -2146,15 +2146,60 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jata6"]
+[sub_resource type="Resource" id="Resource_t25my"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_pleyt"), SubResource("Resource_o36yk"), SubResource("Resource_x2bid"), SubResource("Resource_b84wm"), SubResource("Resource_sikyq"), SubResource("Resource_t25my"), SubResource("Resource_3v8i1"), SubResource("Resource_r3j83"), SubResource("Resource_u0xox"), SubResource("Resource_16odu")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_vl5q3"), SubResource("Resource_5fjur"), SubResource("Resource_ypdfy"), SubResource("Resource_ewpxn"), SubResource("Resource_kgi1q"), SubResource("Resource_pleyt"), SubResource("Resource_o36yk"), SubResource("Resource_x2bid"), SubResource("Resource_b84wm"), SubResource("Resource_sikyq")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_5d0y1"]
+[sub_resource type="Resource" id="Resource_3v8i1"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_r3j83"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(320, 256, 32, 32)
+pos = Vector2i(488, 472)
+scale = Vector2(1, 1)
+rotation = 4.907744
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_u0xox"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(497, 505)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_16odu"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(500, 504)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_jata6"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 304, 32, 32)
+pos = Vector2i(497, 495)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_5d0y1"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 256, 32, 32)
+pos = Vector2i(495, 486)
 scale = Vector2(1, 1)
 rotation = -6.464076
 opacity = 255
@@ -2162,51 +2207,6 @@ unk1 = null
 
 [sub_resource type="Resource" id="Resource_xl8to"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(320, 256, 32, 32)
-pos = Vector2i(488, 472)
-scale = Vector2(1, 1)
-rotation = 4.907744
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_saiox"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(497, 505)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_7bia2"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(500, 504)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_rnohp"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 304, 32, 32)
-pos = Vector2i(497, 495)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_lfryn"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 256, 32, 32)
-pos = Vector2i(495, 486)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_gjtcg"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
 scale = Vector2(1, 1)
@@ -2214,7 +2214,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0h1al"]
+[sub_resource type="Resource" id="Resource_saiox"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -2224,7 +2224,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_xc5ts"]
+[sub_resource type="Resource" id="Resource_7bia2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -2234,7 +2234,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_f38mk"]
+[sub_resource type="Resource" id="Resource_rnohp"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(336, 328)
@@ -2242,15 +2242,60 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_7u387"]
+[sub_resource type="Resource" id="Resource_lfryn"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_5d0y1"), SubResource("Resource_xl8to"), SubResource("Resource_saiox"), SubResource("Resource_7bia2"), SubResource("Resource_rnohp"), SubResource("Resource_lfryn"), SubResource("Resource_gjtcg"), SubResource("Resource_0h1al"), SubResource("Resource_xc5ts"), SubResource("Resource_f38mk")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_3v8i1"), SubResource("Resource_r3j83"), SubResource("Resource_u0xox"), SubResource("Resource_16odu"), SubResource("Resource_jata6"), SubResource("Resource_5d0y1"), SubResource("Resource_xl8to"), SubResource("Resource_saiox"), SubResource("Resource_7bia2"), SubResource("Resource_rnohp")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_ua0rs"]
+[sub_resource type="Resource" id="Resource_gjtcg"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_0h1al"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(320, 256, 32, 32)
+pos = Vector2i(488, 472)
+scale = Vector2(1, 1)
+rotation = 4.907744
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_xc5ts"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(497, 505)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_f38mk"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 304, 32, 32)
+pos = Vector2i(500, 504)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_7u387"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(416, 304, 32, 32)
+pos = Vector2i(497, 495)
+scale = Vector2(1, 1)
+rotation = -6.464076
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_ua0rs"]
+script = ExtResource("5_v7m56")
+texture_pos = Rect2i(368, 256, 32, 32)
+pos = Vector2i(495, 486)
 scale = Vector2(1, 1)
 rotation = -6.464076
 opacity = 255
@@ -2258,51 +2303,6 @@ unk1 = null
 
 [sub_resource type="Resource" id="Resource_iyeow"]
 script = ExtResource("5_v7m56")
-texture_pos = Rect2i(320, 256, 32, 32)
-pos = Vector2i(488, 472)
-scale = Vector2(1, 1)
-rotation = 4.907744
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_ynp0o"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(497, 505)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_7pnqe"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 304, 32, 32)
-pos = Vector2i(500, 504)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_pk64l"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(416, 304, 32, 32)
-pos = Vector2i(497, 495)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_dq2is"]
-script = ExtResource("5_v7m56")
-texture_pos = Rect2i(368, 256, 32, 32)
-pos = Vector2i(495, 486)
-scale = Vector2(1, 1)
-rotation = -6.464076
-opacity = 255
-unk1 = null
-
-[sub_resource type="Resource" id="Resource_4cbyt"]
-script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
 scale = Vector2(1, 1)
@@ -2310,7 +2310,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_gcpgl"]
+[sub_resource type="Resource" id="Resource_ynp0o"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -2320,7 +2320,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_bgkc4"]
+[sub_resource type="Resource" id="Resource_7pnqe"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -2330,7 +2330,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mp6aq"]
+[sub_resource type="Resource" id="Resource_pk64l"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(288, 288)
@@ -2338,12 +2338,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ua73h"]
+[sub_resource type="Resource" id="Resource_dq2is"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_ua0rs"), SubResource("Resource_iyeow"), SubResource("Resource_ynp0o"), SubResource("Resource_7pnqe"), SubResource("Resource_pk64l"), SubResource("Resource_dq2is"), SubResource("Resource_4cbyt"), SubResource("Resource_gcpgl"), SubResource("Resource_bgkc4"), SubResource("Resource_mp6aq")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_gjtcg"), SubResource("Resource_0h1al"), SubResource("Resource_xc5ts"), SubResource("Resource_f38mk"), SubResource("Resource_7u387"), SubResource("Resource_ua0rs"), SubResource("Resource_iyeow"), SubResource("Resource_ynp0o"), SubResource("Resource_7pnqe"), SubResource("Resource_pk64l")])
 parts_count = 10
 
-[sub_resource type="Resource" id="Resource_befp3"]
+[sub_resource type="Resource" id="Resource_4cbyt"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(491, 479)
@@ -2352,7 +2352,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_03uaw"]
+[sub_resource type="Resource" id="Resource_gcpgl"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(488, 472)
@@ -2361,7 +2361,7 @@ rotation = 4.907744
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_t22qx"]
+[sub_resource type="Resource" id="Resource_bgkc4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(497, 505)
@@ -2370,7 +2370,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_pdk2h"]
+[sub_resource type="Resource" id="Resource_mp6aq"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 304, 32, 32)
 pos = Vector2i(500, 504)
@@ -2379,7 +2379,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0s7xh"]
+[sub_resource type="Resource" id="Resource_ua73h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 304, 32, 32)
 pos = Vector2i(497, 495)
@@ -2388,7 +2388,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_06xo6"]
+[sub_resource type="Resource" id="Resource_befp3"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 256, 32, 32)
 pos = Vector2i(495, 486)
@@ -2397,7 +2397,7 @@ rotation = -6.464076
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ccysg"]
+[sub_resource type="Resource" id="Resource_03uaw"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 256, 32, 32)
 pos = Vector2i(497, 479)
@@ -2406,7 +2406,7 @@ rotation = 12.640633
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_hv5s6"]
+[sub_resource type="Resource" id="Resource_t22qx"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 304, 32, 32)
 pos = Vector2i(499, 478)
@@ -2416,7 +2416,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_imyeh"]
+[sub_resource type="Resource" id="Resource_pdk2h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 256, 32, 32)
 pos = Vector2i(501, 472)
@@ -2426,15 +2426,15 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_g0d3s"]
+[sub_resource type="Resource" id="Resource_0s7xh"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_befp3"), SubResource("Resource_03uaw"), SubResource("Resource_t22qx"), SubResource("Resource_pdk2h"), SubResource("Resource_0s7xh"), SubResource("Resource_06xo6"), SubResource("Resource_ccysg"), SubResource("Resource_hv5s6"), SubResource("Resource_imyeh")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_4cbyt"), SubResource("Resource_gcpgl"), SubResource("Resource_bgkc4"), SubResource("Resource_mp6aq"), SubResource("Resource_ua73h"), SubResource("Resource_befp3"), SubResource("Resource_03uaw"), SubResource("Resource_t22qx"), SubResource("Resource_pdk2h")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_trxvy"]
+[sub_resource type="Resource" id="Resource_06xo6"]
 script = ExtResource("4_y75hg")
 
-[sub_resource type="Resource" id="Resource_75ay0"]
+[sub_resource type="Resource" id="Resource_ccysg"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2444,7 +2444,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fj4dr"]
+[sub_resource type="Resource" id="Resource_hv5s6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2454,7 +2454,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_6rlmq"]
+[sub_resource type="Resource" id="Resource_imyeh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2462,7 +2462,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_o5tuv"]
+[sub_resource type="Resource" id="Resource_g0d3s"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2470,7 +2470,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_b3kq4"]
+[sub_resource type="Resource" id="Resource_trxvy"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2479,7 +2479,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2yx04"]
+[sub_resource type="Resource" id="Resource_75ay0"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2488,7 +2488,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_flxn5"]
+[sub_resource type="Resource" id="Resource_fj4dr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(496, 465)
@@ -2496,12 +2496,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_1bpn6"]
+[sub_resource type="Resource" id="Resource_6rlmq"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_75ay0"), SubResource("Resource_fj4dr"), SubResource("Resource_6rlmq"), SubResource("Resource_o5tuv"), SubResource("Resource_b3kq4"), SubResource("Resource_2yx04"), SubResource("Resource_flxn5")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_ccysg"), SubResource("Resource_hv5s6"), SubResource("Resource_imyeh"), SubResource("Resource_g0d3s"), SubResource("Resource_trxvy"), SubResource("Resource_75ay0"), SubResource("Resource_fj4dr")])
 parts_count = 7
 
-[sub_resource type="Resource" id="Resource_x8tyf"]
+[sub_resource type="Resource" id="Resource_o5tuv"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2511,7 +2511,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_agphr"]
+[sub_resource type="Resource" id="Resource_b3kq4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2521,7 +2521,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jejbw"]
+[sub_resource type="Resource" id="Resource_2yx04"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2529,7 +2529,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jehva"]
+[sub_resource type="Resource" id="Resource_flxn5"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2537,7 +2537,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_eirtk"]
+[sub_resource type="Resource" id="Resource_1bpn6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2546,7 +2546,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fy60r"]
+[sub_resource type="Resource" id="Resource_x8tyf"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2555,7 +2555,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_t6j68"]
+[sub_resource type="Resource" id="Resource_agphr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(499, 469)
@@ -2564,7 +2564,7 @@ rotation = 48.90829
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_h6v3j"]
+[sub_resource type="Resource" id="Resource_jejbw"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 112, 32, 32)
 pos = Vector2i(482, 456)
@@ -2572,7 +2572,7 @@ scale = Vector2(1.5, 1.5)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_v45bh"]
+[sub_resource type="Resource" id="Resource_jehva"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -2580,12 +2580,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_pq2ll"]
+[sub_resource type="Resource" id="Resource_eirtk"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_x8tyf"), SubResource("Resource_agphr"), SubResource("Resource_jejbw"), SubResource("Resource_jehva"), SubResource("Resource_eirtk"), SubResource("Resource_fy60r"), SubResource("Resource_t6j68"), SubResource("Resource_h6v3j"), SubResource("Resource_v45bh")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_o5tuv"), SubResource("Resource_b3kq4"), SubResource("Resource_2yx04"), SubResource("Resource_flxn5"), SubResource("Resource_1bpn6"), SubResource("Resource_x8tyf"), SubResource("Resource_agphr"), SubResource("Resource_jejbw"), SubResource("Resource_jehva")])
 parts_count = 9
 
-[sub_resource type="Resource" id="Resource_udm5e"]
+[sub_resource type="Resource" id="Resource_fy60r"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2595,7 +2595,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_sxkgr"]
+[sub_resource type="Resource" id="Resource_t6j68"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2605,7 +2605,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_22fmf"]
+[sub_resource type="Resource" id="Resource_h6v3j"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2613,7 +2613,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qjtu1"]
+[sub_resource type="Resource" id="Resource_v45bh"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2621,7 +2621,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ivya4"]
+[sub_resource type="Resource" id="Resource_pq2ll"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2630,7 +2630,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_mgm0h"]
+[sub_resource type="Resource" id="Resource_udm5e"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2639,7 +2639,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_tb6y3"]
+[sub_resource type="Resource" id="Resource_sxkgr"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(499, 468)
@@ -2648,7 +2648,7 @@ rotation = 48.04936
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_san8h"]
+[sub_resource type="Resource" id="Resource_22fmf"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 427)
@@ -2656,12 +2656,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_57sa4"]
+[sub_resource type="Resource" id="Resource_qjtu1"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_udm5e"), SubResource("Resource_sxkgr"), SubResource("Resource_22fmf"), SubResource("Resource_qjtu1"), SubResource("Resource_ivya4"), SubResource("Resource_mgm0h"), SubResource("Resource_tb6y3"), SubResource("Resource_san8h")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_fy60r"), SubResource("Resource_t6j68"), SubResource("Resource_h6v3j"), SubResource("Resource_v45bh"), SubResource("Resource_pq2ll"), SubResource("Resource_udm5e"), SubResource("Resource_sxkgr"), SubResource("Resource_22fmf")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_ttfef"]
+[sub_resource type="Resource" id="Resource_ivya4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2671,7 +2671,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2yx6u"]
+[sub_resource type="Resource" id="Resource_mgm0h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2681,7 +2681,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_7vbtu"]
+[sub_resource type="Resource" id="Resource_tb6y3"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2689,7 +2689,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_h1q2f"]
+[sub_resource type="Resource" id="Resource_san8h"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2697,7 +2697,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_4cw6b"]
+[sub_resource type="Resource" id="Resource_57sa4"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2706,7 +2706,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_fxm0e"]
+[sub_resource type="Resource" id="Resource_ttfef"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2715,7 +2715,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_l6q2y"]
+[sub_resource type="Resource" id="Resource_2yx6u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(498, 467)
@@ -2724,7 +2724,7 @@ rotation = 33.115658
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_375y2"]
+[sub_resource type="Resource" id="Resource_7vbtu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 391)
@@ -2732,12 +2732,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_c8i6u"]
+[sub_resource type="Resource" id="Resource_h1q2f"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_ttfef"), SubResource("Resource_2yx6u"), SubResource("Resource_7vbtu"), SubResource("Resource_h1q2f"), SubResource("Resource_4cw6b"), SubResource("Resource_fxm0e"), SubResource("Resource_l6q2y"), SubResource("Resource_375y2")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_ivya4"), SubResource("Resource_mgm0h"), SubResource("Resource_tb6y3"), SubResource("Resource_san8h"), SubResource("Resource_57sa4"), SubResource("Resource_ttfef"), SubResource("Resource_2yx6u"), SubResource("Resource_7vbtu")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_s1jgc"]
+[sub_resource type="Resource" id="Resource_4cw6b"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2747,7 +2747,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_2pjo2"]
+[sub_resource type="Resource" id="Resource_fxm0e"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2757,7 +2757,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8hsin"]
+[sub_resource type="Resource" id="Resource_l6q2y"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2765,7 +2765,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_onfwi"]
+[sub_resource type="Resource" id="Resource_375y2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2773,7 +2773,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_7t2fu"]
+[sub_resource type="Resource" id="Resource_c8i6u"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2782,7 +2782,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_d3h37"]
+[sub_resource type="Resource" id="Resource_s1jgc"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2791,7 +2791,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_15cxo"]
+[sub_resource type="Resource" id="Resource_2pjo2"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(498, 466)
@@ -2800,7 +2800,7 @@ rotation = 24.134
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_c4arq"]
+[sub_resource type="Resource" id="Resource_8hsin"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 349)
@@ -2808,12 +2808,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_8vvgu"]
+[sub_resource type="Resource" id="Resource_onfwi"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_s1jgc"), SubResource("Resource_2pjo2"), SubResource("Resource_8hsin"), SubResource("Resource_onfwi"), SubResource("Resource_7t2fu"), SubResource("Resource_d3h37"), SubResource("Resource_15cxo"), SubResource("Resource_c4arq")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_4cw6b"), SubResource("Resource_fxm0e"), SubResource("Resource_l6q2y"), SubResource("Resource_375y2"), SubResource("Resource_c8i6u"), SubResource("Resource_s1jgc"), SubResource("Resource_2pjo2"), SubResource("Resource_8hsin")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_lwayf"]
+[sub_resource type="Resource" id="Resource_7t2fu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2823,7 +2823,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_od8wc"]
+[sub_resource type="Resource" id="Resource_d3h37"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2833,7 +2833,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_0u5wf"]
+[sub_resource type="Resource" id="Resource_15cxo"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2841,7 +2841,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jitel"]
+[sub_resource type="Resource" id="Resource_c4arq"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2849,7 +2849,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_jeoqy"]
+[sub_resource type="Resource" id="Resource_8vvgu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2858,7 +2858,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_j6dlc"]
+[sub_resource type="Resource" id="Resource_lwayf"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2867,7 +2867,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_1scl8"]
+[sub_resource type="Resource" id="Resource_od8wc"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(496, 465)
@@ -2876,7 +2876,7 @@ rotation = -5.495054
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_xqjkv"]
+[sub_resource type="Resource" id="Resource_0u5wf"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 296)
@@ -2884,12 +2884,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_5y04t"]
+[sub_resource type="Resource" id="Resource_jitel"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_lwayf"), SubResource("Resource_od8wc"), SubResource("Resource_0u5wf"), SubResource("Resource_jitel"), SubResource("Resource_jeoqy"), SubResource("Resource_j6dlc"), SubResource("Resource_1scl8"), SubResource("Resource_xqjkv")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_7t2fu"), SubResource("Resource_d3h37"), SubResource("Resource_15cxo"), SubResource("Resource_c4arq"), SubResource("Resource_8vvgu"), SubResource("Resource_lwayf"), SubResource("Resource_od8wc"), SubResource("Resource_0u5wf")])
 parts_count = 8
 
-[sub_resource type="Resource" id="Resource_o4hgj"]
+[sub_resource type="Resource" id="Resource_jeoqy"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(493, 481)
@@ -2899,7 +2899,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_o6jfu"]
+[sub_resource type="Resource" id="Resource_j6dlc"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(491, 488)
@@ -2909,7 +2909,7 @@ flip_x = true
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_c11ql"]
+[sub_resource type="Resource" id="Resource_1scl8"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(368, 352, 32, 32)
 pos = Vector2i(496, 477)
@@ -2917,7 +2917,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_bo3e3"]
+[sub_resource type="Resource" id="Resource_xqjkv"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 400, 32, 32)
 pos = Vector2i(497, 493)
@@ -2925,7 +2925,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_860ah"]
+[sub_resource type="Resource" id="Resource_5y04t"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 400, 32, 32)
 pos = Vector2i(497, 480)
@@ -2934,7 +2934,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_wcvvs"]
+[sub_resource type="Resource" id="Resource_o4hgj"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(320, 352, 32, 32)
 pos = Vector2i(499, 488)
@@ -2943,7 +2943,7 @@ rotation = 135.85362
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ci8c7"]
+[sub_resource type="Resource" id="Resource_o6jfu"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(416, 352, 32, 32)
 pos = Vector2i(497, 465)
@@ -2952,15 +2952,15 @@ rotation = 4.512928
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_ytcde"]
+[sub_resource type="Resource" id="Resource_c11ql"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_o4hgj"), SubResource("Resource_o6jfu"), SubResource("Resource_c11ql"), SubResource("Resource_bo3e3"), SubResource("Resource_860ah"), SubResource("Resource_wcvvs"), SubResource("Resource_ci8c7")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_jeoqy"), SubResource("Resource_j6dlc"), SubResource("Resource_1scl8"), SubResource("Resource_xqjkv"), SubResource("Resource_5y04t"), SubResource("Resource_o4hgj"), SubResource("Resource_o6jfu")])
 parts_count = 7
 
-[sub_resource type="Resource" id="Resource_voal6"]
+[sub_resource type="Resource" id="Resource_bo3e3"]
 script = ExtResource("4_y75hg")
 
-[sub_resource type="Resource" id="Resource_k46l5"]
+[sub_resource type="Resource" id="Resource_860ah"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(152, 168, 56, 48)
 pos = Vector2i(488, 472)
@@ -2968,12 +2968,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_r0afa"]
+[sub_resource type="Resource" id="Resource_wcvvs"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_k46l5")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_860ah")])
 parts_count = 1
 
-[sub_resource type="Resource" id="Resource_s07mb"]
+[sub_resource type="Resource" id="Resource_ci8c7"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(224, 112, 32, 32)
 pos = Vector2i(482, 456)
@@ -2981,7 +2981,7 @@ scale = Vector2(1.5, 1.5)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_yms2o"]
+[sub_resource type="Resource" id="Resource_ytcde"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -2989,7 +2989,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_atrgj"]
+[sub_resource type="Resource" id="Resource_voal6"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(152, 168, 56, 48)
 pos = Vector2i(488, 472)
@@ -2997,12 +2997,12 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_w8wxp"]
+[sub_resource type="Resource" id="Resource_k46l5"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_s07mb"), SubResource("Resource_yms2o"), SubResource("Resource_atrgj")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_ci8c7"), SubResource("Resource_ytcde"), SubResource("Resource_voal6")])
 parts_count = 3
 
-[sub_resource type="Resource" id="Resource_iqw0a"]
+[sub_resource type="Resource" id="Resource_r0afa"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(208, 8, 32, 32)
 pos = Vector2i(489, 465)
@@ -3010,7 +3010,7 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_urh2l"]
+[sub_resource type="Resource" id="Resource_s07mb"]
 script = ExtResource("5_v7m56")
 texture_pos = Rect2i(152, 168, 56, 48)
 pos = Vector2i(488, 472)
@@ -3018,17 +3018,17 @@ scale = Vector2(1, 1)
 opacity = 255
 unk1 = null
 
-[sub_resource type="Resource" id="Resource_qqksr"]
+[sub_resource type="Resource" id="Resource_yms2o"]
 script = ExtResource("4_y75hg")
-parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_iqw0a"), SubResource("Resource_urh2l")])
+parts = Array[ExtResource("5_v7m56")]([SubResource("Resource_r0afa"), SubResource("Resource_s07mb")])
 parts_count = 2
 
 [resource]
 script = ExtResource("3_xutcv")
 spritesheet_num = 3
 sprite_count = 36
-sprites = Array[ExtResource("4_y75hg")]([SubResource("Resource_xfocu"), SubResource("Resource_7ant4"), SubResource("Resource_72j80"), SubResource("Resource_plb3e"), SubResource("Resource_hhn0k"), SubResource("Resource_afb1t"), SubResource("Resource_h3w67"), SubResource("Resource_5x31c"), SubResource("Resource_ij7im"), SubResource("Resource_ujpu5"), SubResource("Resource_4igaa"), SubResource("Resource_ttfh2"), SubResource("Resource_p7tt4"), SubResource("Resource_43g1m"), SubResource("Resource_2b8w8"), SubResource("Resource_83dqt"), SubResource("Resource_5co6o"), SubResource("Resource_i5krj"), SubResource("Resource_lf07o"), SubResource("Resource_kgi1q"), SubResource("Resource_jata6"), SubResource("Resource_7u387"), SubResource("Resource_ua73h"), SubResource("Resource_g0d3s"), SubResource("Resource_trxvy"), SubResource("Resource_1bpn6"), SubResource("Resource_pq2ll"), SubResource("Resource_57sa4"), SubResource("Resource_c8i6u"), SubResource("Resource_8vvgu"), SubResource("Resource_5y04t"), SubResource("Resource_ytcde"), SubResource("Resource_voal6"), SubResource("Resource_r0afa"), SubResource("Resource_w8wxp"), SubResource("Resource_qqksr")])
-animations = Array[ExtResource("1_4cjic")]([SubResource("Resource_0v6km"), SubResource("Resource_rnnw8"), SubResource("Resource_cg53a"), SubResource("Resource_qf56q"), SubResource("Resource_rgnte"), SubResource("Resource_ik6l6")])
+sprites = Array[ExtResource("4_y75hg")]([SubResource("Resource_4g1ij"), SubResource("Resource_vvgoi"), SubResource("Resource_6re3a"), SubResource("Resource_e3ikp"), SubResource("Resource_qmw5h"), SubResource("Resource_h4xqa"), SubResource("Resource_1ulv1"), SubResource("Resource_6fb0o"), SubResource("Resource_is0s1"), SubResource("Resource_f3ayx"), SubResource("Resource_k0a5u"), SubResource("Resource_shp4t"), SubResource("Resource_alofg"), SubResource("Resource_ysxt1"), SubResource("Resource_naafu"), SubResource("Resource_l8nb3"), SubResource("Resource_lmady"), SubResource("Resource_lgtqn"), SubResource("Resource_hgr07"), SubResource("Resource_tnn46"), SubResource("Resource_t25my"), SubResource("Resource_lfryn"), SubResource("Resource_dq2is"), SubResource("Resource_0s7xh"), SubResource("Resource_06xo6"), SubResource("Resource_6rlmq"), SubResource("Resource_eirtk"), SubResource("Resource_qjtu1"), SubResource("Resource_h1q2f"), SubResource("Resource_onfwi"), SubResource("Resource_jitel"), SubResource("Resource_c11ql"), SubResource("Resource_bo3e3"), SubResource("Resource_wcvvs"), SubResource("Resource_k46l5"), SubResource("Resource_yms2o")])
+animations = Array[ExtResource("1_4cjic")]([SubResource("Resource_anor6"), SubResource("Resource_fkjmd"), SubResource("Resource_pir88"), SubResource("Resource_burij"), SubResource("Resource_kjtep"), SubResource("Resource_ll85h")])
 timestamp = 20100312
 texture_width = 512
 texture_height = 512

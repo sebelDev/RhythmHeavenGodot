@@ -31,6 +31,9 @@ func start() -> void:
 
 func _process(delta: float) -> void:
 	
+	if Input.is_action_just_pressed("pause"):
+		get_tree().change_scene_to_file("res://src/scenes/core/title.tscn")
+	
 	if Input.is_action_pressed("fastforward"):
 		song.pitch_scale += 0.1
 		ff_indicator.visible = true

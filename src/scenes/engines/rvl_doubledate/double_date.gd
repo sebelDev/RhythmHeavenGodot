@@ -3,10 +3,21 @@ class_name RvlDoubleDate extends GameEngine
 
 func response(cue: InputTracker.Cue, result: int) -> void:
 	
+	
+	if abs(result) > 2:
+		print("Nope.")
+		$Sounds/Boing.play()
+		$Sounds/Crack.play()
+		return
+	
 	print("Kicked!")
 	
-	if cue.metadata == "Soccerball" or cue.metadata == "Basketball":
-		$Sounds/Kick.play()
+	$Sounds/Impact.play()
+	
+	$Sounds/Kick.play()
+	#if cue.metadata.get("type") == "Soccerball" or cue.metadata.get("type") == "Basketball":
+	if cue.metadata.get("type") == "Football":
+		$Sounds/KickFootball.play()
 
 
 func miss(cue: InputTracker.Cue) -> void:
@@ -20,7 +31,7 @@ func miss(cue: InputTracker.Cue) -> void:
 func c_soccerball(tick: int) -> int:
 	
 	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
-	cue.metadata = "Soccerball"
+	cue.metadata = {"type": "Soccerball"}
 	root.input_tracker.cues.append(cue)
 	
 	root.metronome.schedule_callable(tick + 48, $Sounds/Ball0.play)
@@ -33,11 +44,24 @@ func c_soccerball(tick: int) -> int:
 func c_basketball(tick: int) -> int:
 	
 	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
-	cue.metadata = "Basketball"
+	cue.metadata = {"type": "Basketball"}
 	root.input_tracker.cues.append(cue)
 	
 	root.metronome.schedule_callable(tick + 48, $Sounds/Basketball0.play)
-	root.metronome.schedule_callable(tick + 84, $Sounds/Basketball1.play)
+	root.metronome.schedule_callable(tick + 84, $Sounds/Basketball0.play)
+	
+	return cue.tick
+
+
+## Football cue. UNAFFECTED by swing.
+func c_football(tick: int) -> int:
+	
+	var cue = InputTracker.Cue.new(tick + 144, response, miss, self, miss)
+	cue.metadata = {"type": "Football"}
+	root.input_tracker.cues.append(cue)
+	
+	root.metronome.schedule_callable(tick + 144-72, $Sounds/Football0.play)
+	root.metronome.schedule_callable(tick + 144-36, $Sounds/Football0.play)
 	
 	return cue.tick
 

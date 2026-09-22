@@ -111,6 +111,7 @@ func run() -> void:
 	
 	#region the part that's in swing
 	root.metronome.swing = 32
+	
 	# Change to disc dog
 	engine.queue_free()
 	engine = preloads["discdog"].instantiate() as XciDiscDog
@@ -118,6 +119,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
+	engine.countdown(current_tick)
 	await rest_until(
 		engine.throw_disc(current_tick)
 	)
@@ -141,7 +143,9 @@ func run() -> void:
 	engine.spawn_hoop(current_tick)
 	await rest_b(3)
 	engine.spawn_hoop(current_tick)
+	engine.bubbles = [false, false, false, false]
 	await rest_b(5)
+	engine.bubbles = [false, true, false, true]
 	engine.spawn_hoop(current_tick)
 	await rest_b(3)
 	engine.spawn_hoop(current_tick)
@@ -150,6 +154,7 @@ func run() -> void:
 	await rest_b(3)
 	engine.spawn_hoop(current_tick)
 	await rest_b(3)
+	engine.bubbles = [false, false, false, false]
 	engine.spawn_hoop(current_tick)
 	await rest_b(5)
 	
@@ -169,13 +174,13 @@ func run() -> void:
 	await rest_b(2)
 	
 	engine.throw_disc(current_tick)
-	await rest(48*4.5)
+	await rest(224)
 	
 	await rest_until(
 		engine.throw_disc(current_tick)
 	)
 	
-	await rest(48*5.5)
+	await rest(256)
 	
 	root.metronome.swing = 24
 	
