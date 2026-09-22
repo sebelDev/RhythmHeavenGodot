@@ -55,6 +55,21 @@ func throw_disc(current_tick: int, growl := false) -> int:
 	
 	return catch_tick
 
+# Starts a countdown 2 beats after the set tick
+func countdown(tick: int) -> void:
+	
+	for i in 7:
+		var sound
+		
+		if i < 6:
+			sound = $Sounds/Count0
+		else:
+			sound = $Sounds/Count1
+		
+		var t = tick + 48*(i+2)
+		root.metronome.schedule_callable(t, sound.play)
+		root.metronome.schedule_callable(t, $Label.set.bind("text", str(i + 1)))
+
 
 func engine_handle_inputs() -> void:
 	

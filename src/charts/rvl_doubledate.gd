@@ -18,3 +18,9 @@ func run() -> void:
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
+	
+	for i in 16:
+		await rest_b(2)
+		engine.c_soccerball(current_tick)
+		await rest_b(2)
+		engine.c_basketball(current_tick)

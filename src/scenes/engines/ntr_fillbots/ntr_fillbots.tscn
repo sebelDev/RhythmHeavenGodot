@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dnciv5m5worip" path="res://assets/sprites/ntr_fillbots/example.png" id="12_boly7"]
 [ext_resource type="AudioStream" uid="uid://bxjdofg0w1nfh" path="res://assets/audio/sfx/ntr_fillbots/buzz.wav" id="12_d32tg"]
 [ext_resource type="AudioStream" uid="uid://d24cc0e754kf" path="res://assets/audio/sfx/ntr_fillbots/pop.wav" id="13_boly7"]
+[ext_resource type="Texture2D" uid="uid://da0joyase8kn6" path="res://assets/sprites/ntr_fillbots/spritesheet.png" id="13_x20xn"]
 [ext_resource type="AudioStream" uid="uid://bwx4mctamgs62" path="res://assets/audio/sfx/ntr_fillbots/explosion.wav" id="14_x20xn"]
 [ext_resource type="AudioStream" uid="uid://b7itvymp6uka3" path="res://assets/audio/sfx/ntr_fillbots/ok.wav" id="15_7l2at"]
 [ext_resource type="AudioStream" uid="uid://baeoqu31bvug0" path="res://assets/audio/sfx/ntr_fillbots/fill_loop.wav" id="16_b85fx"]
@@ -76,3 +77,7 @@ bus = &"SFX"
 [node name="Example" type="Sprite2D" parent="Sounds" index="10" unique_id=161965918]
 position = Vector2(96, 128)
 texture = ExtResource("12_boly7")
+
+[node name="Spritesheet" type="Sprite2D" parent="Sounds" index="11" unique_id=2129489674]
+position = Vector2(1999, -49)
+texture = ExtResource("13_x20xn")

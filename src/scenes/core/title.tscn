@@ -12,6 +12,7 @@
 [ext_resource type="AudioStream" uid="uid://drm11cos6cj3k" path="res://assets/audio/bgm/ntr_remix5.mp3" id="9_epmwi"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="10_8x5ib"]
 [ext_resource type="Script" uid="uid://cpmwadpky4y2t" path="res://src/charts/rvl_doubledate.gd" id="12_8x5ib"]
+[ext_resource type="AudioStream" uid="uid://236xkc61vdj3" path="res://assets/audio/bgm/rvl_doubledate.wav" id="13_48r72"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -34,10 +35,12 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_8x5ib"]
 script = ExtResource("10_8x5ib")
+bpm = 75.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_43cc2"]
 script = ExtResource("8_y1gsc")
+song = ExtResource("13_48r72")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_8x5ib")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 

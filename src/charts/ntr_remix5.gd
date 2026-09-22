@@ -71,6 +71,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
+	engine.countdown(current_tick)
 	await rest_until(
 		engine.throw_disc(current_tick)
 	)

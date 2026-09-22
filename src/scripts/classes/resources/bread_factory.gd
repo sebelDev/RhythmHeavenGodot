@@ -5,11 +5,11 @@
 var convert_tool = convert_button
 
 func convert_button():
-	bxcad_to_resource("res://assets/sprites/forklifter/fork.brcad")
+	bxcad_to_resource("res://assets/sprites/forklifter/fork.brcad", "res://FORK.tres")
 
 
-func bxcad_to_resource(path: String) -> void:
+func bxcad_to_resource(path: String, path1: String) -> void:
 	var file = FileAccess.open(path, FileAccess.READ)
 	var brcad = BRCAD.from_file(file)
-	ResourceSaver.save(brcad, "res://FORK.tres")
+	ResourceSaver.save(brcad, path1)
 	print("Saved")
