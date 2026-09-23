@@ -20,6 +20,8 @@ func run() -> void:
 	root.main_viewport_container.resize_to_engine(engine)
 	
 	print("Go!")
+	
+	#region Intro
 	await rest_b(1)
 	engine.c_soccerball(current_tick)
 	await rest_b(2)
@@ -28,3 +30,27 @@ func run() -> void:
 	engine.c_soccerball(current_tick)
 	await rest_b(2)
 	engine.c_basketball(current_tick)
+	await rest_b(2)
+	engine.c_soccerball(current_tick)
+	await rest_b(2)
+	engine.c_soccerball(current_tick)
+	await rest_b(2)
+	engine.c_football(current_tick)
+	#endregion
+	
+	await rest_b(6)
+	
+	engine.c_soccerball(current_tick)
+	await rest_b(4)
+	engine.c_soccerball(current_tick)
+	await rest_b(4)
+	engine.c_soccerball(current_tick)
+	await rest_b(4)
+	engine.c_basketball(current_tick)
+	await rest_b(4)
+	engine.c_soccerball(current_tick)
+	await rest_b(4)
+	engine.c_soccerball(current_tick)
+	await rest_b(4)
+	engine.c_soccerball(current_tick)
+	await rest_b(4)

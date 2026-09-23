@@ -1,8 +1,11 @@
 class_name RvlDoubleDate extends GameEngine
 
 
+## Cooldown for kicking. If the current tick is below this value, the player cannot kick
+var next_kick := 0
+
+
 func response(cue: InputTracker.Cue, result: int) -> void:
-	
 	
 	if abs(result) > 2:
 		print("Nope.")
@@ -12,12 +15,13 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 	
 	print("Kicked!")
 	
-	$Sounds/Impact.play()
-	
 	$Sounds/Kick.play()
+	
 	#if cue.metadata.get("type") == "Soccerball" or cue.metadata.get("type") == "Basketball":
 	if cue.metadata.get("type") == "Football":
 		$Sounds/KickFootball.play()
+	else:
+		$Sounds/Impact.play()
 
 
 func miss(cue: InputTracker.Cue) -> void:
@@ -29,6 +33,8 @@ func miss(cue: InputTracker.Cue) -> void:
 ## Soccer ball cue. Sound effect is one beat after the given tick, and the input is 2 beats after.
 ## For remix purposes tick can be set earlier
 func c_soccerball(tick: int) -> int:
+	
+	print('Spawning soccer ball')
 	
 	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
 	cue.metadata = {"type": "Soccerball"}
@@ -43,6 +49,8 @@ func c_soccerball(tick: int) -> int:
 ## This one does NOT support swing and is timed with hardcoded values
 func c_basketball(tick: int) -> int:
 	
+	print('Spawning basketball')
+	
 	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
 	cue.metadata = {"type": "Basketball"}
 	root.input_tracker.cues.append(cue)
@@ -56,6 +64,8 @@ func c_basketball(tick: int) -> int:
 ## Football cue. UNAFFECTED by swing.
 func c_football(tick: int) -> int:
 	
+	print('Spawning football')
+	
 	var cue = InputTracker.Cue.new(tick + 144, response, miss, self, miss)
 	cue.metadata = {"type": "Football"}
 	root.input_tracker.cues.append(cue)
@@ -68,8 +78,12 @@ func c_football(tick: int) -> int:
 
 func engine_handle_inputs() -> void:
 	
+	if next_kick > root.metronome.tick:
+		return
+	
 	if root.controller.is_action_just_pressed("a"):
 		
+		next_kick = root.metronome.tick + 12
 		var cues = root.input_tracker.process_button("a", self)
 		
 		if cues.is_empty():

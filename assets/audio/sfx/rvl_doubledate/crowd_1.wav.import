@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://slxn1wd8q6b0"
-path="res://.godot/imported/GROUP_W_DATE_0000000F.wav-ffcdb7e4b593c39df075573fb47701ce.sample"
+path="res://.godot/imported/crowd_1.wav-988f6124534e98e836f0032b67414227.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/rvl_doubledate/GROUP_W_DATE_0000000F.wav"
-dest_files=["res://.godot/imported/GROUP_W_DATE_0000000F.wav-ffcdb7e4b593c39df075573fb47701ce.sample"]
+source_file="res://assets/audio/sfx/rvl_doubledate/crowd_1.wav"
+dest_files=["res://.godot/imported/crowd_1.wav-988f6124534e98e836f0032b67414227.sample"]
 
 [params]
 

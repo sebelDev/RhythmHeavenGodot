@@ -20,4 +20,13 @@ func run() -> void:
 	
 	await rest_b(3)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
+	
+	await rest_b(10)
+	
+	await rest_until(engine.spawn_big_robot(current_tick))
+	await rest_until(engine.spawn_big_robot(current_tick))
+	
+	await rest(24)
+	
+	await rest_until(engine.spawn_big_robot(current_tick))

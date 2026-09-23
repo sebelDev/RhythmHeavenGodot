@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dyql1a1qffbql"
-path="res://.godot/imported/GROUP_W_DATE_00000005.wav-7be94bc06b6ea28bfdfb7640cf01b133.sample"
+path="res://.godot/imported/soccer_kick.wav-89d450e24f3e3fcfe2671b1134d0a84b.sample"
 
 [deps]
 
-source_file="res://assets/audio/sfx/rvl_doubledate/GROUP_W_DATE_00000005.wav"
-dest_files=["res://.godot/imported/GROUP_W_DATE_00000005.wav-7be94bc06b6ea28bfdfb7640cf01b133.sample"]
+source_file="res://assets/audio/sfx/rvl_doubledate/soccer_kick.wav"
+dest_files=["res://.godot/imported/soccer_kick.wav-89d450e24f3e3fcfe2671b1134d0a84b.sample"]
 
 [params]
 

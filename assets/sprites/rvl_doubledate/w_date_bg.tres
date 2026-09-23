@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://src/scripts/bxcad/brcad.gd" id="3_fy8oj"]
 [ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="4_hwwud"]
 [ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="5_vt2v6"]
+[ext_resource type="Texture2D" uid="uid://w3r4tmlvhi7y" path="res://assets/sprites/rvl_doubledate/Texture1.png" id="6_b5atd"]
 
 [sub_resource type="Resource" id="Resource_0tjpa"]
 script = ExtResource("2_b5atd")
@@ -1037,3 +1038,4 @@ animations = Array[ExtResource("1_0tjpa")]([SubResource("Resource_b5atd"), SubRe
 timestamp = 20100312
 texture_width = 1024
 texture_height = 1024
+texture = ExtResource("6_b5atd")

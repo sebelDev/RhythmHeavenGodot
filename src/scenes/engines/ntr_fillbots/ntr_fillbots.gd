@@ -1,6 +1,7 @@
 class_name NtrFillbots extends GameEngine
 
 const FILLBOT_TYPE_NORMAL = 4
+const FILLBOT_TYPE_BIG = 7
 
 ## The tick the player will release the button. Used for pitching the fill loop sound
 var hold_tick := 0
@@ -19,17 +20,26 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
-		if cue.metadata == FILLBOT_TYPE_NORMAL:
-			
-			$Sounds/FillLoop.play()
+		$Sounds/FillLoop.play()
+		ding_if_button_down()
+		
+		if cue.metadata.get("type") == FILLBOT_TYPE_NORMAL:
 			
 			next_release_tick = cue.tick + 48*3
 			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
 			root.input_tracker.cues.append(release)
 			
-			ding_if_button_down()
 			root.metronome.schedule_callable(cue.tick + 48, ding_if_button_down)
 			root.metronome.schedule_callable(cue.tick + 96, ding_if_button_down)
+			
+		if cue.metadata.get("type") == FILLBOT_TYPE_BIG:
+			
+			next_release_tick = cue.tick + 48*7
+			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
+			root.input_tracker.cues.append(release)
+			
+			for i in 6:
+				root.metronome.schedule_callable(cue.tick + 48*(i+1), ding_if_button_down)
 	
 	else:
 		
@@ -54,7 +64,7 @@ func release_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	else:
 		
-		print('Release input missed')
+		print('Release input slip')
 		root.input_tracker.perfect_loss.emit()
 		
 		root.metronome.schedule_callable(root.metronome.tick + 12, $Sounds/Buzz.play)
@@ -71,25 +81,44 @@ func release_missed(cue: InputTracker.Cue) -> void:
 	root.input_tracker.perfect_loss.emit()
 
 
-## The first build sound plays one beat after this is called
-func spawn_robot(current_tick: int, type: int) -> void:
+## The first build sound plays one beat after this is called. Type 4. Returns the tick it should be released
+func spawn_robot(current_tick: int) -> int:
+
+	print("Spawning robot")
 	
-	# Normal fillbot
-	if type == FILLBOT_TYPE_NORMAL:
-		
-		print("Spawning robot")
-		
-		root.metronome.schedule_callable(current_tick + 48, $Sounds/Build.play)
-		root.metronome.schedule_callable(current_tick + 96, $Sounds/Build.play)
-		root.metronome.schedule_callable(current_tick + 144, $Sounds/Build.play)
-		
-		hold_tick = current_tick + 240
-		
-		var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self, hold_missed)
-		cue.label = "NormalFillbotHold"
-		cue.metadata = type
-		
-		root.input_tracker.cues.append(cue)
+	root.metronome.schedule_callable(current_tick + 48, $Sounds/Build.play)
+	root.metronome.schedule_callable(current_tick + 96, $Sounds/Build.play)
+	root.metronome.schedule_callable(current_tick + 144, $Sounds/Build.play)
+	
+	hold_tick = current_tick + 240
+	
+	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self, hold_missed)
+	cue.label = "NormalFillbotHold"
+	cue.metadata = {"type": FILLBOT_TYPE_NORMAL}
+	
+	root.input_tracker.cues.append(cue)
+	
+	return cue.tick + 48*3
+
+
+## The first build sound plays one beat after this is called. Type 4
+func spawn_big_robot(current_tick: int) -> int:
+
+	print("Spawning robot")
+	
+	root.metronome.schedule_callable(current_tick + 48, $Sounds/BuildBig.play)
+	root.metronome.schedule_callable(current_tick + 96, $Sounds/BuildBig.play)
+	root.metronome.schedule_callable(current_tick + 144, $Sounds/BuildBig.play)
+	
+	hold_tick = current_tick + 240
+	
+	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self, hold_missed)
+	cue.label = "BigFillbotHold"
+	cue.metadata = {"type": FILLBOT_TYPE_BIG}
+	
+	root.input_tracker.cues.append(cue)
+	
+	return cue.tick + 48*7
 
 
 func engine_handle_inputs() -> void:
