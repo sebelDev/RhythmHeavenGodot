@@ -1,10 +1,14 @@
 class_name XciHoopTrundling extends GameEngine
 
+## Which trundlorbs (excluding the player's) are currently bubbles and won't make sound. 
+## A value of [code]false[/code] indicates no bubble, a value of [code]true[/code] indicates bubble
 var bubbles = [false, false, false, false]
 
 ## The next tick the player is allowed to jump
 var next_jump := 0
 
+## Plays the vocal sound for one trundlorb.
+## [param i] starts at [code]0[/code].
 func play_vocal(i: int) -> void:
 	
 	if bubbles.get(i) == true:
@@ -14,19 +18,32 @@ func play_vocal(i: int) -> void:
 	get_node("Sounds/Voice" + str(i)).play()
 
 
-func spawn_hoop(tick: int) -> void:
+## Plays the animation for a trundlorb turning in or out of bubbledness.
+func set_bubble(i: int, bubble: bool) -> void:
+	
+	bubbles.set(i, bubble)
+
+
+## [b]CUE FUNCTION FOR CHARTING[/b] [br]
+## Spawns a hoop. The input is 3 beats after [param tick]. Pa pi pu pe po!
+func spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
 	
 	$Sounds/RingPassing.play()
 	
 	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self, jump_miss)
-	cue.label = "HoopTrundlingJump"
+	cue.label = "Hoop"
 	root.input_tracker.cues.append(cue)
 	
 	for i in 4:
 		var t = root.metronome.get_tick_swung(tick+48 + i*24)
 		root.metronome.schedule_callable(t, play_vocal.bind(i))
+		
+		var bubble = bubble_state.get(i)
+		if bubble != null:
+			root.metronome.schedule_callable(t, set_bubble.bind(i, bubble))
 
 
+## What happens when the player meets the timing window of a hoop input
 func jump_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
@@ -37,6 +54,7 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/Voice5.play()
 		
 	else:
+		
 		print("*AHEM*")
 		$Sounds/JumpFree.play()
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 24), $Sounds/TouchVoice.play)
@@ -51,6 +69,7 @@ func jump_miss(cue: InputTracker.Cue) -> void:
 
 func engine_handle_inputs() -> void:
 	
+	# Jump cooldown
 	if root.metronome.tick < next_jump:
 		return
 	
@@ -64,3 +83,4 @@ func engine_handle_inputs() -> void:
 		if responses.is_empty():
 			print("Unnecessary jump. >:(")
 			$Sounds/JumpFree.play()
+			root.input_tracker.perfect_loss.emit()

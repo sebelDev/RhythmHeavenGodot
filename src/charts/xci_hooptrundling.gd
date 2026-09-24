@@ -23,27 +23,5 @@ func run() -> void:
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
 	
-	engine.bubbles = [false, true, false, true]
-	engine.spawn_hoop(current_tick)
+	engine.spawn_hoop(current_tick, [false, false, false, true])
 	await rest_b(4)
-	
-	engine.bubbles = [true, true, false, false]
-	engine.spawn_hoop(current_tick)
-	await rest(72)
-	engine.bubbles = [true, true, false, false]
-	engine.spawn_hoop(current_tick)
-	await rest(24)
-	
-	await rest_b(4)
-	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)
-	await rest_b(2)
-	await rest(24)
-	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)
-	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)
-	await rest_b(2)
-	await rest(24)
-	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)

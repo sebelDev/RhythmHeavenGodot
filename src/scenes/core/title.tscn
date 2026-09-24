@@ -56,10 +56,10 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 script = ExtResource("1_bvl2j")
 
 [node name="Label" type="Label" parent="." unique_id=986678409]
-offset_left = 605.0
-offset_top = 85.0
-offset_right = 1201.0
-offset_bottom = 242.0
+offset_left = 327.0
+offset_top = 104.0
+offset_right = 1587.0
+offset_bottom = 261.0
 theme_override_font_sizes/font_size = 115
 text = "rhythm heaven gorove"
 

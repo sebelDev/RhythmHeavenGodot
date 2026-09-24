@@ -48,7 +48,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
@@ -101,11 +101,11 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
@@ -203,7 +203,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
 	
 	await rest_b(11)
 	
@@ -258,7 +258,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick, 4)
+	engine.spawn_robot(current_tick)
 	
 	await rest_b(2)
 	

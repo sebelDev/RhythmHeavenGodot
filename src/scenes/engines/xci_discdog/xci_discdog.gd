@@ -1,8 +1,10 @@
+## Disc Dog
 class_name XciDiscDog extends GameEngine
 
 ## The next tick the player is allowed to jump.
 var next_jump = 0.0
 
+## The function for meeting the timing window of the jump.
 func response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
@@ -13,8 +15,8 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		
 		root.metronome.schedule_callable(cue.tick + 48, $Sounds/Catch.play)
 		
+		# Alright!
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 72), $Sounds/Alright0.play)
-		
 		# Made 8 ticks early regardless of swing because the audio clip is a bit delayed
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 96) - 8, $Sounds/Alright1.play)
 	else:
@@ -25,13 +27,15 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		root.metronome.schedule_callable(cue.tick + 48, $Sounds/Miss.play)
 
 
+## The function for missing a disc.
 func miss(cue: InputTracker.Cue) -> void:
 	
 	print("Missed disc :(")
+	root.input_tracker.perfect_loss.emit()
 	
+	# Play passing and lost sound effects after
 	root.metronome.schedule_callable(cue.tick + 48, $Sounds/Passing.play)
 	root.metronome.schedule_callable(cue.tick + 96, $Sounds/Lost.play)
-	root.input_tracker.perfect_loss.emit()
 
 
 ## Throws a disc. Returns the tick the player should input for convenience
