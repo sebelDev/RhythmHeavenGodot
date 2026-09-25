@@ -23,5 +23,11 @@ func run() -> void:
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
 	
-	engine.spawn_hoop(current_tick, [false, false, false, true])
+	engine.spawn_hoop(current_tick, [true, true, false, false])
+	await rest_b(4)
+	
+	engine.spawn_hoop(current_tick, [false, true, false, true])
+	await rest_b(4)
+	
+	engine.spawn_hoop(current_tick)
 	await rest_b(4)

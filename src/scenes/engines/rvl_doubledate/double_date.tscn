@@ -8,6 +8,7 @@
 [ext_resource type="Resource" uid="uid://bb8v47hkci4dg" path="res://assets/sprites/rvl_doubledate/w_date_bg.tres" id="7_4r0g6"]
 [ext_resource type="AudioStream" uid="uid://ds5udnkyrp6nk" path="res://assets/audio/sfx/rvl_doubledate/birds2.wav" id="7_833nj"]
 [ext_resource type="AudioStream" uid="uid://bnvqp5w5ui814" path="res://assets/audio/sfx/rvl_doubledate/birds.wav" id="8_4r0g6"]
+[ext_resource type="Texture2D" uid="uid://dwjnjsy75221w" path="res://assets/sprites/rvl_doubledate/Texture0.png" id="8_b5sii"]
 [ext_resource type="AudioStream" uid="uid://dyql1a1qffbql" path="res://assets/audio/sfx/rvl_doubledate/soccer_kick.wav" id="8_h4epn"]
 [ext_resource type="AudioStream" uid="uid://bwq4dovom207w" path="res://assets/audio/sfx/rvl_doubledate/crack.wav" id="9_h4epn"]
 [ext_resource type="AudioStream" uid="uid://dbclj6dlfvu68" path="res://assets/audio/sfx/rvl_doubledate/crowd.wav" id="10_b5sii"]
@@ -29,29 +30,68 @@ screen_size = Vector2(834, 456)
 [node name="Visuals" type="Node2D" parent="." index="0" unique_id=1044300102]
 
 [node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="0" unique_id=2008263759]
-scale = Vector2(1.233, 1.233)
+modulate = Color(1, 1, 1, 0.42745098)
 texture = ExtResource("21_h4epn")
 centered = false
 
-[node name="Boy" parent="Visuals" index="1" unique_id=45776838 instance=ExtResource("17_rcnr3")]
-position = Vector2(-48, -252)
+[node name="School" parent="Visuals" index="1" unique_id=1222802331 instance=ExtResource("17_rcnr3")]
+position = Vector2(-123, -356.00003)
+scale = Vector2(1.25, 1.25)
+bxcad = ExtResource("7_4r0g6")
+index = 1
+
+[node name="Field" parent="Visuals" index="2" unique_id=45776838 instance=ExtResource("17_rcnr3")]
+position = Vector2(-144, -360)
+scale = Vector2(1.25, 1.25)
+bxcad = ExtResource("7_4r0g6")
+index = 2
+
+[node name="Shadow" parent="Visuals" index="3" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
+position = Vector2(-88, -216)
+bxcad = ExtResource("7_4r0g6")
+index = 8
+
+[node name="Bench" type="Node2D" parent="Visuals" index="4" unique_id=1199989750]
+
+[node name="L" type="Sprite2D" parent="Visuals/Bench" index="0" unique_id=1503731731]
+position = Vector2(357, 290)
+texture = ExtResource("8_b5sii")
+region_enabled = true
+region_rect = Rect2(1, 777, 174, 246)
+
+[node name="L2" type="Sprite2D" parent="Visuals/Bench" index="1" unique_id=1093127736]
+position = Vector2(656, 290)
+texture = ExtResource("8_b5sii")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(1, 777, 174, 246)
+
+[node name="L3" type="Sprite2D" parent="Visuals/Bench" index="2" unique_id=1380607306]
+position = Vector2(520, 290)
+scale = Vector2(11.03, 1)
+texture = ExtResource("8_b5sii")
+region_enabled = true
+region_rect = Rect2(126, 777, 20, 246)
+
+[node name="Boy" parent="Visuals" index="5" unique_id=184330418 instance=ExtResource("17_rcnr3")]
+position = Vector2(-72, -270)
 bxcad = ExtResource("18_833nj")
 index = 2
 
-[node name="HisCrush" parent="Visuals" index="2" unique_id=672368564 instance=ExtResource("17_rcnr3")]
-position = Vector2(85, -218)
+[node name="HisCrush" parent="Visuals" index="6" unique_id=672368564 instance=ExtResource("17_rcnr3")]
+position = Vector2(91, -264)
 bxcad = ExtResource("18_833nj")
 index = 40
 
-[node name="Weasels" parent="Visuals" index="3" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
-position = Vector2(412, -71)
+[node name="Weasels" parent="Visuals" index="7" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
+position = Vector2(225, -34)
 bxcad = ExtResource("6_833nj")
 index = 54
 
-[node name="BXCADRenderer" parent="Visuals" index="4" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
-position = Vector2(-122, -226)
-bxcad = ExtResource("7_4r0g6")
-index = 8
+[node name="Grass" parent="Visuals" index="8" unique_id=868088385 instance=ExtResource("17_rcnr3")]
+position = Vector2(225, -37)
+bxcad = ExtResource("6_833nj")
+index = 70
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=382892827]
 
