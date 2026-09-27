@@ -37,7 +37,6 @@ func run() -> void:
 	engine.bubbles = [true, true, false, false]
 	engine.spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
 	
 	await rest_b(1)
 	
@@ -221,7 +220,7 @@ func run() -> void:
 	
 	# Change to disc dog
 	print("Remix 11 moment")
-	engine.can_handle_inputs = false
+	engine.controller.enabled = false
 	engine.visible = false
 	var disc_dog = preloads["discdog"].instantiate() as XciDiscDog
 	disc_dog.root = root
@@ -232,24 +231,24 @@ func run() -> void:
 	await rest_b(3)
 	
 	disc_dog.visible = false
-	disc_dog.can_handle_inputs = false
+	disc_dog.controller.enabled = false
 	
 	engine.visible = true
-	engine.can_handle_inputs = true
+	engine.controller.enabled = true
 	
 	engine.spawn_hoop(current_tick)
 	
 	await rest_b(3)
 	
 	disc_dog.visible = true
-	disc_dog.can_handle_inputs = true
+	disc_dog.controller.enabled = true
 	engine.visible = false
-	engine.can_handle_inputs = false
+	engine.controller.enabled = false
 	
 	await rest_b(4)
 	
 	disc_dog.visible = false
-	disc_dog.can_handle_inputs = false
+	disc_dog.controller.enabled = false
 	
 	# Change to fillbots
 	engine.queue_free()
@@ -269,7 +268,7 @@ func run() -> void:
 	engine.queue_free()
 	root.main_viewport_container.resize_to_engine(disc_dog)
 	disc_dog.visible = true
-	disc_dog.can_handle_inputs = true
+	disc_dog.controller.enabled = true
 	
 	await rest_b(3)
 	await rest_until(disc_dog.throw_disc(current_tick))

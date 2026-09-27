@@ -7,10 +7,12 @@ const FILLBOT_TYPE_BIG = 7
 var hold_tick := 0
 var next_release_tick := 0
 
+var filler_down := false
+
 
 func ding_if_button_down() -> void:
 	
-	if root.controller.is_action_pressed("a"):
+	if controller.is_action_pressed("a"):
 		
 		$Sounds/Ding.play()
 
@@ -20,10 +22,13 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
+		root.input_tracker.accurate_input.emit(result)
+		
 		$Sounds/FillLoop.play()
 		ding_if_button_down()
 		
 		if cue.metadata.get("type") == FILLBOT_TYPE_NORMAL:
+			
 			
 			next_release_tick = cue.tick + 48*3
 			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
@@ -56,6 +61,8 @@ func hold_missed(cue: InputTracker.Cue) -> void:
 func release_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
+		
+		root.input_tracker.accurate_input.emit(result)
 		
 		print("Nice!")
 		$Sounds/Pop.play()
@@ -123,8 +130,10 @@ func spawn_big_robot(current_tick: int) -> int:
 
 func engine_handle_inputs() -> void:
 	
-	if root.controller.is_action_just_pressed("a"):
+	# Hold
+	if controller.is_action_pressed("a") and not filler_down:
 		
+		filler_down = true
 		$Sounds/Lower.play()
 		
 		var responses = root.input_tracker.process_button("a")
@@ -132,10 +141,11 @@ func engine_handle_inputs() -> void:
 		if responses.is_empty():
 			print("Unnecessary fill.")
 			root.input_tracker.perfect_loss.emit()
-	
-	
-	if root.controller.is_action_just_released("a"):
+			
+	# Release
+	elif filler_down and not controller.is_action_pressed("a"):
 		
+		filler_down = false
 		$Sounds/Hiss.play()
 		
 		if $Sounds/FillLoop.playing:

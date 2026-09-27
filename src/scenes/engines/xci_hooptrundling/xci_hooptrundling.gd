@@ -73,7 +73,7 @@ func engine_handle_inputs() -> void:
 	if root.metronome.tick < next_jump:
 		return
 	
-	if root.controller.is_action_just_pressed("a"):
+	if controller.is_action_just_pressed("a"):
 		
 		var responses = root.input_tracker.process_button("a")
 		

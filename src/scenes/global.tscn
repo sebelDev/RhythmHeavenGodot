@@ -1,6 +1,22 @@
 [gd_scene format=3 uid="uid://b4snmpkqafnr8"]
 
 [ext_resource type="Script" uid="uid://bq0x271617wk5" path="res://src/scripts/global.gd" id="1_oin3u"]
+[ext_resource type="AudioStream" uid="uid://dtcfffavmmkh0" path="res://assets/audio/common/groove/common_kettei_middle.cwv.wav" id="2_70e02"]
 
-[node name="Global" type="Node" unique_id=351554675]
+[node name="Global" type="CanvasLayer" unique_id=880616091]
+process_mode = 3
+layer = 50
 script = ExtResource("1_oin3u")
+
+[node name="Overlay" type="ColorRect" parent="." unique_id=693862593]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="PlayBegin" type="AudioStreamPlayer" parent="." unique_id=438926635]
+stream = ExtResource("2_70e02")

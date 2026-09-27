@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 [resource]
 script = ExtResource("2_hspb4")
 name = "Disc Dog"
-description = "catch discs."
+description = "Jump and catch the flying discs as they glide across the mysterious landscape. "
 wavmark = SubResource("Resource_1b048")
 chart = ExtResource("1_eem6l")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

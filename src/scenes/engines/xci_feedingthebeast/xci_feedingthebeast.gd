@@ -4,6 +4,6 @@ extends GameEngine
 
 func engine_handle_inputs() -> void:
 	
-	if root.controller.is_action_just_pressed("a"):
+	if controller.is_action_just_pressed("a"):
 		
 		sfx_bite_free.play()

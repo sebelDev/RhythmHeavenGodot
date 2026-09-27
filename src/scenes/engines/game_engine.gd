@@ -6,6 +6,8 @@ class_name GameEngine extends CanvasLayer
 
 var root: GameRoot
 
+@onready var controller: Controller = $Controller
+
 func engine_handle_inputs() -> void:
 	
 	pass
@@ -18,7 +20,6 @@ func engine_process() -> void:
 
 func _process(delta: float) -> void:
 	
-	if can_handle_inputs:
-		engine_handle_inputs()
+	engine_handle_inputs()
 	
 	engine_process()

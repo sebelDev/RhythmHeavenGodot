@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://bminhqpquplqh"]
+
+[ext_resource type="Script" uid="uid://1bag53brdd3i" path="res://src/scenes/core/pause_menu.gd" id="1_hnu5w"]
+[ext_resource type="Theme" uid="uid://c4fbu6elt218j" path="res://src/main_theme.tres" id="2_epx7f"]
+[ext_resource type="AudioStream" uid="uid://8tckr254dsvy" path="res://assets/audio/common/groove/common_pause_begin.cwv.wav" id="3_2v3qe"]
+[ext_resource type="AudioStream" uid="uid://iuket2kj7fxq" path="res://assets/audio/common/groove/common_pause_end.cwv.wav" id="5_85tti"]
+[ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="6_e7mxa"]
+[ext_resource type="AudioStream" uid="uid://b6jo0lovbtxkx" path="res://assets/audio/common/groove/common_pause_to_menu.cwv.wav" id="7_qaxio"]
+
+[node name="PauseMenu" type="CanvasLayer" unique_id=1505546517]
+process_mode = 3
+process_priority = 1
+script = ExtResource("1_hnu5w")
+
+[node name="Background" type="ColorRect" parent="." unique_id=1499410459]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_epx7f")
+color = Color(1, 1, 1, 0.49803922)
+
+[node name="Buttons" type="VBoxContainer" parent="." unique_id=112682940]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -221.0
+offset_top = -72.0
+offset_right = 221.0
+offset_bottom = 72.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_epx7f")
+
+[node name="Resume" type="Button" parent="Buttons" unique_id=572190159]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_bottom = NodePath("../Title")
+focus_next = NodePath("../Title")
+text = "Resume"
+
+[node name="Title" type="Button" parent="Buttons" unique_id=367834953]
+layout_mode = 2
+size_flags_vertical = 3
+focus_neighbor_top = NodePath("../Resume")
+focus_previous = NodePath("../Resume")
+text = "Return to Title"
+
+[node name="PauseBegin" type="AudioStreamPlayer" parent="." unique_id=852399200]
+stream = ExtResource("3_2v3qe")
+
+[node name="PauseEnd" type="AudioStreamPlayer" parent="." unique_id=1966829120]
+stream = ExtResource("5_85tti")
+
+[node name="PauseToMenu" type="AudioStreamPlayer" parent="." unique_id=1230354860]
+stream = ExtResource("7_qaxio")
+
+[node name="UiPolish" parent="." unique_id=1134653357 node_paths=PackedStringArray("target") instance=ExtResource("6_e7mxa")]
+target = NodePath("..")
+
+[connection signal="pressed" from="Buttons/Resume" to="." method="resume"]
+[connection signal="pressed" from="Buttons/Title" to="." method="_on_title_pressed"]

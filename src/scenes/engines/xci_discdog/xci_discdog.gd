@@ -77,7 +77,7 @@ func countdown(tick: int) -> void:
 
 func engine_handle_inputs() -> void:
 	
-	if root.controller.is_action_just_pressed("a") and next_jump <= root.metronome.tick:
+	if controller.is_action_just_pressed("a") and next_jump <= root.metronome.tick:
 		
 		# Next jump is >>AFTER<< 4 beats
 		next_jump = root.metronome.tick + 48 * 4

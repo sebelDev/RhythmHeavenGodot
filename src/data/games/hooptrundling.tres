@@ -20,7 +20,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 [resource]
 script = ExtResource("1_icleg")
 name = "Hoop Trundling"
-description = "pa pi pu pe po!"
+description = "Time for a jog! Keep the beat and jump through hoops. The key? Listen for \"pa pi pu pe po\" and jump on the last one. "
 wavmark = SubResource("Resource_icleg")
 chart = ExtResource("1_eehms")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

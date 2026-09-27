@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bq3hhhyq4f2wb"]
+
+[ext_resource type="Script" uid="uid://df1smv8xn5bvn" path="res://src/scenes/ui/ui_polish.gd" id="1_ggdtf"]
+[ext_resource type="AudioStream" uid="uid://cqa73swvypnjn" path="res://assets/audio/common/groove/common_menu_cursor.cwv.wav" id="2_xcgjv"]
+[ext_resource type="AudioStream" uid="uid://dgirqwph26id2" path="res://assets/audio/common/groove/common_menu_cursor_error.cwv.wav" id="3_oi48s"]
+[ext_resource type="AudioStream" uid="uid://xd60ke58j0a3" path="res://assets/audio/common/groove/common_menu_cursor_hyouji.cwv.wav" id="4_7olef"]
+
+[node name="UiPolish" type="Node" unique_id=1134653357 node_paths=PackedStringArray("target")]
+script = ExtResource("1_ggdtf")
+target = NodePath("")
+
+[node name="MenuCursor" type="AudioStreamPlayer" parent="." unique_id=68815994]
+stream = ExtResource("2_xcgjv")
+
+[node name="MenuCursorError" type="AudioStreamPlayer" parent="." unique_id=1818937104]
+stream = ExtResource("3_oi48s")
+
+[node name="MenuCursorHyouji" type="AudioStreamPlayer" parent="." unique_id=767110277]
+stream = ExtResource("4_7olef")

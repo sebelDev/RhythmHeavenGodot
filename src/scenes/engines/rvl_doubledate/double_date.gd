@@ -81,7 +81,7 @@ func engine_handle_inputs() -> void:
 	if next_kick > root.metronome.tick:
 		return
 	
-	if root.controller.is_action_just_pressed("a"):
+	if controller.is_action_just_pressed("a"):
 		
 		next_kick = root.metronome.tick + 12
 		var cues = root.input_tracker.process_button("a", self)

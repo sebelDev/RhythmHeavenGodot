@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://c4fbu6elt218j"]
+
+[ext_resource type="FontFile" uid="uid://cjw864v5u1b4h" path="res://assets/fonts/seurat.otf" id="1_affrw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu1ci"]
+bg_color = Color(0, 0, 0, 0.49803922)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[resource]
+default_font = ExtResource("1_affrw")
+default_font_size = 30
+Button/fonts/font = ExtResource("1_affrw")
+Button/styles/normal = SubResource("StyleBoxFlat_mu1ci")
+Label/fonts/font = ExtResource("1_affrw")

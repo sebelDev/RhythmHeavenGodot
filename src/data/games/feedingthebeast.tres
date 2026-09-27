@@ -14,7 +14,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 [resource]
 script = ExtResource("2_q18mj")
 name = "Feeding the Beast"
-description = "Lol."
+description = "You're hungry...but the plants are in bloom! Munch as much as you can so nothing goes to waste. Yummy! "
 wavmark = SubResource("Resource_7hsfv")
 chart = ExtResource("1_2c57f")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

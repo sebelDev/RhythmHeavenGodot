@@ -10,5 +10,4 @@ func _ready() -> void:
 
 func _on_pressed() -> void:
 	
-	Global.game_to_load = game
-	get_tree().change_scene_to_file("res://src/scenes/core/instance.tscn")
+	Global.cut_to_rhythm_game(game)
