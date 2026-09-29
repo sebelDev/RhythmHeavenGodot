@@ -1,5 +1,24 @@
 class_name NtrFillbots extends GameEngine
 
+'''
+Fillbots (DS version)
+
+TODO:
+	- [x] Prequel features (sound effects + input handling)
+		- [x] Regular fillbots
+		- [x] Large fillbots
+	- [ ] Sequel features
+		- [ ] Small fillbots
+		- [ ] Blackout
+	
+	- [ ] All sound effects timed and pitched correctly
+	- [ ] Proper, accurate visuals
+	
+	- [ ] Perfect loss signals
+	- [ ] Accurate input signals
+
+'''
+
 const FILLBOT_TYPE_NORMAL = 4
 const FILLBOT_TYPE_BIG = 7
 

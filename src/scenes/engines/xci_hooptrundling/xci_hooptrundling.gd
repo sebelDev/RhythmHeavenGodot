@@ -1,5 +1,25 @@
 class_name XciHoopTrundling extends GameEngine
 
+'''
+Hoop Trundling
+
+TODO:
+	- [ ] Practice
+		- [ ] Running alone
+	- [ ] Prequel features
+		- [x] Basic Hoop cue
+		- [ ] Iris visual distraction
+	- [ ] Sequel features
+		- [x] Bubble hoop cue
+	- [ ] Cast of characters different sound effects
+	
+	- [x] All sound effects timed and pitched correctly
+	- [ ] Proper, accurate visuals
+	
+	- [x] Perfect loss signals
+	- [x] Accurate input signals
+'''
+
 ## Which trundlorbs (excluding the player's) are currently bubbles and won't make sound. 
 ## A value of [code]false[/code] indicates no bubble, a value of [code]true[/code] indicates bubble
 var bubbles = [false, false, false, false]
@@ -14,7 +34,7 @@ func play_vocal(i: int) -> void:
 	if bubbles.get(i) == true:
 		return
 	
-	$Sounds/JumpCom00.play()
+	get_node("Sounds/JumpCom00").play()
 	get_node("Sounds/Voice" + str(i)).play()
 
 
@@ -52,6 +72,8 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 		
 		$Sounds/JumpJust00.play()
 		$Sounds/Voice5.play()
+		
+		root.input_tracker.accurate_input.emit(result)
 		
 	else:
 		

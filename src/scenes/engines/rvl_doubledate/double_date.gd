@@ -1,5 +1,23 @@
 class_name RvlDoubleDate extends GameEngine
 
+'''
+Double Date
+
+TODO:
+	- [ ] Practice
+		- [ ] Single weasel and boy and football kicker guy
+	- [ ] Prequel features
+		- [x] Soccer ball
+		- [x] Basketball
+		- [x] Football
+	
+	- [ ] All sound effects timed and pitched correctly
+	- [ ] Proper, accurate visuals
+	
+	- [x] Perfect loss signals
+	- [x] Accurate input signals
+'''
+
 
 ## Cooldown for kicking. If the current tick is below this value, the player cannot kick
 var next_kick := 0
@@ -11,10 +29,12 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		print("Nope.")
 		$Sounds/Boing.play()
 		$Sounds/Crack.play()
+		root.input_tracker.perfect_loss.emit()
 		return
 	
 	print("Kicked!")
 	
+	root.input_tracker.accurate_input.emit(result)
 	$Sounds/Kick.play()
 	
 	#if cue.metadata.get("type") == "Soccerball" or cue.metadata.get("type") == "Basketball":

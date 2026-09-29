@@ -1,7 +1,11 @@
-extends CanvasLayer
+class_name PauseMenu extends CanvasLayer
 
+@export var can_pause := true
 
 func pause() -> void:
+	
+	if not can_pause:
+		return
 	
 	$PauseBegin.play()
 	

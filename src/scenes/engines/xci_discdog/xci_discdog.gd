@@ -1,6 +1,26 @@
 ## Disc Dog
 class_name XciDiscDog extends GameEngine
 
+'''
+Disc Dog
+
+TODO:
+	- [ ] Prequel features
+		- [x] Disc throw
+			- [ ] Variable throw lengths
+		- [x] Countdown (practice, remix 1)
+		- [ ] FADING countdown (remix 1, disc dog 2)
+	- [ ] Sequel features
+		- [ ] Background change
+		- [ ] Green/yellow disc (visual thing)
+	
+	- [ ] All sound effects timed and pitched correctly
+	- [ ] Proper, accurate visuals
+	
+	- [x] Perfect loss signals
+	- [x] Accurate input signals
+'''
+
 ## The next tick the player is allowed to jump.
 var next_jump = 0.0
 

@@ -10,6 +10,10 @@ const GHOST_INPUT = 99
 
 @export var metronome: Metronome
 
+## Groups
+var input_results: Dictionary[int, PackedInt32Array]
+var current_input_group: int = 0
+
 ## Timing windows
 var ace: int = 4
 var just_0: int = 6
@@ -186,9 +190,11 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 				#print(cue.results)
 				#result = min(cue.results)
 			
+			input_results.get_or_add(current_input_group, []).append(result)
 			responses.append(cue)
 			cue.callback_response.call(cue, result)
 			cues.erase(cue)
+			
 		else:
 			print('Input partially met, result ', result)
 			cue.results.append(result)

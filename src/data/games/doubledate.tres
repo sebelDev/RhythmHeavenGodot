@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://rqj0vg6261o3"]
+
+[ext_resource type="Script" uid="uid://cpmwadpky4y2t" path="res://src/charts/rvl_doubledate.gd" id="1_5x67u"]
+[ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_vq3sp"]
+[ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_1qhv3"]
+[ext_resource type="AudioStream" uid="uid://236xkc61vdj3" path="res://assets/audio/bgm/rvl_doubledate.wav" id="4_1p6te"]
+[ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="5_t1pdh"]
+
+[sub_resource type="Resource" id="Resource_8x5ib"]
+script = ExtResource("5_t1pdh")
+bpm = 75.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_43cc2"]
+script = ExtResource("3_1qhv3")
+song = ExtResource("4_1p6te")
+tempo_changes = Array[ExtResource("5_t1pdh")]([SubResource("Resource_8x5ib")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[resource]
+script = ExtResource("2_vq3sp")
+name = "Double Date"
+description = "date"
+wavmark = SubResource("Resource_43cc2")
+chart = ExtResource("1_5x67u")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

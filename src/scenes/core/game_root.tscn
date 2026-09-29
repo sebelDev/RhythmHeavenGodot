@@ -41,4 +41,5 @@ text = "(fast forward)"
 [node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("7_ct0y1")]
 song = NodePath("../Song")
 
+[connection signal="finished" from="Song" to="." method="_on_song_finished"]
 [connection signal="beat_passed" from="Metronome" to="Beep" method="play"]

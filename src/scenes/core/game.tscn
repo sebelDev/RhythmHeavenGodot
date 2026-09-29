@@ -13,3 +13,6 @@ process_mode = 1
 
 [node name="PauseMenu" parent="." unique_id=1505546517 instance=ExtResource("3_mqqb4")]
 visible = false
+can_pause = false
+
+[connection signal="complete" from="GameRoot" to="." method="_on_game_root_complete"]

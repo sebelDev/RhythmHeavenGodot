@@ -1,9 +1,17 @@
 class_name GameRoot extends Node
 
+## Emitted when the song is finished
+signal complete
+
+@export var game_meta: GameMetadata
+@export var features: Dictionary[String, bool] = {
+	"perfect": false,
+	"endless": false,
+}
+
 @onready var metronome: Metronome = $Metronome
 @onready var input_tracker: InputTracker = $InputTracker
 
-@export var game_meta: GameMetadata
 @onready var song: AudioStreamPlayer = $Song
 @onready var ff_indicator: Label = $FFIndicator
 
@@ -32,5 +40,5 @@ func _process(delta: float) -> void:
 		song.pitch_scale = 1.0
 
 
-func _on_game_ready() -> void:
-	pass # Replace with function body.
+func _on_song_finished() -> void:
+	complete.emit()
