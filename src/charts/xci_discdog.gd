@@ -1,6 +1,6 @@
 extends Chart
 
-func load_first_engine() -> GameEngine:
+func get_first_engine() -> GameEngine:
 	
 	var engine = preloads.instantiate()
 	return engine
@@ -13,7 +13,7 @@ func setup() -> void:
 
 func run() -> void:
 	
-	var engine = load_first_engine() as XciDiscDog
+	var engine = get_first_engine() as XciDiscDog
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
@@ -65,9 +65,19 @@ func run() -> void:
 	await rest_b(10)
 	engine.throw_disc(current_tick)
 	print("Loop.")
+	
+	# Second dramatic throw
 	await rest_b(12)
 	engine.throw_disc(current_tick)
+	
 	await rest_b(12)
+	engine.throw_disc(current_tick)
+	print('1')
+	await rest_b(8)
+	engine.throw_disc(current_tick)
+	await rest_b(12)
+	engine.throw_disc(current_tick)
+	await rest_b(8)
 	engine.throw_disc(current_tick)
 	#endregion
 	

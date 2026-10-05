@@ -1,6 +1,6 @@
 extends Chart
 
-func load_first_engine() -> GameEngine:
+func get_first_engine() -> GameEngine:
 	
 	var engine = preloads.instantiate()
 	return engine
@@ -13,10 +13,12 @@ func setup() -> void:
 
 func run() -> void:
 	
-	var engine = load_first_engine() as XciHoopTrundling
+	var engine = get_first_engine() as XciHoopTrundling
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
+	
+	root.input_tracker.current_criteria = "basic"
 	
 	print("Here we go! Hoop Trundling!")
 	await rest_b(20)
@@ -57,50 +59,88 @@ func run() -> void:
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
 	engine.spawn_hoop(current_tick)
-	await rest_b(3)
-	engine.spawn_hoop(current_tick)
 	#endregion
 	
 	#region Rhythm change
 	
+	root.input_tracker.current_criteria = "change"
+	
+	await rest_b(3)
+	print('Rhythm change')
+	engine.spawn_hoop(current_tick)
+	await rest_b(3)
+	await rest(24)
+	engine.spawn_hoop(current_tick)
 	await rest_b(2)
-	print("RHYTHM CHANGE 2")
+	await rest(24)
 	engine.spawn_hoop(current_tick)
+	
+	# Main part of rhythm change
 	await rest_b(3)
 	await rest(24)
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
+	engine.spawn_hoop(current_tick)
 	
-	print('Dundundu ndund ujaq')
-	engine.spawn_hoop(current_tick)
-	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	# Onbeat part
 	await rest_b(4)
 	await rest(24)
+	print('Onbeat hoop! Uh oh!')
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
 	engine.spawn_hoop(current_tick)
+	
 	await rest_b(3)
 	await rest(24)
-	
-	print("na na nana an a")
+	print('Offbeat again!')
 	engine.spawn_hoop(current_tick)
 	await rest_b(4)
 	engine.spawn_hoop(current_tick)
+	
 	await rest_b(4)
 	await rest(24)
+	print('Onbeat hoop again!')
 	engine.spawn_hoop(current_tick)
+	await rest_b(4)
+	engine.spawn_hoop(current_tick)
+	
+	#endregion
+	
+	# Rhythm change repeat
 	await rest_b(3)
 	await rest(24)
+	print("Rhythm change repeat")
+	engine.spawn_hoop(current_tick)
+	await rest_b(4)
+	engine.spawn_hoop(current_tick)
 	
-	print('EEE	')
+	# Onbeat part
+	await rest_b(4)
+	await rest(24)
+	print('Onbeat hoop! Uh oh!')
+	engine.spawn_hoop(current_tick)
+	await rest_b(4)
+	engine.spawn_hoop(current_tick)
+	await rest_b(7)
+	
+	#region Skill star
+	root.input_tracker.current_criteria = "hide"
+	print('This is where the skill star would be in my opinion')
 	engine.spawn_hoop(current_tick)
 	#endregion
 	
-	print('Rhythm change over!')
-	await rest_b(3)
-	await rest(24)
-	print("FYI this is where i'd put the skill star")
-	engine.spawn_hoop(current_tick)
+	await rest_b(8)
 	
-	print("Chart ended")
+	root.input_tracker.current_criteria = "basic"
+	engine.spawn_hoop(current_tick)
+	await rest_b(4)
+	engine.spawn_hoop(current_tick)
+	await rest_b(5)
+	engine.spawn_hoop(current_tick)
+	await rest_b(7)
+	
+	print('line break')
+	engine.spawn_hoop(current_tick)
+	await rest_b(9)
+	engine.spawn_hoop(current_tick)
+	await rest_b(4)

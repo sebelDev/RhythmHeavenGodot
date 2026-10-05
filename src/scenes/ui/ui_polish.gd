@@ -7,6 +7,7 @@ func polish_control(node: Node) -> void:
 	if node is Control:
 		if node is Button:
 			node.focus_entered.connect($MenuCursor.play)
+			node.mouse_entered.connect($MenuCursor.play)
 	
 	for child in node.get_children():
 		
@@ -14,8 +15,8 @@ func polish_control(node: Node) -> void:
 			polish_control(child)
 
 
-func _ready() -> void:
-	
+# Wait a bit before adding sounds..
+func _on_debounce_timeout() -> void:
 	if target == null:
 		printerr("No target set for UI polish")
 		return

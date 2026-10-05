@@ -10,9 +10,12 @@ const GHOST_INPUT = 99
 
 @export var metronome: Metronome
 
-## Groups
-var input_results: Dictionary[int, PackedInt32Array]
-var current_input_group: int = 0
+## Ranking code
+var input_results: Dictionary[String, PackedInt32Array]
+var current_criteria: String = "basic"
+
+## The amount of unnecessary inputs the player has made. (Currently only increased by Groove games)
+var mash: int = 0
 
 ## Timing windows
 var ace: int = 4
@@ -190,7 +193,7 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 				#print(cue.results)
 				#result = min(cue.results)
 			
-			input_results.get_or_add(current_input_group, []).append(result)
+			input_results.get_or_add(current_criteria, []).append(result)
 			responses.append(cue)
 			cue.callback_response.call(cue, result)
 			cues.erase(cue)

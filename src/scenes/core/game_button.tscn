@@ -5,7 +5,9 @@
 [node name="DiscDog" type="Button" unique_id=1258377478]
 offset_right = 71.0
 offset_bottom = 31.0
+action_mode = 0
 text = "disc dog"
+expand_icon = true
 script = ExtResource("1_j534n")
 
 [connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -4,6 +4,8 @@ class_name BXCADRenderer extends Node2D
 
 enum RenderMode {SPRITE, ANIMATION}
 
+signal animation_complete
+
 @export var bxcad: BXCAD
 @export var index: int:
 	set(val):
@@ -34,11 +36,50 @@ enum RenderMode {SPRITE, ANIMATION}
 @export_tool_button("Render", "CanvasItem") var r = render
 @export_tool_button("Clear children", "Remove") var c = clear
 
+var current_animation_tween: Tween = null
+var playing_animation := false
+
 func clear() -> void:
 	
 	for child in get_children():
 		if child.is_in_group("Sprite"):
 			child.queue_free()
+
+
+## Plays an animation in this object's [class BXCAD] using a [class Tween]
+func play_animation(i: int, duration: float) -> void:
+	
+	# Setup the necessary properties
+	playing_animation = true
+	render_mode = RenderMode.ANIMATION
+	index = i
+	frame = 0
+	
+	# Check if the animation exists
+	var animation: CellAnimation = bxcad.animations.get(index)
+	if animation == null:
+		printerr("%s couldn't find animation %s" % [name, index])
+		return
+	
+	# Cancel the last tween
+	if current_animation_tween != null:
+		current_animation_tween.stop()
+		current_animation_tween = null
+	
+	# Setup the tween
+	var animation_length = animation.get_length() - 2
+	print(animation_length)
+	current_animation_tween = create_tween()
+	current_animation_tween.tween_property(self, "frame", animation_length, duration)
+	
+	# Play the animation
+	current_animation_tween.play()
+	
+	# Emit animation_complete when the tween is done
+	current_animation_tween.finished.connect(animation_complete.emit)
+	
+	# Set playing_animation to false when the signal is emitted
+	current_animation_tween.finished.connect(set.bind("playing_animation", false))
 
 
 func render() -> void:
@@ -58,21 +99,24 @@ func render() -> void:
 			var animation = bxcad.animations[index]
 			
 			# Find the first step that goes past the frame, and pick the previous one
-			var step: CellAnimationStep
+			var step: CellAnimationStep = animation.steps[0]
 			var current_frame = 0
 			var exceeded = false
 			
 			for s in animation.steps:
 				
-				if current_frame > frame:
+				if current_frame >= frame:
 					exceeded = true
 					break
 				
 				current_frame += s.duration
 				step = s
 			
+			# Just use the last frame if not in editor
 			if not exceeded:
-				return
+				if Engine.is_editor_hint():
+					return
+				step = animation.steps[-1]
 			
 			sprite = bxcad.sprites[step.sprite]
 		

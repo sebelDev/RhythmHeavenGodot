@@ -26,3 +26,14 @@ pub struct Animation {
     pub steps: Vec<AnimationStep>,
 }
 '''
+
+
+## Returns length of frames by adding the length of each step
+func get_length() -> int:
+	
+	var length = 0
+	
+	for s in steps:
+		length += s.duration
+	
+	return length

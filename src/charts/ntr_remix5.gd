@@ -10,14 +10,14 @@ func setup() -> void:
 	}
 
 
-func load_first_engine() -> GameEngine:
+func get_first_engine() -> GameEngine:
 	
 	return preloads.get("hooptrundling").instantiate()
 
 
 func run() -> void:
 	
-	var engine = load_first_engine() as XciHoopTrundling
+	var engine = get_first_engine() as XciHoopTrundling
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)

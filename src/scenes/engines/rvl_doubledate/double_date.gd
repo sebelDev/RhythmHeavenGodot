@@ -1,3 +1,4 @@
+## Double Date from Rhythm Heaven Fever.
 class_name RvlDoubleDate extends GameEngine
 
 '''
@@ -22,16 +23,25 @@ TODO:
 ## Cooldown for kicking. If the current tick is below this value, the player cannot kick
 var next_kick := 0
 
+## Whether the beat animation will be played every beat for the couple and weasels
+var autobop := true
+
+@onready var boy: BXCADRenderer = $Visuals/Couple/Boy
+@onready var his_crush: BXCADRenderer = $Visuals/Couple/HisCrush
 
 func response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) > 2:
+		
+		boy.play_animation(4, 1.0)
+		
 		print("Nope.")
 		$Sounds/Boing.play()
 		$Sounds/Crack.play()
 		root.input_tracker.perfect_loss.emit()
 		return
 	
+	boy.play_animation(3, 1.0)
 	print("Kicked!")
 	
 	root.input_tracker.accurate_input.emit(result)
@@ -46,8 +56,26 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 
 func miss(cue: InputTracker.Cue) -> void:
 	
-	print('Miss')
-	$Sounds/WeaselsCower.play()
+	print('THE WEASELS GOT HIT.')
+	root.input_tracker.perfect_loss.emit()
+	
+	if cue.metadata.get("type") == "Football":
+		root.metronome.schedule_callable(cue.tick + 24, $Sounds/Bounce.play)
+		root.metronome.schedule_callable(cue.tick + 32, $Sounds/WeaselsHit.play)
+		root.metronome.schedule_callable(cue.tick + 32, $Sounds/FootballImpact.play)
+	else:
+		$Sounds/WeaselsCower.play()
+	
+
+
+## Beat.
+func beat_animation() -> void:
+	
+	# If not kicking
+	if not ((boy.index == 3 and boy.frame < 34) or (boy.index == 4 and boy.frame <= 39)):
+		boy.play_animation(1, 0.3)
+	
+	his_crush.play_animation(5, 0.3)
 
 
 ## Soccer ball cue. Sound effect is one beat after the given tick, and the input is 2 beats after.
@@ -107,4 +135,13 @@ func engine_handle_inputs() -> void:
 		var cues = root.input_tracker.process_button("a", self)
 		
 		if cues.is_empty():
+			boy.play_animation(3, root.metronome.get_spb())
 			$Sounds/Swing.play()
+
+
+func _ready() -> void:
+	
+	root.metronome.beat_passed.connect(func():
+		if autobop:
+			beat_animation()
+	)

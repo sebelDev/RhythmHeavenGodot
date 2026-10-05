@@ -1,4 +1,4 @@
-## Disc Dog
+## Disc Dog from Rhythm Heaven Groove
 class_name XciDiscDog extends GameEngine
 
 '''
@@ -105,6 +105,7 @@ func engine_handle_inputs() -> void:
 		var responses = root.input_tracker.process_button("a")
 		
 		if responses.is_empty():
+			root.input_tracker.mash += 1
 			root.input_tracker.perfect_loss.emit()
 			print("Unnecessary jump..")
 		else:

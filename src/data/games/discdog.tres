@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drklnp8erw2rj" path="res://src/charts/xci_discdog.gd" id="1_eem6l"]
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_hspb4"]
+[ext_resource type="Texture2D" uid="uid://cygde1me3407r" path="res://assets/sprites/menu/icons/icn_xci_discdog.png" id="2_km7iw"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_km7iw"]
 [ext_resource type="AudioStream" uid="uid://bovt8mnhhqh5w" path="res://assets/audio/bgm/xci_discdog.wav" id="4_inlyy"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="5_hspb4"]
@@ -19,8 +20,10 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [resource]
 script = ExtResource("2_hspb4")
+icon = ExtResource("2_km7iw")
 name = "Disc Dog"
 description = "Jump and catch the flying discs as they glide across the mysterious landscape. "
+id = "xci_discdog"
 wavmark = SubResource("Resource_1b048")
 chart = ExtResource("1_eem6l")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

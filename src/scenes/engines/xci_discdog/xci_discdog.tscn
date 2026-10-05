@@ -8,7 +8,6 @@
 [ext_resource type="AudioStream" uid="uid://cni7m7jtsh4ee" path="res://assets/audio/sfx/xci_discdog/flydisc_00_start_00.fj.wav" id="5_wfotq"]
 [ext_resource type="AudioStream" uid="uid://cimepbgolig7u" path="res://assets/audio/sfx/xci_discdog/flydisc_00_voice_allright_0_00.fj.wav" id="6_trcgp"]
 [ext_resource type="AudioStream" uid="uid://dt4dprsyupxsg" path="res://assets/audio/sfx/xci_discdog/flydisc_00_voice_allright_1_00.fj.wav" id="7_nuv3f"]
-[ext_resource type="Texture2D" uid="uid://blesr1ctas5w" path="res://assets/sprites/xci_discdog/576678.png" id="7_uijpg"]
 [ext_resource type="AudioStream" uid="uid://8cni5wj4fly" path="res://assets/audio/sfx/xci_discdog/flydisc_00_count_00.fj.wav" id="8_7px8l"]
 [ext_resource type="AudioStream" uid="uid://bg4oh7ijm5kd4" path="res://assets/audio/sfx/xci_discdog/flydisc_00_catch_00.fj.wav" id="8_ay6d4"]
 [ext_resource type="AudioStream" uid="uid://0huevdmhre7a" path="res://assets/audio/sfx/xci_discdog/flydisc_00_count_01.fj.wav" id="9_46v6g"]
@@ -16,17 +15,13 @@
 [ext_resource type="AudioStream" uid="uid://0arib1kt44cy" path="res://assets/audio/sfx/xci_discdog/flydisc_00_miss_00.fj.wav" id="9_qnyfd"]
 [ext_resource type="AudioStream" uid="uid://bjs0gd1ecr8dd" path="res://assets/audio/sfx/xci_discdog/flydisc_00_jump_02.fj.wav" id="10_nuv3f"]
 [ext_resource type="AudioStream" uid="uid://bmn2a600g0lgu" path="res://assets/audio/sfx/xci_discdog/flydisc_00_lost_00.fj.wav" id="14_codd2"]
+[ext_resource type="Texture2D" uid="uid://yqp4d3qut0dc" path="res://assets/sprites/games/xci_discdog/reference.png" id="17_46v6g"]
 
 [node name="DiscDog" unique_id=138980457 instance=ExtResource("1_0iq0h")]
 script = ExtResource("2_bwf1q")
 metadata/supports_swing = true
 
-[node name="576678" type="Sprite2D" parent="." index="0" unique_id=460936532]
-position = Vector2(1251, 751)
-scale = Vector2(0.505, 0.505)
-texture = ExtResource("7_uijpg")
-
-[node name="Sounds" type="Node" parent="." index="1" unique_id=1345137107]
+[node name="Sounds" type="Node" parent="." index="0" unique_id=1345137107]
 
 [node name="Whistle0" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1211172180]
 stream = ExtResource("2_co7q3")
@@ -82,7 +77,11 @@ bus = &"SFX"
 stream = ExtResource("14_codd2")
 bus = &"SFX"
 
-[node name="Label" type="Label" parent="." index="2" unique_id=1742608978]
+[node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1262749995]
+texture = ExtResource("17_46v6g")
+centered = false
+
+[node name="Label" type="Label" parent="." index="3" unique_id=1742608978]
 offset_left = 370.0
 offset_top = 236.0
 offset_right = 936.0

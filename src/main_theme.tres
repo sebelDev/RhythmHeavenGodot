@@ -2,8 +2,81 @@
 
 [ext_resource type="FontFile" uid="uid://cjw864v5u1b4h" path="res://assets/fonts/seurat.otf" id="1_affrw"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wl8xb"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7392882, 0.7392882, 0.7392882, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2ui85"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 1, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_affrw"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.7919991, 0.79199916, 0.7919991, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mu1ci"]
-bg_color = Color(0, 0, 0, 0.49803922)
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_86mh6"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
@@ -13,5 +86,15 @@ corner_radius_bottom_left = 10
 default_font = ExtResource("1_affrw")
 default_font_size = 30
 Button/fonts/font = ExtResource("1_affrw")
+Button/styles/disabled = SubResource("StyleBoxFlat_wl8xb")
+Button/styles/focus = SubResource("StyleBoxFlat_2ui85")
+Button/styles/hover = SubResource("StyleBoxFlat_affrw")
 Button/styles/normal = SubResource("StyleBoxFlat_mu1ci")
+Button/styles/pressed = SubResource("StyleBoxFlat_86mh6")
+Control/colors/font_color = Color(0, 0, 0, 1)
+Control/colors/font_disabled_color = Color(0.24840015, 0.24840018, 0.24840015, 1)
+Control/colors/font_focus_color = Color(0, 0, 0, 1)
+Control/colors/font_hover_color = Color(0, 0, 0, 1)
+Control/colors/font_pressed_color = Color(0.27058825, 0.27058825, 0.27058825, 1)
 Label/fonts/font = ExtResource("1_affrw")
+VBoxContainer/constants/separation = 4

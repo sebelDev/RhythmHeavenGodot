@@ -1,3 +1,4 @@
+## Hoop Trundling from Rhythm Heaven Groove
 class_name XciHoopTrundling extends GameEngine
 
 '''
@@ -81,12 +82,16 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/JumpFree.play()
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 24), $Sounds/TouchVoice.play)
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(cue.tick + 24), $Sounds/Touch.play)
+		
+		root.input_tracker.perfect_loss.emit()
 
 
 func jump_miss(cue: InputTracker.Cue) -> void:
 	
 	$Sounds/Miss.play()
 	$Sounds/MissVoice.play()
+	
+	root.input_tracker.perfect_loss.emit()
 
 
 func engine_handle_inputs() -> void:
@@ -105,4 +110,5 @@ func engine_handle_inputs() -> void:
 		if responses.is_empty():
 			print("Unnecessary jump. >:(")
 			$Sounds/JumpFree.play()
+			root.input_tracker.mash += 1
 			root.input_tracker.perfect_loss.emit()

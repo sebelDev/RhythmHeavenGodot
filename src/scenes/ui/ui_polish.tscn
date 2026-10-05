@@ -5,9 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://dgirqwph26id2" path="res://assets/audio/common/groove/common_menu_cursor_error.cwv.wav" id="3_oi48s"]
 [ext_resource type="AudioStream" uid="uid://xd60ke58j0a3" path="res://assets/audio/common/groove/common_menu_cursor_hyouji.cwv.wav" id="4_7olef"]
 
-[node name="UiPolish" type="Node" unique_id=1134653357 node_paths=PackedStringArray("target")]
+[node name="UiPolish" type="Node" unique_id=1134653357]
 script = ExtResource("1_ggdtf")
-target = NodePath("")
 
 [node name="MenuCursor" type="AudioStreamPlayer" parent="." unique_id=68815994]
 stream = ExtResource("2_xcgjv")
@@ -17,3 +16,10 @@ stream = ExtResource("3_oi48s")
 
 [node name="MenuCursorHyouji" type="AudioStreamPlayer" parent="." unique_id=767110277]
 stream = ExtResource("4_7olef")
+
+[node name="Debounce" type="Timer" parent="." unique_id=1308896992]
+wait_time = 0.2
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="Debounce" to="." method="_on_debounce_timeout"]

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://d0o0qrk5j41ru" path="res://src/scenes/core/game_root.gd" id="1_53u4w"]
 [ext_resource type="PackedScene" uid="uid://u186vogeso0n" path="res://src/scenes/rhythm/input_tracker.tscn" id="3_pqwxl"]
+[ext_resource type="AudioStream" uid="uid://b6lg0ti5blgqg" path="res://assets/audio/common/rh_wii_common_perfect_fail.wav" id="4_53u4w"]
 [ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="4_weih2"]
 [ext_resource type="PackedScene" uid="uid://5l4nnm0qw857" path="res://src/scenes/core/viewport_container.tscn" id="5_u5t2e"]
 [ext_resource type="FontFile" uid="uid://cjw864v5u1b4h" path="res://assets/fonts/seurat.otf" id="6_t4qr3"]
@@ -17,6 +18,11 @@ metronome = NodePath("../Metronome")
 stream = ExtResource("4_weih2")
 volume_db = -80.0
 
+[node name="PerfectLoss" type="AudioStreamPlayer" parent="." unique_id=252065948]
+stream = ExtResource("4_53u4w")
+volume_db = 6.0
+bus = &"SFX"
+
 [node name="Song" type="AudioStreamPlayer" parent="." unique_id=1937351678]
 
 [node name="Background" type="ColorRect" parent="." unique_id=1254976197]
@@ -30,6 +36,7 @@ color = Color(0, 0, 0, 1)
 [node name="MainViewportContainer" parent="." unique_id=1231679619 instance=ExtResource("5_u5t2e")]
 
 [node name="FFIndicator" type="Label" parent="." unique_id=688323368]
+visible = false
 offset_left = 6.0
 offset_top = 15.0
 offset_right = 495.0
@@ -38,8 +45,21 @@ theme_override_fonts/font = ExtResource("6_t4qr3")
 theme_override_font_sizes/font_size = 68
 text = "(fast forward)"
 
+[node name="Debug" type="Label" parent="." unique_id=749910386]
+visible = false
+offset_left = 23.0
+offset_top = 957.0
+offset_right = 1146.0
+offset_bottom = 1050.0
+theme_override_fonts/font = ExtResource("6_t4qr3")
+theme_override_font_sizes/font_size = 34
+text = "Debug"
+vertical_alignment = 2
+
 [node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("7_ct0y1")]
+process_mode = 4
 song = NodePath("../Song")
 
+[connection signal="perfect_loss" from="InputTracker" to="." method="_on_input_tracker_perfect_loss" flags=6]
 [connection signal="finished" from="Song" to="." method="_on_song_finished"]
 [connection signal="beat_passed" from="Metronome" to="Beep" method="play"]

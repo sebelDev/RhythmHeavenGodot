@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://deonasxr801qe"]
+
+[node name="ResultScreen" type="CanvasLayer" unique_id=1702213867]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=427040702]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=782035300]
+offset_left = 680.0
+offset_top = 424.0
+offset_right = 720.0
+offset_bottom = 447.0
+text = "You did your bestroot.input_tracker.mash += 1"

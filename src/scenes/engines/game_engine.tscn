@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dmia671nje2pb" path="res://src/scenes/controller.tscn" id="2_vhvql"]
 
 [node name="GameEngine" type="CanvasLayer" unique_id=630922295]
+follow_viewport_enabled = true
 script = ExtResource("1_44bfb")
 metadata/supports_swing = false
 

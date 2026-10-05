@@ -7,6 +7,7 @@
 script = ExtResource("1_1bbne")
 
 [node name="Label" type="Label" parent="." unique_id=222584314]
+visible = false
 offset_left = 29.0
 offset_top = 119.0
 offset_right = 69.0

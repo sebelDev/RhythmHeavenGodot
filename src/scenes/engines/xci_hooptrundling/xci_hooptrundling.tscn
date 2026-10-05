@@ -17,7 +17,7 @@
 [ext_resource type="AudioStream" uid="uid://bmvn8g4775opd" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_po_00.fj.cwv.wav" id="15_5qp8w"]
 [ext_resource type="AudioStream" uid="uid://dw2pfuqnj5efl" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_miss_hit_00.fj.cwv.wav" id="17_ra03r"]
 [ext_resource type="AudioStream" uid="uid://873a7kuw2c3e" path="res://assets/audio/sfx/xci_hooptrundling/ring_00_voice_hit_00.fj.cwv.wav" id="18_n0u0e"]
-[ext_resource type="Texture2D" uid="uid://do1y5ah2smwd3" path="res://assets/sprites/xci_hooptrundling/reference.png" id="19_b1sgt"]
+[ext_resource type="Texture2D" uid="uid://do1y5ah2smwd3" path="res://assets/sprites/games/xci_hooptrundling/reference.png" id="19_b1sgt"]
 
 [node name="HoopTrundling" unique_id=138980457 instance=ExtResource("1_q1skj")]
 script = ExtResource("2_ip57n")

@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://rqj0vg6261o3"]
 
 [ext_resource type="Script" uid="uid://cpmwadpky4y2t" path="res://src/charts/rvl_doubledate.gd" id="1_5x67u"]
+[ext_resource type="Texture2D" uid="uid://besqnd3f3igcr" path="res://assets/sprites/menu/icons/icn_rvl_doubledate.png" id="2_1qhv3"]
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="2_vq3sp"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="3_1qhv3"]
 [ext_resource type="AudioStream" uid="uid://236xkc61vdj3" path="res://assets/audio/bgm/rvl_doubledate.wav" id="4_1p6te"]
@@ -19,8 +20,10 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [resource]
 script = ExtResource("2_vq3sp")
+icon = ExtResource("2_1qhv3")
 name = "Double Date"
 description = "date"
+id = "rvl_doubledate"
 wavmark = SubResource("Resource_43cc2")
 chart = ExtResource("1_5x67u")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

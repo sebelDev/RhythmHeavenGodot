@@ -15,4 +15,10 @@ process_mode = 1
 visible = false
 can_pause = false
 
+[node name="StartTimer" type="Timer" parent="." unique_id=2127385852]
+wait_time = 0.001
+one_shot = true
+autostart = true
+
 [connection signal="complete" from="GameRoot" to="." method="_on_game_root_complete"]
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

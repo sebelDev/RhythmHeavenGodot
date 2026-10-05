@@ -1,19 +1,22 @@
+## The scene that contains the game root and pause menu.
 extends Node
 
 @onready var game_root: GameRoot = $GameRoot
 @onready var pause_menu: CanvasLayer = $PauseMenu
 
-func _ready() -> void:
-	
-	game_root.game_meta = Global.game_to_load
-	game_root.start()
-	pause_menu.can_pause = true
-	
-
 
 func _on_game_root_complete() -> void:
 	
+	# Go to the title after the game is done
 	print(game_root.input_tracker.input_results)
 	
 	pause_menu.can_pause = false
 	Global.cut_to_title()
+
+
+func _on_start_timer_timeout() -> void:
+	
+	# Load the correct game and start it.
+	game_root.game_meta = Global.game_to_load
+	game_root.start()
+	pause_menu.can_pause = true

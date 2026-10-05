@@ -3,16 +3,17 @@
 [ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_pnsuc"]
 [ext_resource type="Script" uid="uid://hwm1suss60ih" path="res://src/scenes/engines/rvl_doubledate/double_date.gd" id="2_43cc2"]
 [ext_resource type="AudioStream" uid="uid://d4elkpshwcgw0" path="res://assets/audio/sfx/rvl_doubledate/basketball_0.wav" id="5_o0tub"]
-[ext_resource type="Resource" uid="uid://cay183l2xauhw" path="res://assets/sprites/rvl_doubledate/w_date_weasel.tres" id="6_833nj"]
+[ext_resource type="Resource" uid="uid://cay183l2xauhw" path="res://assets/sprites/games/rvl_doubledate/w_date_weasel.tres" id="6_833nj"]
 [ext_resource type="AudioStream" uid="uid://xs1rt1hu13no" path="res://assets/audio/sfx/rvl_doubledate/basketball_1.wav" id="6_rcnr3"]
-[ext_resource type="Resource" uid="uid://bb8v47hkci4dg" path="res://assets/sprites/rvl_doubledate/w_date_bg.tres" id="7_4r0g6"]
+[ext_resource type="Resource" uid="uid://bb8v47hkci4dg" path="res://assets/sprites/games/rvl_doubledate/w_date_bg.tres" id="7_4r0g6"]
 [ext_resource type="AudioStream" uid="uid://ds5udnkyrp6nk" path="res://assets/audio/sfx/rvl_doubledate/birds2.wav" id="7_833nj"]
 [ext_resource type="AudioStream" uid="uid://bnvqp5w5ui814" path="res://assets/audio/sfx/rvl_doubledate/birds.wav" id="8_4r0g6"]
-[ext_resource type="Texture2D" uid="uid://dwjnjsy75221w" path="res://assets/sprites/rvl_doubledate/Texture0.png" id="8_b5sii"]
+[ext_resource type="Texture2D" uid="uid://dwjnjsy75221w" path="res://assets/sprites/games/rvl_doubledate/Texture0.png" id="8_b5sii"]
 [ext_resource type="AudioStream" uid="uid://dyql1a1qffbql" path="res://assets/audio/sfx/rvl_doubledate/soccer_kick.wav" id="8_h4epn"]
 [ext_resource type="AudioStream" uid="uid://bwq4dovom207w" path="res://assets/audio/sfx/rvl_doubledate/crack.wav" id="9_h4epn"]
 [ext_resource type="AudioStream" uid="uid://dbclj6dlfvu68" path="res://assets/audio/sfx/rvl_doubledate/crowd.wav" id="10_b5sii"]
 [ext_resource type="AudioStream" uid="uid://d354qiesbeo1j" path="res://assets/audio/sfx/rvl_doubledate/football_0.wav" id="11_gd1q0"]
+[ext_resource type="AudioStream" uid="uid://cvysrpc362u8h" path="res://assets/audio/sfx/rvl_doubledate/ball_0.wav" id="12_1lgvc"]
 [ext_resource type="AudioStream" uid="uid://cimka5jxseeyk" path="res://assets/audio/sfx/rvl_doubledate/kick.wav" id="12_qxpj2"]
 [ext_resource type="AudioStream" uid="uid://bqqqj3ak7d2n" path="res://assets/audio/sfx/rvl_doubledate/kick_football.wav" id="13_1lgvc"]
 [ext_resource type="AudioStream" uid="uid://cm0xbpm7wbm6u" path="res://assets/audio/sfx/rvl_doubledate/soccerball.wav" id="14_1tote"]
@@ -20,8 +21,9 @@
 [ext_resource type="AudioStream" uid="uid://cl7g642k25qp1" path="res://assets/audio/sfx/rvl_doubledate/swing.wav" id="15_bdp0f"]
 [ext_resource type="AudioStream" uid="uid://c444ok53an3ia" path="res://assets/audio/sfx/rvl_doubledate/weasels_cower.wav" id="16_ew2eo"]
 [ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="17_rcnr3"]
-[ext_resource type="Resource" uid="uid://dhtj4jtr1j7fm" path="res://assets/sprites/rvl_doubledate/w_date.tres" id="18_833nj"]
-[ext_resource type="Texture2D" uid="uid://dr6uy2udmqvih" path="res://assets/sprites/rvl_doubledate/SOME01_2026-09-23_17-26-59.png" id="21_h4epn"]
+[ext_resource type="Resource" uid="uid://dhtj4jtr1j7fm" path="res://assets/sprites/games/rvl_doubledate/w_date.tres" id="18_833nj"]
+[ext_resource type="Texture2D" uid="uid://dr6uy2udmqvih" path="res://assets/sprites/games/rvl_doubledate/SOME01_2026-09-23_17-26-59.png" id="21_h4epn"]
+[ext_resource type="AudioStream" uid="uid://6sxn6k34xv15" path="res://assets/audio/sfx/rvl_doubledate/weasels_hit.wav" id="23_gd1q0"]
 
 [node name="DoubleDate" unique_id=630922295 instance=ExtResource("1_pnsuc")]
 script = ExtResource("2_43cc2")
@@ -29,69 +31,81 @@ screen_size = Vector2(834, 456)
 
 [node name="Visuals" type="Node2D" parent="." index="0" unique_id=1044300102]
 
-[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="0" unique_id=2008263759]
-modulate = Color(1, 1, 1, 0.42745098)
-texture = ExtResource("21_h4epn")
-centered = false
+[node name="BXCADRenderer" parent="Visuals" index="0" unique_id=1553359997 instance=ExtResource("17_rcnr3")]
+position = Vector2(-80, -268)
+bxcad = ExtResource("7_4r0g6")
+index = 4
 
 [node name="School" parent="Visuals" index="1" unique_id=1222802331 instance=ExtResource("17_rcnr3")]
-position = Vector2(-123, -356.00003)
-scale = Vector2(1.25, 1.25)
+position = Vector2(-95, -282)
 bxcad = ExtResource("7_4r0g6")
 index = 1
 
 [node name="Field" parent="Visuals" index="2" unique_id=45776838 instance=ExtResource("17_rcnr3")]
-position = Vector2(-144, -360)
-scale = Vector2(1.25, 1.25)
+position = Vector2(-95, -283)
 bxcad = ExtResource("7_4r0g6")
 index = 2
 
-[node name="Shadow" parent="Visuals" index="3" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
-position = Vector2(-88, -216)
+[node name="OminousShadow" parent="Visuals" index="3" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
+position = Vector2(-98, -285)
 bxcad = ExtResource("7_4r0g6")
 index = 8
 
-[node name="Bench" type="Node2D" parent="Visuals" index="4" unique_id=1199989750]
+[node name="Couple" type="Node2D" parent="Visuals" index="4" unique_id=739746605]
+scale = Vector2(0.815, 0.815)
 
-[node name="L" type="Sprite2D" parent="Visuals/Bench" index="0" unique_id=1503731731]
+[node name="Bench" type="Node2D" parent="Visuals/Couple" index="0" unique_id=1199989750]
+
+[node name="L" type="Sprite2D" parent="Visuals/Couple/Bench" index="0" unique_id=1503731731]
 position = Vector2(357, 290)
 texture = ExtResource("8_b5sii")
 region_enabled = true
 region_rect = Rect2(1, 777, 174, 246)
 
-[node name="L2" type="Sprite2D" parent="Visuals/Bench" index="1" unique_id=1093127736]
+[node name="L2" type="Sprite2D" parent="Visuals/Couple/Bench" index="1" unique_id=1093127736]
 position = Vector2(656, 290)
 texture = ExtResource("8_b5sii")
 flip_h = true
 region_enabled = true
 region_rect = Rect2(1, 777, 174, 246)
 
-[node name="L3" type="Sprite2D" parent="Visuals/Bench" index="2" unique_id=1380607306]
+[node name="L3" type="Sprite2D" parent="Visuals/Couple/Bench" index="2" unique_id=1380607306]
 position = Vector2(520, 290)
 scale = Vector2(11.03, 1)
 texture = ExtResource("8_b5sii")
 region_enabled = true
 region_rect = Rect2(126, 777, 20, 246)
 
-[node name="Boy" parent="Visuals" index="5" unique_id=184330418 instance=ExtResource("17_rcnr3")]
+[node name="Boy" parent="Visuals/Couple" index="1" unique_id=184330418 instance=ExtResource("17_rcnr3")]
 position = Vector2(-72, -270)
 bxcad = ExtResource("18_833nj")
 index = 2
+render_mode = 1
 
-[node name="HisCrush" parent="Visuals" index="6" unique_id=672368564 instance=ExtResource("17_rcnr3")]
+[node name="HisCrush" parent="Visuals/Couple" index="2" unique_id=672368564 instance=ExtResource("17_rcnr3")]
 position = Vector2(91, -264)
 bxcad = ExtResource("18_833nj")
-index = 40
+index = 5
+render_mode = 1
 
-[node name="Weasels" parent="Visuals" index="7" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
-position = Vector2(225, -34)
+[node name="Weasels" parent="Visuals" index="5" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
+position = Vector2(180, -35.000004)
+scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
-index = 54
+index = 8
+render_mode = 1
 
-[node name="Grass" parent="Visuals" index="8" unique_id=868088385 instance=ExtResource("17_rcnr3")]
-position = Vector2(225, -37)
+[node name="GrassMask" parent="Visuals" index="6" unique_id=868088385 instance=ExtResource("17_rcnr3")]
+position = Vector2(181.99998, -26.999998)
+scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
 index = 70
+
+[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="7" unique_id=2008263759]
+visible = false
+modulate = Color(1, 1, 1, 0.42745098)
+texture = ExtResource("21_h4epn")
+centered = false
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=382892827]
 
@@ -108,47 +122,59 @@ bus = &"SFX"
 stream = ExtResource("6_rcnr3")
 bus = &"SFX"
 
-[node name="Birds2" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=475088240]
+[node name="Bounce" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=985701656]
+stream = ExtResource("12_1lgvc")
+bus = &"SFX"
+
+[node name="Birds2" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=475088240]
 stream = ExtResource("7_833nj")
 bus = &"SFX"
 
-[node name="Birds" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=353308452]
+[node name="Birds" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=353308452]
 stream = ExtResource("8_4r0g6")
 bus = &"SFX"
 
-[node name="Crack" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1212457298]
+[node name="Crack" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1212457298]
 stream = ExtResource("9_h4epn")
 bus = &"SFX"
 
-[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1271897455]
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1271897455]
 stream = ExtResource("14_h4epn")
 bus = &"SFX"
 
-[node name="Crowd" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1321765926]
+[node name="Crowd" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1321765926]
 stream = ExtResource("10_b5sii")
 bus = &"SFX"
 
-[node name="Football0" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1799956808]
+[node name="Football0" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1799956808]
 stream = ExtResource("11_gd1q0")
 bus = &"SFX"
 
-[node name="Kick" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1858384770]
+[node name="Kick" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1858384770]
 stream = ExtResource("12_qxpj2")
 pitch_scale = 1.1
 bus = &"SFX"
 
-[node name="KickFootball" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=865926833]
+[node name="FootballImpact" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=40810056]
+stream = ExtResource("12_qxpj2")
+bus = &"SFX"
+
+[node name="KickFootball" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=865926833]
 stream = ExtResource("13_1lgvc")
 bus = &"SFX"
 
-[node name="Soccerball" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1980933032]
+[node name="Soccerball" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1980933032]
 stream = ExtResource("14_1tote")
 bus = &"SFX"
 
-[node name="Swing" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1979441566]
+[node name="Swing" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1979441566]
 stream = ExtResource("15_bdp0f")
 bus = &"SFX"
 
-[node name="WeaselsCower" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=149955600]
+[node name="WeaselsCower" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=149955600]
 stream = ExtResource("16_ew2eo")
+bus = &"SFX"
+
+[node name="WeaselsHit" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1713925603]
+stream = ExtResource("23_gd1q0")
 bus = &"SFX"

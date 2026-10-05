@@ -1,3 +1,4 @@
+## The scene that runs a rhythm game.
 class_name GameRoot extends Node
 
 ## Emitted when the song is finished
@@ -7,6 +8,7 @@ signal complete
 @export var features: Dictionary[String, bool] = {
 	"perfect": false,
 	"endless": false,
+	"remix": false,
 }
 
 @onready var metronome: Metronome = $Metronome
@@ -17,10 +19,23 @@ signal complete
 
 @onready var main_viewport_container: SubViewportContainer = $MainViewportContainer
 
+
+func _ready() -> void:
+	
+	$Debug.visible = OS.has_feature("debug") and $Debug.visible
+
+
 func start() -> void:
 	
 	song.stream = game_meta.wavmark.song
 	metronome.wavmark = game_meta.wavmark
+	
+	for f in game_meta.features:
+		features[f] = true
+	
+	$Debug.text = "Features: " + str(game_meta.features)
+	
+	metronome.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	var chart: Chart = game_meta.chart.new(self)
 	chart.setup()
@@ -42,3 +57,9 @@ func _process(delta: float) -> void:
 
 func _on_song_finished() -> void:
 	complete.emit()
+
+
+func _on_input_tracker_perfect_loss() -> void:
+	
+	if features.get("perfect"):
+		$PerfectLoss.play()

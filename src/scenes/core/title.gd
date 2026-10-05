@@ -2,6 +2,8 @@ extends CanvasLayer
 
 func _ready() -> void:
 	
+	$HSlider.value = AudioServer.get_bus_volume_linear(0)
+	
 	$VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
 	'''
@@ -15,3 +17,8 @@ func _ready() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+
+func _on_h_slider_value_changed(value: float) -> void:
+	AudioServer.set_bus_volume_linear(0, value)
+	$SoundTest.play()

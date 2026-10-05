@@ -1,7 +1,7 @@
 ## Instructs. This script is meant to be
 @abstract class_name Chart extends RefCounted
 
-var root: Node
+var root: GameRoot
 
 var tree: SceneTree
 
@@ -13,10 +13,12 @@ var bpm: float
 
 var preloads: Variant
 
+## The first engine that was loaded. Meant to be set when [method get_first_engine] is called
+var first_engine: GameEngine
+
 func _init(r_root) -> void:
 	
 	root = r_root
-	
 	tree = root.get_tree()
 
 
@@ -48,8 +50,13 @@ func rest_b(beats: int) -> void:
 @abstract func setup()
 
 
-@abstract func load_first_engine() -> GameEngine
+@abstract func get_first_engine() -> GameEngine
 
 
 ## A
 @abstract func run() -> void
+
+
+func get_result() -> GameResult:
+	
+	return null

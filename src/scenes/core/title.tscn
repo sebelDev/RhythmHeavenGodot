@@ -15,6 +15,7 @@
 [ext_resource type="Resource" uid="uid://rqj0vg6261o3" path="res://src/data/games/doubledate.tres" id="13_uxre0"]
 [ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="15_uxre0"]
 [ext_resource type="Texture2D" uid="uid://c6qwajxvx0ovq" path="res://assets/sprites/menu/Rhythm_Heaven_Logo.svg.webp" id="16_acym7"]
+[ext_resource type="AudioStream" uid="uid://cb7xttodpbb2j" path="res://assets/audio/common/groove/common_send_mes_00.cwv.wav" id="16_v5tjr"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -30,9 +31,11 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 [sub_resource type="Resource" id="Resource_j8rlk"]
 script = ExtResource("7_paxtu")
 name = "Test remix"
-description = "Here we go! Hop SLICE"
+description = "A wild jumble of previous games. (No practice.)"
+id = "ntr_remix5"
 wavmark = SubResource("Resource_fsdx5")
 chart = ExtResource("7_epmwi")
+features = PackedStringArray("remix")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -42,12 +45,21 @@ script = ExtResource("1_bvl2j")
 position = Vector2(1639, 500)
 texture = ExtResource("2_maf35")
 
+[node name="Label2" type="Label" parent="." unique_id=1065087431]
+offset_left = 1545.0
+offset_top = 739.0
+offset_right = 1726.0
+offset_bottom = 770.0
+theme = ExtResource("2_mu1ci")
+text = "this is tibby"
+
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1853880930]
 offset_left = 629.0
 offset_top = 443.0
 offset_right = 1341.0
 offset_bottom = 1000.0
 theme = ExtResource("2_mu1ci")
+theme_override_constants/separation = 12
 alignment = 1
 
 [node name="DiscDog" parent="VBoxContainer" unique_id=1258377478 instance=ExtResource("2_5lblj")]
@@ -96,4 +108,37 @@ position = Vector2(970.00006, 231)
 scale = Vector2(0.24615377, 0.24615385)
 texture = ExtResource("16_acym7")
 
+[node name="HSlider" type="HSlider" parent="." unique_id=1527416461]
+offset_left = 36.0
+offset_top = 99.0
+offset_right = 395.0
+offset_bottom = 115.0
+theme = ExtResource("2_mu1ci")
+max_value = 2.0
+step = 0.2
+value = 1.0
+scrollable = false
+
+[node name="Label" type="Label" parent="HSlider" unique_id=5753852]
+layout_mode = 0
+offset_left = 3.0
+offset_top = -46.0
+offset_right = 120.0
+offset_bottom = -15.0
+text = "Volume"
+
+[node name="Label2" type="Label" parent="HSlider" unique_id=1933939373]
+layout_mode = 0
+offset_left = -5.0
+offset_top = 52.0
+offset_right = 112.0
+offset_bottom = 83.0
+text = "(A) - Left Click
+(B) - Right Click
+Directional Buttons - WASD/Arrow Keys"
+
+[node name="SoundTest" type="AudioStreamPlayer" parent="." unique_id=1071090622]
+stream = ExtResource("16_v5tjr")
+
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
+[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
