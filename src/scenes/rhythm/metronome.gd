@@ -70,7 +70,10 @@ func get_spb() -> float:
 
 
 ## Schedules the callable [param c] to be called on tick [param t]
-func schedule_callable(t: int, c: Callable) -> void:
+func schedule_callable(t: int, c: Callable, args: Array = []) -> void:
+	
+	if not args.is_empty():
+		c = c.bindv(args)
 	
 	schedule.get_or_add(t, []).append(c)
 

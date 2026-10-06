@@ -41,7 +41,6 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		root.input_tracker.perfect_loss.emit()
 		return
 	
-	boy.play_animation(3, 1.0)
 	print("Kicked!")
 	
 	root.input_tracker.accurate_input.emit(result)
@@ -50,6 +49,7 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 	#if cue.metadata.get("type") == "Soccerball" or cue.metadata.get("type") == "Basketball":
 	if cue.metadata.get("type") == "Football":
 		$Sounds/KickFootball.play()
+		his_crush.play_animation(6, 0.5)
 	else:
 		$Sounds/Impact.play()
 
@@ -59,12 +59,16 @@ func miss(cue: InputTracker.Cue) -> void:
 	print('THE WEASELS GOT HIT.')
 	root.input_tracker.perfect_loss.emit()
 	
+	his_crush.play_animation(7, 1.0)
+	
 	if cue.metadata.get("type") == "Football":
-		root.metronome.schedule_callable(cue.tick + 24, $Sounds/Bounce.play)
-		root.metronome.schedule_callable(cue.tick + 32, $Sounds/WeaselsHit.play)
-		root.metronome.schedule_callable(cue.tick + 32, $Sounds/FootballImpact.play)
+		$Sounds/Bounce.play()
+		#root.metronome.schedule_callable(cue.tick + 24, $Sounds/Bounce.play)
+		root.metronome.schedule_callable(cue.tick + 12, $Sounds/WeaselsHit.play)
+		root.metronome.schedule_callable(cue.tick + 12, $Sounds/FootballImpact.play)
 	else:
 		$Sounds/WeaselsCower.play()
+		root.metronome.schedule_callable(cue.tick + 32, $Sounds/Bounce.play)
 	
 
 
@@ -72,10 +76,11 @@ func miss(cue: InputTracker.Cue) -> void:
 func beat_animation() -> void:
 	
 	# If not kicking
-	if not ((boy.index == 3 and boy.frame < 34) or (boy.index == 4 and boy.frame <= 39)):
+	if not ((boy.index == 3 and boy.frame < 34) or (boy.index == 4 and boy.frame <= 20)):
 		boy.play_animation(1, 0.3)
 	
-	his_crush.play_animation(5, 0.3)
+	if not his_crush.playing_animation:
+		his_crush.play_animation(5, 0.3)
 
 
 ## Soccer ball cue. Sound effect is one beat after the given tick, and the input is 2 beats after.
@@ -131,11 +136,12 @@ func engine_handle_inputs() -> void:
 	
 	if controller.is_action_just_pressed("a"):
 		
+		boy.play_animation(3, root.metronome.get_spb() * 2)
+		
 		next_kick = root.metronome.tick + 12
 		var cues = root.input_tracker.process_button("a", self)
 		
 		if cues.is_empty():
-			boy.play_animation(3, root.metronome.get_spb())
 			$Sounds/Swing.play()
 
 

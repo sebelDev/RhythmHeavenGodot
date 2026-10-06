@@ -8,8 +8,8 @@
 [ext_resource type="Resource" uid="uid://bb8v47hkci4dg" path="res://assets/sprites/games/rvl_doubledate/w_date_bg.tres" id="7_4r0g6"]
 [ext_resource type="AudioStream" uid="uid://ds5udnkyrp6nk" path="res://assets/audio/sfx/rvl_doubledate/birds2.wav" id="7_833nj"]
 [ext_resource type="AudioStream" uid="uid://bnvqp5w5ui814" path="res://assets/audio/sfx/rvl_doubledate/birds.wav" id="8_4r0g6"]
-[ext_resource type="Texture2D" uid="uid://dwjnjsy75221w" path="res://assets/sprites/games/rvl_doubledate/Texture0.png" id="8_b5sii"]
 [ext_resource type="AudioStream" uid="uid://dyql1a1qffbql" path="res://assets/audio/sfx/rvl_doubledate/soccer_kick.wav" id="8_h4epn"]
+[ext_resource type="Texture2D" uid="uid://c5a7hpdxuipig" path="res://assets/sprites/games/rvl_doubledate/soccer arc.png" id="9_1lgvc"]
 [ext_resource type="AudioStream" uid="uid://bwq4dovom207w" path="res://assets/audio/sfx/rvl_doubledate/crack.wav" id="9_h4epn"]
 [ext_resource type="AudioStream" uid="uid://dbclj6dlfvu68" path="res://assets/audio/sfx/rvl_doubledate/crowd.wav" id="10_b5sii"]
 [ext_resource type="AudioStream" uid="uid://d354qiesbeo1j" path="res://assets/audio/sfx/rvl_doubledate/football_0.wav" id="11_gd1q0"]
@@ -24,90 +24,118 @@
 [ext_resource type="Resource" uid="uid://dhtj4jtr1j7fm" path="res://assets/sprites/games/rvl_doubledate/w_date.tres" id="18_833nj"]
 [ext_resource type="Texture2D" uid="uid://dr6uy2udmqvih" path="res://assets/sprites/games/rvl_doubledate/SOME01_2026-09-23_17-26-59.png" id="21_h4epn"]
 [ext_resource type="AudioStream" uid="uid://6sxn6k34xv15" path="res://assets/audio/sfx/rvl_doubledate/weasels_hit.wav" id="23_gd1q0"]
+[ext_resource type="Texture2D" uid="uid://bkbkdwlecrio5" path="res://assets/sprites/games/rvl_doubledate/SOME01_2026-10-04_11-57-33.png" id="24_qxpj2"]
+
+[sub_resource type="Curve2D" id="Curve2D_1lgvc"]
+_data = {
+"points": PackedVector2Array(-78.03395, -101.99546, 78.03395, 101.99546, -19, 110, 0, 0, 0, 0, 94, 322, -74.85322, 16.963903, 74.85322, -16.963903, 220, 228, 0, 0, 0, 0, 375, 328, -86.36168, -1.7349443, 86.36168, 1.7349443, 509, 247, 0, 0, 0, 0, 638, 326, 0, 0, 0, 0, 757, 270, 0, 0, 0, 0, 845, 336, 0, 0, 0, 0, 1017, 263)
+}
+point_count = 9
 
 [node name="DoubleDate" unique_id=630922295 instance=ExtResource("1_pnsuc")]
 script = ExtResource("2_43cc2")
 screen_size = Vector2(834, 456)
 
-[node name="Visuals" type="Node2D" parent="." index="0" unique_id=1044300102]
-
-[node name="BXCADRenderer" parent="Visuals" index="0" unique_id=1553359997 instance=ExtResource("17_rcnr3")]
+[node name="Sky" parent="." index="0" unique_id=1553359997 instance=ExtResource("17_rcnr3")]
 position = Vector2(-80, -268)
 bxcad = ExtResource("7_4r0g6")
 index = 4
 
+[node name="Visuals" type="Node2D" parent="." index="1" unique_id=1044300102]
+
+[node name="Clouds" type="Parallax2D" parent="Visuals" index="0" unique_id=1237122262]
+repeat_size = Vector2(834, 0)
+autoscroll = Vector2(-4, 0)
+
+[node name="Sprite" parent="Visuals/Clouds" index="0" unique_id=967417778 instance=ExtResource("17_rcnr3")]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
+position = Vector2(-104, -281)
+bxcad = ExtResource("7_4r0g6")
+index = 4
+render_mode = 1
+
 [node name="School" parent="Visuals" index="1" unique_id=1222802331 instance=ExtResource("17_rcnr3")]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
 position = Vector2(-95, -282)
 bxcad = ExtResource("7_4r0g6")
 index = 1
 
 [node name="Field" parent="Visuals" index="2" unique_id=45776838 instance=ExtResource("17_rcnr3")]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
 position = Vector2(-95, -283)
 bxcad = ExtResource("7_4r0g6")
 index = 2
 
 [node name="OminousShadow" parent="Visuals" index="3" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
 position = Vector2(-98, -285)
 bxcad = ExtResource("7_4r0g6")
 index = 8
 
 [node name="Couple" type="Node2D" parent="Visuals" index="4" unique_id=739746605]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
 scale = Vector2(0.815, 0.815)
 
-[node name="Bench" type="Node2D" parent="Visuals/Couple" index="0" unique_id=1199989750]
-
-[node name="L" type="Sprite2D" parent="Visuals/Couple/Bench" index="0" unique_id=1503731731]
-position = Vector2(357, 290)
-texture = ExtResource("8_b5sii")
-region_enabled = true
-region_rect = Rect2(1, 777, 174, 246)
-
-[node name="L2" type="Sprite2D" parent="Visuals/Couple/Bench" index="1" unique_id=1093127736]
-position = Vector2(656, 290)
-texture = ExtResource("8_b5sii")
-flip_h = true
-region_enabled = true
-region_rect = Rect2(1, 777, 174, 246)
-
-[node name="L3" type="Sprite2D" parent="Visuals/Couple/Bench" index="2" unique_id=1380607306]
-position = Vector2(520, 290)
-scale = Vector2(11.03, 1)
-texture = ExtResource("8_b5sii")
-region_enabled = true
-region_rect = Rect2(126, 777, 20, 246)
+[node name="Bench" parent="Visuals/Couple" index="0" unique_id=2106268580 instance=ExtResource("17_rcnr3")]
+position = Vector2(-2.6226044e-06, -256.44177)
+bxcad = ExtResource("18_833nj")
+index = 13
+render_mode = 1
 
 [node name="Boy" parent="Visuals/Couple" index="1" unique_id=184330418 instance=ExtResource("17_rcnr3")]
-position = Vector2(-72, -270)
+position = Vector2(-73.22698, -271.22693)
 bxcad = ExtResource("18_833nj")
 index = 2
 render_mode = 1
 
 [node name="HisCrush" parent="Visuals/Couple" index="2" unique_id=672368564 instance=ExtResource("17_rcnr3")]
-position = Vector2(91, -264)
+position = Vector2(73.61963, -262.5767)
 bxcad = ExtResource("18_833nj")
 index = 5
 render_mode = 1
 
 [node name="Weasels" parent="Visuals" index="5" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
-position = Vector2(180, -35.000004)
+modulate = Color(1, 0.7490196, 0.5019608, 1)
+position = Vector2(182, -34)
 scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
-index = 8
+index = 1
 render_mode = 1
 
 [node name="GrassMask" parent="Visuals" index="6" unique_id=868088385 instance=ExtResource("17_rcnr3")]
+modulate = Color(1, 0.7490196, 0.5019608, 1)
 position = Vector2(181.99998, -26.999998)
 scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
 index = 70
 
-[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="7" unique_id=2008263759]
+[node name="SoccerPath" type="Path2D" parent="Visuals" index="7" unique_id=2135359292]
+curve = SubResource("Curve2D_1lgvc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="Visuals/SoccerPath" index="0" unique_id=349684148]
+position = Vector2(-19, 110)
+rotates = false
+loop = false
+
+[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="8" unique_id=2008263759]
 visible = false
-modulate = Color(1, 1, 1, 0.42745098)
+modulate = Color(1, 1, 1, 0.7058824)
 texture = ExtResource("21_h4epn")
 centered = false
 
-[node name="Sounds" type="Node" parent="." index="1" unique_id=382892827]
+[node name="Some0120261004115733" type="Sprite2D" parent="Visuals" index="9" unique_id=226945367]
+visible = false
+modulate = Color(1, 1, 1, 0.43137255)
+texture = ExtResource("24_qxpj2")
+centered = false
+
+[node name="SoccerArc" type="Sprite2D" parent="Visuals" index="10" unique_id=1850650044]
+modulate = Color(1, 1, 1, 0.5411765)
+scale = Vector2(0.456, 0.456)
+texture = ExtResource("9_1lgvc")
+centered = false
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=382892827]
 
 [node name="Impact" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=562196414]
 stream = ExtResource("8_h4epn")

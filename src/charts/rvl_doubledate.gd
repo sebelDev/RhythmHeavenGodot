@@ -21,6 +21,34 @@ func run() -> void:
 	
 	print("Go!")
 	
+	await rest_b(1)
+	engine.c_soccerball(current_tick)
+	await rest_b(2)
+	engine.c_basketball(current_tick)
+	await rest_b(1)
+	engine.c_basketball(current_tick)
+	await rest_b(1)
+	engine.c_football(current_tick)
+	await rest_b(2)
+	engine.c_football(current_tick)
+	await rest(72)
+	engine.c_football(current_tick)
+	await rest(72)
+	engine.c_football(current_tick)
+	await rest_b(2)
+	engine.c_football(current_tick)
+	engine.c_basketball(current_tick)
+	await rest(72)
+	engine.c_basketball(current_tick)
+	await rest(72)
+	engine.c_basketball(current_tick)
+	await rest(72)
+	engine.c_football(current_tick)
+	engine.c_soccerball(current_tick)
+	
+	if true:
+		return
+	
 	#region Intro
 	await rest_b(1)
 	engine.c_soccerball(current_tick)

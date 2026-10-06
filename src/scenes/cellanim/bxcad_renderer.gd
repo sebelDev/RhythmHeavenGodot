@@ -68,7 +68,7 @@ func play_animation(i: int, duration: float) -> void:
 	
 	# Setup the tween
 	var animation_length = animation.get_length() - 2
-	print(animation_length)
+	#print(animation_length)
 	current_animation_tween = create_tween()
 	current_animation_tween.tween_property(self, "frame", animation_length, duration)
 	
