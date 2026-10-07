@@ -1,4 +1,5 @@
 ## The scene that runs a rhythm game.
+## Loads a game, plays its song and runs its chart. And more.
 class_name GameRoot extends Node
 
 ## Emitted when the song is finished
@@ -46,6 +47,7 @@ func start() -> void:
 
 func _process(delta: float) -> void:
 	
+	# Gradually speed up the song if the fast forward action is held. Otherwise, reset the speed
 	if Input.is_action_pressed("fastforward"):
 		song.pitch_scale += 0.1
 		ff_indicator.visible = true

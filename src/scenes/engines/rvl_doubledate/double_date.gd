@@ -29,7 +29,12 @@ var autobop := true
 @onready var boy: BXCADRenderer = $Visuals/Couple/Boy
 @onready var his_crush: BXCADRenderer = $Visuals/Couple/HisCrush
 
+@onready var soccer_ball: InstancePlaceholder = $Visuals/SoccerBall
+
 func response(cue: InputTracker.Cue, result: int) -> void:
+	
+	if cue.get("ball") != null:
+		cue.get("ball").queue_free()
 	
 	if abs(result) > 2:
 		
@@ -43,7 +48,7 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 	
 	print("Kicked!")
 	
-	root.input_tracker.accurate_input.emit(result)
+	root.input_tracker.accurate_input.emit(result, cue.tick)
 	$Sounds/Kick.play()
 	
 	#if cue.metadata.get("type") == "Soccerball" or cue.metadata.get("type") == "Basketball":
@@ -89,9 +94,15 @@ func c_soccerball(tick: int) -> int:
 	
 	print('Spawning soccer ball')
 	
-	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
+	
+	var cue = InputTracker.Cue.new(tick + 96, response, miss, self)
 	cue.metadata = {"type": "Soccerball"}
 	root.input_tracker.cues.append(cue)
+	
+	var ball = soccer_ball.create_instance()
+	ball.metronome = root.metronome
+	ball.tick = tick + 96
+	cue.metadata.set("ball", ball)
 	
 	root.metronome.schedule_callable(tick + 48, $Sounds/Ball0.play)
 	
@@ -104,7 +115,7 @@ func c_basketball(tick: int) -> int:
 	
 	print('Spawning basketball')
 	
-	var cue = InputTracker.Cue.new(tick + 96, response, miss, self, miss)
+	var cue = InputTracker.Cue.new(tick + 96, response, miss, self)
 	cue.metadata = {"type": "Basketball"}
 	root.input_tracker.cues.append(cue)
 	
@@ -119,7 +130,7 @@ func c_football(tick: int) -> int:
 	
 	print('Spawning football')
 	
-	var cue = InputTracker.Cue.new(tick + 144, response, miss, self, miss)
+	var cue = InputTracker.Cue.new(tick + 144, response, miss, self)
 	cue.metadata = {"type": "Football"}
 	root.input_tracker.cues.append(cue)
 	

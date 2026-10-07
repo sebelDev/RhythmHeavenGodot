@@ -26,54 +26,51 @@
 [ext_resource type="AudioStream" uid="uid://6sxn6k34xv15" path="res://assets/audio/sfx/rvl_doubledate/weasels_hit.wav" id="23_gd1q0"]
 [ext_resource type="Texture2D" uid="uid://bkbkdwlecrio5" path="res://assets/sprites/games/rvl_doubledate/SOME01_2026-10-04_11-57-33.png" id="24_qxpj2"]
 
-[sub_resource type="Curve2D" id="Curve2D_1lgvc"]
-_data = {
-"points": PackedVector2Array(-78.03395, -101.99546, 78.03395, 101.99546, -19, 110, 0, 0, 0, 0, 94, 322, -74.85322, 16.963903, 74.85322, -16.963903, 220, 228, 0, 0, 0, 0, 375, 328, -86.36168, -1.7349443, 86.36168, 1.7349443, 509, 247, 0, 0, 0, 0, 638, 326, 0, 0, 0, 0, 757, 270, 0, 0, 0, 0, 845, 336, 0, 0, 0, 0, 1017, 263)
-}
-point_count = 9
-
 [node name="DoubleDate" unique_id=630922295 instance=ExtResource("1_pnsuc")]
 script = ExtResource("2_43cc2")
 screen_size = Vector2(834, 456)
 
 [node name="Sky" parent="." index="0" unique_id=1553359997 instance=ExtResource("17_rcnr3")]
+z_index = -2
 position = Vector2(-80, -268)
 bxcad = ExtResource("7_4r0g6")
 index = 4
 
-[node name="Visuals" type="Node2D" parent="." index="1" unique_id=1044300102]
-
-[node name="Clouds" type="Parallax2D" parent="Visuals" index="0" unique_id=1237122262]
+[node name="Clouds" type="Parallax2D" parent="." index="1" unique_id=1237122262]
+z_index = -1
 repeat_size = Vector2(834, 0)
 autoscroll = Vector2(-4, 0)
 
-[node name="Sprite" parent="Visuals/Clouds" index="0" unique_id=967417778 instance=ExtResource("17_rcnr3")]
+[node name="Sprite" parent="Clouds" index="0" unique_id=967417778 instance=ExtResource("17_rcnr3")]
 modulate = Color(1, 0.7490196, 0.5019608, 1)
 position = Vector2(-104, -281)
 bxcad = ExtResource("7_4r0g6")
 index = 4
 render_mode = 1
 
-[node name="School" parent="Visuals" index="1" unique_id=1222802331 instance=ExtResource("17_rcnr3")]
+[node name="Visuals" type="Node2D" parent="." index="2" unique_id=1044300102]
 modulate = Color(1, 0.7490196, 0.5019608, 1)
+
+[node name="School" parent="Visuals" index="0" unique_id=1222802331 instance=ExtResource("17_rcnr3")]
+z_index = -1
 position = Vector2(-95, -282)
 bxcad = ExtResource("7_4r0g6")
 index = 1
 
-[node name="Field" parent="Visuals" index="2" unique_id=45776838 instance=ExtResource("17_rcnr3")]
-modulate = Color(1, 0.7490196, 0.5019608, 1)
+[node name="Field" parent="Visuals" index="1" unique_id=45776838 instance=ExtResource("17_rcnr3")]
+z_index = -1
 position = Vector2(-95, -283)
 bxcad = ExtResource("7_4r0g6")
 index = 2
 
-[node name="OminousShadow" parent="Visuals" index="3" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
-modulate = Color(1, 0.7490196, 0.5019608, 1)
+[node name="OminousShadow" parent="Visuals" index="2" unique_id=2128206354 instance=ExtResource("17_rcnr3")]
+z_index = -1
 position = Vector2(-98, -285)
 bxcad = ExtResource("7_4r0g6")
-index = 8
+index = 2
+render_mode = 1
 
-[node name="Couple" type="Node2D" parent="Visuals" index="4" unique_id=739746605]
-modulate = Color(1, 0.7490196, 0.5019608, 1)
+[node name="Couple" type="Node2D" parent="Visuals" index="3" unique_id=739746605]
 scale = Vector2(0.815, 0.815)
 
 [node name="Bench" parent="Visuals/Couple" index="0" unique_id=2106268580 instance=ExtResource("17_rcnr3")]
@@ -94,8 +91,11 @@ bxcad = ExtResource("18_833nj")
 index = 5
 render_mode = 1
 
+[node name="SoccerBall" parent="Visuals" index="4" unique_id=1138411627 instance_placeholder="res://src/scenes/engines/rvl_doubledate/soccer_ball.tscn"]
+tick = 0
+
 [node name="Weasels" parent="Visuals" index="5" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
-modulate = Color(1, 0.7490196, 0.5019608, 1)
+z_index = 2
 position = Vector2(182, -34)
 scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
@@ -103,106 +103,98 @@ index = 1
 render_mode = 1
 
 [node name="GrassMask" parent="Visuals" index="6" unique_id=868088385 instance=ExtResource("17_rcnr3")]
-modulate = Color(1, 0.7490196, 0.5019608, 1)
+z_index = 2
 position = Vector2(181.99998, -26.999998)
 scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
 index = 70
 
-[node name="SoccerPath" type="Path2D" parent="Visuals" index="7" unique_id=2135359292]
-curve = SubResource("Curve2D_1lgvc")
-
-[node name="PathFollow2D" type="PathFollow2D" parent="Visuals/SoccerPath" index="0" unique_id=349684148]
-position = Vector2(-19, 110)
-rotates = false
-loop = false
-
-[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="8" unique_id=2008263759]
+[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="7" unique_id=2008263759]
 visible = false
 modulate = Color(1, 1, 1, 0.7058824)
 texture = ExtResource("21_h4epn")
 centered = false
 
-[node name="Some0120261004115733" type="Sprite2D" parent="Visuals" index="9" unique_id=226945367]
+[node name="Some0120261004115733" type="Sprite2D" parent="Visuals" index="8" unique_id=226945367]
 visible = false
 modulate = Color(1, 1, 1, 0.43137255)
 texture = ExtResource("24_qxpj2")
 centered = false
 
-[node name="SoccerArc" type="Sprite2D" parent="Visuals" index="10" unique_id=1850650044]
+[node name="SoccerArc" type="Sprite2D" parent="Visuals" index="9" unique_id=1850650044]
 modulate = Color(1, 1, 1, 0.5411765)
 scale = Vector2(0.456, 0.456)
 texture = ExtResource("9_1lgvc")
 centered = false
 
-[node name="Sounds" type="Node" parent="." index="2" unique_id=382892827]
+[node name="Sounds" type="Node" parent="." index="3" unique_id=382892827]
 
 [node name="Impact" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=562196414]
 stream = ExtResource("8_h4epn")
 volume_db = -4.0
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Ball0" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1974796724]
 stream = ExtResource("5_o0tub")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Basketball0" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=169164398]
 stream = ExtResource("6_rcnr3")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Bounce" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=985701656]
 stream = ExtResource("12_1lgvc")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Birds2" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=475088240]
 stream = ExtResource("7_833nj")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Birds" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=353308452]
 stream = ExtResource("8_4r0g6")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Crack" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1212457298]
 stream = ExtResource("9_h4epn")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1271897455]
 stream = ExtResource("14_h4epn")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Crowd" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1321765926]
 stream = ExtResource("10_b5sii")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Football0" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1799956808]
 stream = ExtResource("11_gd1q0")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Kick" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1858384770]
 stream = ExtResource("12_qxpj2")
 pitch_scale = 1.1
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="FootballImpact" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=40810056]
 stream = ExtResource("12_qxpj2")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="KickFootball" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=865926833]
 stream = ExtResource("13_1lgvc")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Soccerball" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1980933032]
 stream = ExtResource("14_1tote")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="Swing" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1979441566]
 stream = ExtResource("15_bdp0f")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="WeaselsCower" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=149955600]
 stream = ExtResource("16_ew2eo")
-bus = &"SFX"
+bus = &"Game0"
 
 [node name="WeaselsHit" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1713925603]
 stream = ExtResource("23_gd1q0")
-bus = &"SFX"
+bus = &"Game0"

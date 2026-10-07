@@ -31,7 +31,7 @@ func response(cue: InputTracker.Cue, result: int) -> void:
 		
 		print("Alright!")
 		
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 		root.metronome.schedule_callable(cue.tick + 48, $Sounds/Catch.play)
 		
@@ -73,7 +73,7 @@ func throw_disc(current_tick: int, growl := false) -> int:
 	root.metronome.schedule_callable(current_tick + 96, $Sounds/Throw.play)
 	
 	# 7
-	var cue = InputTracker.Cue.new(catch_tick, response, miss, self, miss)
+	var cue = InputTracker.Cue.new(catch_tick, response, miss, self)
 	cue.metadata = {"growl": growl}
 	root.input_tracker.cues.append(cue)
 	

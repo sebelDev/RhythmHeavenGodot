@@ -51,7 +51,7 @@ func spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
 	
 	$Sounds/RingPassing.play()
 	
-	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self, jump_miss)
+	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self)
 	cue.label = "Hoop"
 	root.input_tracker.cues.append(cue)
 	
@@ -74,7 +74,7 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/JumpJust00.play()
 		$Sounds/Voice5.play()
 		
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 	else:
 		

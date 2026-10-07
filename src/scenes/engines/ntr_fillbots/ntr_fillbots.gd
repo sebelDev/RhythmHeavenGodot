@@ -42,7 +42,7 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 		$Sounds/FillLoop.play()
 		ding_if_button_down()
@@ -51,7 +51,7 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 			
 			
 			next_release_tick = cue.tick + 48*3
-			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
+			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, InputTracker.Cue.InputType.RELEASE, ["a"], true)
 			root.input_tracker.cues.append(release)
 			
 			root.metronome.schedule_callable(cue.tick + 48, ding_if_button_down)
@@ -60,7 +60,7 @@ func hold_response(cue: InputTracker.Cue, result: int) -> void:
 		if cue.metadata.get("type") == FILLBOT_TYPE_BIG:
 			
 			next_release_tick = cue.tick + 48*7
-			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, release_missed, InputTracker.Cue.InputType.RELEASE, ["a"], true)
+			var release = InputTracker.Cue.new(next_release_tick, release_response, release_missed, self, InputTracker.Cue.InputType.RELEASE, ["a"], true)
 			root.input_tracker.cues.append(release)
 			
 			for i in 6:
@@ -82,7 +82,7 @@ func release_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 		print("Nice!")
 		$Sounds/Pop.play()
@@ -119,7 +119,7 @@ func spawn_robot(current_tick: int) -> int:
 	
 	hold_tick = current_tick + 240
 	
-	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self, hold_missed)
+	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self)
 	cue.label = "NormalFillbotHold"
 	cue.metadata = {"type": FILLBOT_TYPE_NORMAL}
 	
@@ -139,7 +139,7 @@ func spawn_big_robot(current_tick: int) -> int:
 	
 	hold_tick = current_tick + 240
 	
-	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self, hold_missed)
+	var cue = InputTracker.Cue.new(hold_tick, hold_response, hold_missed, self)
 	cue.label = "BigFillbotHold"
 	cue.metadata = {"type": FILLBOT_TYPE_BIG}
 	

@@ -1,4 +1,7 @@
 ## The scene that contains the game root and pause menu.
+
+## Starts the game after the timer and loads the title after it's over
+
 extends Node
 
 @onready var game_root: GameRoot = $GameRoot

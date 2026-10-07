@@ -13,6 +13,7 @@
 [ext_resource type="AudioStream" uid="uid://drm11cos6cj3k" path="res://assets/audio/bgm/ntr_remix5.mp3" id="9_epmwi"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="10_8x5ib"]
 [ext_resource type="Resource" uid="uid://rqj0vg6261o3" path="res://src/data/games/doubledate.tres" id="13_uxre0"]
+[ext_resource type="Resource" uid="uid://cyi5gw3a5wcv7" path="res://src/data/games/gleeclub.tres" id="14_v5tjr"]
 [ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="15_uxre0"]
 [ext_resource type="Texture2D" uid="uid://c6qwajxvx0ovq" path="res://assets/sprites/menu/Rhythm_Heaven_Logo.svg.webp" id="16_acym7"]
 [ext_resource type="AudioStream" uid="uid://cb7xttodpbb2j" path="res://assets/audio/common/groove/common_send_mes_00.cwv.wav" id="16_v5tjr"]
@@ -38,6 +39,11 @@ chart = ExtResource("7_epmwi")
 features = PackedStringArray("remix")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_v5tjr"]
+script = ExtResource("7_paxtu")
+name = "Sneaky Spirits"
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -55,9 +61,9 @@ text = "this is tibby"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1853880930]
 offset_left = 629.0
-offset_top = 443.0
+offset_top = 430.0
 offset_right = 1341.0
-offset_bottom = 1000.0
+offset_bottom = 1067.0
 theme = ExtResource("2_mu1ci")
 theme_override_constants/separation = 12
 alignment = 1
@@ -91,6 +97,18 @@ layout_mode = 2
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = ExtResource("13_uxre0")
+
+[node name="GleeClub" parent="VBoxContainer" unique_id=1666945404 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("14_v5tjr")
+
+[node name="SneakySpirits" parent="VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_v5tjr")
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0

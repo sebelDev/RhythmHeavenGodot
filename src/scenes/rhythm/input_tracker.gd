@@ -1,13 +1,23 @@
+## A node that keeps track of inputs the player is supposed to make.
+## The purpose of this is to handle the common logic behind most input handling while still giving game engines a good amount of control.
+## For special cases that require more complex conditions (e.g. Packing Pests), this does not need to be used.
+## This node can be properly used by creating a Cue object and adding it to [member cues].
 class_name InputTracker extends Node
 
 ## Emitted when the player does a missed action that should lose a perfect
+## While this object could automatically call it when cues are missed, game engines are instead given full control due to the following special cases:[br]
+## - Lockstep (DS) does not break perfects for slip (barely) inputs[br]
+## - Synchro Wings (Switch) only breaks perfects at the end of the term and not immediately after a miss[br]
+## Uhh that's not a lot but STILL.
 signal perfect_loss
 
-## Emitted by game engines when an accurate input is made
-signal accurate_input(result: int)
+## Emitted by game engines when an accurate input is made. Used for skill star detection
+signal accurate_input(result: int, tick: int)
 
+## Which value to return as a result for inputs that are not met by the timing window
 const GHOST_INPUT = 99
 
+## Which metronome to base ALL TIMING off of.
 @export var metronome: Metronome
 
 ## Ranking code
@@ -17,13 +27,19 @@ var current_criteria: String = "basic"
 ## The amount of unnecessary inputs the player has made. (Currently only increased by Groove games)
 var mash: int = 0
 
-## Timing windows
+## Timing windows. Result will be 0.
 var ace: int = 4
+
+## Slightly to the right/left in the Megamix Timing Display. Result will be ±1
 var just_0: int = 6
+
+## Noticeably to the right/left in the Megamix Timing Display. Result will be ±2
 var just_1: int = 8
+
+## Slip input. Result will be ±3
 var barely: int = 12
 
-## Cues currently in line
+## Cues that are waiting to be processed.
 var cues: Array[Cue]
 
 ## If true, no inputs the user makes will go through.
@@ -39,6 +55,7 @@ class Cue extends RefCounted:
 	## A label for this cue for debugging purposes
 	var label: String = "Cue"
 	
+	## Whether this is a press or release input.
 	var type: InputType
 	
 	## Only applies to release inputs.
@@ -54,10 +71,12 @@ class Cue extends RefCounted:
 	## This should always be true for release inputs.
 	var accept_ghost := false
 	
-	## Which actions are necessary to be inputted
+	## Which actions are necessary to be inputted.
+	## This does not need to use real action names as game engines handle which inputs are sent to this node.
+	## Putting multiple will work like Groove games such as High Five Fever and Crab Snacks where 2 actions of 2 buttons must be done at the same time, instead of 1 action controlled by 2 buttons like Packing Pests.
 	var actions: PackedStringArray = ["a"]
 	
-	## Which action are currently needed to be pressed
+	## Which actions need to be pressed before the input can be met
 	var actions_left: PackedStringArray = ["a"]
 	
 	## The callable to call when this input is responded to. Expected to take the result as an argument.
@@ -80,12 +99,12 @@ class Cue extends RefCounted:
 	## Results logged for multibutton inputs
 	var results: PackedInt32Array = []
 	
-	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, c_fail: Callable, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
+	func _init(t_tick: int, c_response: Callable, c_miss: Callable, e_engine, t_type := Cue.InputType.PRESS, a_actions: PackedStringArray = ["a"], a_accept_ghost := false, l_label := "Cue") -> void:
 		
 		tick = t_tick
 		callback_response = c_response
 		callback_miss = c_miss
-		callback_fail = c_fail
+		#callback_fail = c_fail
 		engine = e_engine
 		
 		type = t_type
@@ -95,6 +114,7 @@ class Cue extends RefCounted:
 		label = l_label
 	
 	
+	## 
 	func get_result(current_tick: int, tracker: InputTracker) -> int:
 		
 		# Positive if late. Negative if early
@@ -137,6 +157,10 @@ func cleanup_cues(current_tick: int) -> void:
 		if current_tick > cue.tick + barely:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
+			continue
+		
+		# Slip multibutton input
+		if current_tick > cue.tick + just_1:
 			
 			print(cue.actions.size(), cue.actions_left.size())
 			if cue.actions.size() > cue.actions_left.size() and cue.actions.size() > 1:
