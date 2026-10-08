@@ -25,17 +25,17 @@ func run() -> void:
 	#region start
 	await rest_b(5)
 	
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	await rest_b(3)
 	
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	await rest(72)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest(72)
 	engine.bubbles = [true, true, false, false]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
 	
 	await rest_b(1)
@@ -47,7 +47,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick)
+	engine.c_spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
@@ -60,7 +60,7 @@ func run() -> void:
 	
 	await rest_b(1)
 	engine.bubbles = [true, true, false, false]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(6)
 	
 	# Change to disc dog
@@ -72,7 +72,7 @@ func run() -> void:
 	
 	engine.countdown(current_tick)
 	await rest_until(
-		engine.throw_disc(current_tick)
+		engine.c_throw_disc(current_tick)
 	)
 	
 	await rest_b(3)
@@ -87,10 +87,10 @@ func run() -> void:
 	
 	await rest_b(1)
 	engine.bubbles = [true, true, false, false]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(2)
 	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(5)
 	
 	# Change to fillbots
@@ -100,11 +100,11 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick)
+	engine.c_spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
-	engine.spawn_robot(current_tick)
+	engine.c_spawn_robot(current_tick)
 	
 	await rest_b(10)
 	
@@ -120,7 +120,7 @@ func run() -> void:
 	
 	engine.countdown(current_tick)
 	await rest_until(
-		engine.throw_disc(current_tick)
+		engine.c_throw_disc(current_tick)
 	)
 	
 	await rest_b(2)
@@ -133,28 +133,28 @@ func run() -> void:
 	root.main_viewport_container.resize_to_engine(engine)
 	
 	engine.bubbles = [false, true, false, true]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	engine.bubbles = [false, false, false, false]
 	await rest_b(5)
 	engine.bubbles = [false, true, false, true]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
 	engine.bubbles = [false, false, false, false]
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(5)
 	
 	#endregion
@@ -167,16 +167,16 @@ func run() -> void:
 	root.main_viewport_container.resize_to_engine(engine)
 	
 	await rest_until(
-		engine.throw_disc(current_tick)
+		engine.c_throw_disc(current_tick)
 	)
 	
 	await rest_b(2)
 	
-	engine.throw_disc(current_tick)
+	engine.c_throw_disc(current_tick)
 	await rest(224)
 	
 	await rest_until(
-		engine.throw_disc(current_tick)
+		engine.c_throw_disc(current_tick)
 	)
 	
 	await rest(256)
@@ -190,9 +190,9 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
 	
 	# Change to fillbots
@@ -202,7 +202,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick)
+	engine.c_spawn_robot(current_tick)
 	
 	await rest_b(11)
 	
@@ -213,9 +213,9 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
 	
 	# Change to disc dog
@@ -227,7 +227,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(disc_dog)
 	root.main_viewport_container.resize_to_engine(disc_dog)
 	
-	disc_dog.throw_disc(current_tick)
+	disc_dog.c_throw_disc(current_tick)
 	await rest_b(3)
 	
 	disc_dog.visible = false
@@ -236,7 +236,7 @@ func run() -> void:
 	engine.visible = true
 	engine.controller.enabled = true
 	
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	await rest_b(3)
 	
@@ -257,11 +257,11 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
-	engine.spawn_robot(current_tick)
+	engine.c_spawn_robot(current_tick)
 	
 	await rest_b(2)
 	
-	disc_dog.throw_disc(current_tick, true)
+	disc_dog.c_throw_disc(current_tick, true)
 	
 	await rest_b(7)
 	
@@ -271,6 +271,6 @@ func run() -> void:
 	disc_dog.controller.enabled = true
 	
 	await rest_b(3)
-	await rest_until(disc_dog.throw_disc(current_tick))
+	await rest_until(disc_dog.c_throw_disc(current_tick))
 	
-	disc_dog.throw_disc(current_tick)
+	disc_dog.c_throw_disc(current_tick)

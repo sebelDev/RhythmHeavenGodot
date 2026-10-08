@@ -1,7 +1,43 @@
 [gd_scene format=3 uid="uid://db361qya8tdi4"]
 
 [ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_fwaeg"]
+[ext_resource type="AudioStream" uid="uid://bhohul6nhyk4w" path="res://assets/audio/sfx/ntr_gleeclub/close.wav" id="2_7568u"]
+[ext_resource type="AudioStream" uid="uid://bmp8nidh7nsw5" path="res://assets/audio/sfx/ntr_gleeclub/togethernow.wav" id="3_e6q0u"]
+[ext_resource type="AudioStream" uid="uid://eudr626m812t" path="res://assets/audio/sfx/ntr_gleeclub/voice.wav" id="4_qaeuc"]
+[ext_resource type="AudioStream" uid="uid://blnu8kchmj43s" path="res://assets/audio/sfx/ntr_gleeclub/wail.wav" id="5_uxaex"]
 
 [node name="GleeClub" unique_id=630922295 instance=ExtResource("1_fwaeg")]
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=1323508529]
+
+[node name="Close0" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=2024559165]
+stream = ExtResource("2_7568u")
+bus = &"Game0"
+
+[node name="Close1" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=160731237]
+stream = ExtResource("2_7568u")
+bus = &"Game0"
+
+[node name="Close2" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=641983911]
+stream = ExtResource("2_7568u")
+bus = &"Game0"
+
+[node name="TogetherNow" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1383054678]
+stream = ExtResource("3_e6q0u")
+bus = &"Game0"
+
+[node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=618875793]
+stream = ExtResource("4_qaeuc")
+bus = &"Game0"
+
+[node name="Voice1" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=988335824]
+stream = ExtResource("4_qaeuc")
+bus = &"Game0"
+
+[node name="Voice2" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1503501531]
+stream = ExtResource("4_qaeuc")
+bus = &"Game0"
+
+[node name="Wail" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1098779874]
+stream = ExtResource("5_uxaex")
+bus = &"Game0"

@@ -39,7 +39,7 @@ func rest(duration: int) -> void:
 	await rest_until(complete_tick)
 
 
-## This function is for if you don't know your 48 times tables.
+## Asynchronous function. This function is for if you don't know your 48 times tables. I don't
 func rest_b(beats: int) -> void:
 	
 	var complete_tick: int = current_tick + (beats * 48)

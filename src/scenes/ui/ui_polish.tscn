@@ -10,12 +10,15 @@ script = ExtResource("1_ggdtf")
 
 [node name="MenuCursor" type="AudioStreamPlayer" parent="." unique_id=68815994]
 stream = ExtResource("2_xcgjv")
+max_polyphony = 10
 
 [node name="MenuCursorError" type="AudioStreamPlayer" parent="." unique_id=1818937104]
 stream = ExtResource("3_oi48s")
+max_polyphony = 10
 
 [node name="MenuCursorHyouji" type="AudioStreamPlayer" parent="." unique_id=767110277]
 stream = ExtResource("4_7olef")
+max_polyphony = 10
 
 [node name="Debounce" type="Timer" parent="." unique_id=1308896992]
 wait_time = 0.2

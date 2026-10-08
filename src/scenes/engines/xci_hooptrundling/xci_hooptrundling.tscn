@@ -21,6 +21,7 @@
 
 [node name="HoopTrundling" unique_id=138980457 instance=ExtResource("1_q1skj")]
 script = ExtResource("2_ip57n")
+metadata/supports_swing = true
 
 [node name="Reference2" type="Sprite2D" parent="." index="0" unique_id=904792241]
 texture = ExtResource("19_b1sgt")

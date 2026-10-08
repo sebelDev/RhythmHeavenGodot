@@ -109,7 +109,7 @@ func release_missed(cue: InputTracker.Cue) -> void:
 
 
 ## The first build sound plays one beat after this is called. Type 4. Returns the tick it should be released
-func spawn_robot(current_tick: int) -> int:
+func c_spawn_robot(current_tick: int) -> int:
 
 	print("Spawning robot")
 	
@@ -129,7 +129,7 @@ func spawn_robot(current_tick: int) -> int:
 
 
 ## The first build sound plays one beat after this is called. Type 4
-func spawn_big_robot(current_tick: int) -> int:
+func c_spawn_big_robot(current_tick: int) -> int:
 
 	print("Spawning robot")
 	
@@ -151,7 +151,7 @@ func spawn_big_robot(current_tick: int) -> int:
 func engine_handle_inputs() -> void:
 	
 	# Hold
-	if controller.is_action_pressed("a") and not filler_down:
+	if controller.is_touchscreen_down() and not filler_down:
 		
 		filler_down = true
 		$Sounds/Lower.play()
@@ -163,7 +163,7 @@ func engine_handle_inputs() -> void:
 			root.input_tracker.perfect_loss.emit()
 			
 	# Release
-	elif filler_down and not controller.is_action_pressed("a"):
+	elif filler_down and not controller.is_touchscreen_down():
 		
 		filler_down = false
 		$Sounds/Hiss.play()
@@ -171,7 +171,7 @@ func engine_handle_inputs() -> void:
 		if $Sounds/FillLoop.playing:
 			$Sounds/FillLoop.stop()
 		
-		var responses = root.input_tracker.process_button("a", self, InputTracker.Cue.InputType.RELEASE)
+		root.input_tracker.process_button("a", self, InputTracker.Cue.InputType.RELEASE)
 
 
 func engine_process() -> void:

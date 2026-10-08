@@ -59,7 +59,7 @@ func miss(cue: InputTracker.Cue) -> void:
 
 
 ## Throws a disc. Returns the tick the player should input for convenience
-func throw_disc(current_tick: int, growl := false) -> int:
+func c_throw_disc(current_tick: int, growl := false) -> int:
 	
 	var catch_tick = current_tick + 48 * 8
 	

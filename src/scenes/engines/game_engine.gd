@@ -1,15 +1,17 @@
-## Base class for all game engines.
+## Base class for all game engines. Game engines handle cues, visuals and sound effects for one particular game.[br]
+## All cue functions should start with [code]c_[/code].
 class_name GameEngine extends CanvasLayer
 
+## What size the viewport containing this game engine should be set to
 @export var screen_size: Vector2 = Vector2(1920, 1080)
 
-@export var can_handle_inputs := true
 
 var root: GameRoot
 
+## Node that detects inputs
 @onready var controller: Controller = $Controller
 
-
+## Changes the [member AudioStreamPlayer.bus] property of all [AudioStreamPlayer] descendants of [param node]
 func change_sound_bus(node: Node, bus: StringName) -> void:
 	
 	if node is AudioStreamPlayer:

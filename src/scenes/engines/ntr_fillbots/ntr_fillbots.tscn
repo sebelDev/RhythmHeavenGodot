@@ -16,6 +16,7 @@
 [node name="Fillbots" unique_id=138980457 instance=ExtResource("1_rs3o1")]
 script = ExtResource("2_3o8h4")
 screen_size = Vector2(192, 256)
+metadata/supports_swing = true
 
 [node name="Sounds" type="Node" parent="." index="0" unique_id=1135342529]
 
@@ -74,6 +75,7 @@ max_polyphony = 10
 bus = &"Game0"
 
 [node name="Visuals" type="Node2D" parent="." index="1" unique_id=712957068]
+texture_filter = 1
 
 [node name="Example" type="Sprite2D" parent="Visuals" index="0" unique_id=161965918]
 position = Vector2(96, 128)

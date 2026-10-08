@@ -7,5 +7,6 @@
 follow_viewport_enabled = true
 script = ExtResource("1_44bfb")
 metadata/supports_swing = false
+metadata/supports_touchscreen = false
 
 [node name="Controller" parent="." unique_id=493332985 instance=ExtResource("2_vhvql")]

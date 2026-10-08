@@ -150,6 +150,7 @@ func cleanup_cues(current_tick: int) -> void:
 		
 		# Met
 		if cue.type == Cue.InputType.RELEASE and cue.auto_release and current_tick >= cue.tick:
+			print("YESSS!!")
 			cue.callback_response.call(cue, 0)
 			cues.erase(cue)
 			return
@@ -157,22 +158,23 @@ func cleanup_cues(current_tick: int) -> void:
 		if current_tick > cue.tick + barely:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
+			
+			if cue.callback_miss != null:
+				cue.callback_miss.call(cue)
+				continue
+			
 			continue
 		
 		# Slip multibutton input
 		if current_tick > cue.tick + just_1:
 			
-			print(cue.actions.size(), cue.actions_left.size())
 			if cue.actions.size() > cue.actions_left.size() and cue.actions.size() > 1:
 				
+				print(cue.actions.size(), cue.actions_left.size())
 				print("Multibutton input %s failed" % cue.label)
 				if cue.callback_fail != null:
 					cue.callback_fail.call(cue)
 					continue
-			
-			if cue.callback_miss != null:
-				cue.callback_miss.call(cue)
-				continue
 			
 			continue
 

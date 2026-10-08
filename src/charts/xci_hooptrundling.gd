@@ -27,38 +27,38 @@ func run() -> void:
 	
 	#region Nintendo direct part
 	print("Nintendo Direct")
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(8)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(8)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(7)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	#endregion
 	
 	await rest_b(5)
 	
 	#region Remix 20 part
 	print("Remix 20")
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(7)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(5)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(7)
 	
 	print('Line break')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(5)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	#endregion
 	
 	#region Rhythm change
@@ -67,42 +67,42 @@ func run() -> void:
 	
 	await rest_b(3)
 	print('Rhythm change')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(3)
 	await rest(24)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(2)
 	await rest(24)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	# Main part of rhythm change
 	await rest_b(3)
 	await rest(24)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	# Onbeat part
 	await rest_b(4)
 	await rest(24)
 	print('Onbeat hoop! Uh oh!')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	await rest_b(3)
 	await rest(24)
 	print('Offbeat again!')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	await rest_b(4)
 	await rest(24)
 	print('Onbeat hoop again!')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	#endregion
 	
@@ -110,37 +110,37 @@ func run() -> void:
 	await rest_b(3)
 	await rest(24)
 	print("Rhythm change repeat")
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	
 	# Onbeat part
 	await rest_b(4)
 	await rest(24)
 	print('Onbeat hoop! Uh oh!')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(7)
 	
 	#region Skill star
 	root.input_tracker.current_criteria = "hide"
 	print('This is where the skill star would be in my opinion')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	#endregion
 	
 	await rest_b(8)
 	
 	root.input_tracker.current_criteria = "basic"
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(5)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(7)
 	
 	print('line break')
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(9)
-	engine.spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)

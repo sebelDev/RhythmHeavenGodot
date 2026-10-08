@@ -1,5 +1,8 @@
+## A node that calculates beats, ticks and all timing related stuff. Uses an [AudioStreamPlayer] node as a timing source.[br]
+## This can also be used to schedule certain [Callable]s to be called on certain beats
 class_name Metronome extends Node
 
+## Emitted every beat
 signal beat_passed
 
 @export var song: AudioStreamPlayer
@@ -18,7 +21,9 @@ var schedule: Dictionary[int, Array] = {}
 var playback_position_delta: float
 
 var last_playback_position: float
+
 var playback_position: float
+
 ## Predicted
 var next_playback_position: float
 
@@ -33,7 +38,7 @@ func get_bpm() -> float:
 	return wavmark.get_last_tempo_change(beat).bpm
 
 
-## Applies swing to a tick
+## Applies swing to a tick. Lossy due to the nature of integers.
 func get_tick_swung(tick: int) -> int:
 	
 	var base_tick_beat = floor(tick / 48) * 48
@@ -41,15 +46,10 @@ func get_tick_swung(tick: int) -> int:
 	var offness = tick - base_tick_beat
 	var swung_offness = offness
 	
+	# let swing = 32
 	# 0 swung = 0
 	# 24 swung = 32
 	# 48 swung = 48
-	#if swung_offness <= swing:
-	#	swung_offness *= swing / 24
-	#else:
-	#	swung_offness -= swing
-	#	swung_offness *= swing / 24
-	#	swung_offness += 24
 	
 	if swung_offness < 24:
 		swung_offness *= swing / 24
@@ -61,6 +61,32 @@ func get_tick_swung(tick: int) -> int:
 	#print(offness, " -> ", swung_offness)
 	
 	return base_tick_beat + swung_offness
+
+
+## Removes swing from a tick. Lossy due to the nature of integers.
+## IDK HOW TO DO THIS PROPERLY DON'T USE IT YET
+func get_tick_unswung() -> int:
+	
+	var base_tick_beat = floor(tick / 48) * 48
+	
+	var swung_offness = tick - base_tick_beat
+	var offness = swung_offness
+	
+	# let swing = 32
+	# 0 = 0 swung
+	# 32 = 24 swung
+	# 48 = 48 swung
+	
+	if swung_offness < swing:
+		offness /= swing / 24
+	elif swung_offness == swing:
+		offness = 24
+	elif swung_offness > swing:
+		offness = swing + (offness - 24) / 24 * (48 - swing)
+	
+	#print(offness, " -> ", swung_offness)
+	
+	return base_tick_beat + offness
 
 
 ## seconds per beat

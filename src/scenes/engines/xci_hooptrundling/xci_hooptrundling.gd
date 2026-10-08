@@ -21,14 +21,14 @@ TODO:
 	- [x] Accurate input signals
 '''
 
-## Which trundlorbs (excluding the player's) are currently bubbles and won't make sound. 
+## Which trundlorbs (excluding the player's) are currently bubbles and won't make sound.[br]
 ## A value of [code]false[/code] indicates no bubble, a value of [code]true[/code] indicates bubble
 var bubbles = [false, false, false, false]
 
-## The next tick the player is allowed to jump
-var next_jump := 0
+## Cooldown. The next tick the player is allowed to jump
+var next_jump: int = 0
 
-## Plays the vocal sound for one trundlorb.
+## Plays the vocal sound for one trundlorb. Ignored if that trundlorb is a bubble[br]
 ## [param i] starts at [code]0[/code].
 func play_vocal(i: int) -> void:
 	
@@ -39,22 +39,21 @@ func play_vocal(i: int) -> void:
 	get_node("Sounds/Voice" + str(i)).play()
 
 
-## Plays the animation for a trundlorb turning in or out of bubbledness.
+## Plays the animation for a trundlorb turning in or out of bubbledness.[br]
+## (It would but visuals haven't been made yet sooo)
 func set_bubble(i: int, bubble: bool) -> void:
 	
 	bubbles.set(i, bubble)
 
 
-## [b]CUE FUNCTION FOR CHARTING[/b] [br]
-## Spawns a hoop. The input is 3 beats after [param tick]. Pa pi pu pe po!
-func spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
+## Spawns a hoop. Pa pi pu pe po![br]
+## The hoop passing sound is played as soon as this is called, the "Pa" sound is one beat after [param tick], and the input is 3 beats after.[br]
+## [param bubble_state] should be a value valid for [member bubbles]. However, a value of [code]null[/code] indicates the bubble state won't be changed.
+func c_spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
 	
 	$Sounds/RingPassing.play()
 	
-	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self)
-	cue.label = "Hoop"
-	root.input_tracker.cues.append(cue)
-	
+	# Schedule the sounds to be played
 	for i in 4:
 		var t = root.metronome.get_tick_swung(tick+48 + i*24)
 		root.metronome.schedule_callable(t, play_vocal.bind(i))
@@ -62,6 +61,11 @@ func spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
 		var bubble = bubble_state.get(i)
 		if bubble != null:
 			root.metronome.schedule_callable(t, set_bubble.bind(i, bubble))
+	
+	# Create the input
+	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick+48*3), jump_response, jump_miss, self)
+	cue.label = "Hoop"
+	root.input_tracker.cues.append(cue)
 
 
 ## What happens when the player meets the timing window of a hoop input
@@ -86,6 +90,7 @@ func jump_response(cue: InputTracker.Cue, result: int) -> void:
 		root.input_tracker.perfect_loss.emit()
 
 
+## When the hoop is missed
 func jump_miss(cue: InputTracker.Cue) -> void:
 	
 	$Sounds/Miss.play()
