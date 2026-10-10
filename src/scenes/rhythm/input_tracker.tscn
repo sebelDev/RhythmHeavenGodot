@@ -1,6 +1,14 @@
 [gd_scene format=3 uid="uid://u186vogeso0n"]
 
 [ext_resource type="Script" uid="uid://dparnfuns1w2j" path="res://src/scenes/rhythm/input_tracker.gd" id="1_vveb6"]
+[ext_resource type="AudioStream" uid="uid://dfimxksnivjn7" path="res://assets/audio/common/skillstar.wav" id="2_c8ckn"]
 
 [node name="InputTracker" type="Node" unique_id=295016125]
 script = ExtResource("1_vveb6")
+
+[node name="SkillStar" type="AudioStreamPlayer" parent="." unique_id=1972578363]
+stream = ExtResource("2_c8ckn")
+bus = &"SFX"
+
+[connection signal="accurate_input" from="." to="." method="_on_accurate_input"]
+[connection signal="perfect_loss" from="." to="." method="_on_perfect_loss"]

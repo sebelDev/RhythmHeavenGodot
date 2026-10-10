@@ -190,6 +190,7 @@ func run() -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
+	root.input_tracker.set_skill_star(current_tick, 144)
 	engine.c_spawn_hoop(current_tick)
 	await rest_b(4)
 	engine.c_spawn_hoop(current_tick)

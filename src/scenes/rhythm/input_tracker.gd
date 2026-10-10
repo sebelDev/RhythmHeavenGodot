@@ -4,7 +4,8 @@
 ## This node can be properly used by creating a Cue object and adding it to [member cues].
 class_name InputTracker extends Node
 
-## Emitted when the player does a missed action that should lose a perfect
+## Emitted when the player does a missed action that should lose a perfect.[br]
+## If the skill star is on a following input, it will be cancelled when this is emitted.[br]
 ## While this object could automatically call it when cues are missed, game engines are instead given full control due to the following special cases:[br]
 ## - Lockstep (DS) does not break perfects for slip (barely) inputs[br]
 ## - Synchro Wings (Switch) only breaks perfects at the end of the term and not immediately after a miss[br]
@@ -46,6 +47,15 @@ var cues: Array[Cue]
 ## Useful for remixes when transitioning from a Keep the Beat game without a stop cue.
 ## Also sometimes engines may want control over this for cooldowns and stuff
 var inputs_disabled := false
+
+## Which tick the skill star started
+var skillstar_start: int = -1
+
+## ## Which tick the skill star will be collected
+var skillstar_end: int = -1
+
+var is_skillstar_collected := false
+var is_collecting_skillstar := false
 
 ## Represents a future input that is supposd to be made
 class Cue extends RefCounted:
@@ -159,6 +169,8 @@ func cleanup_cues(current_tick: int) -> void:
 			print("Missed %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			
+			cancel_skill_star()
+			
 			if cue.callback_miss != null:
 				cue.callback_miss.call(cue)
 				continue
@@ -231,6 +243,26 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 	return responses
 
 
+## Sets up the skill star to be collected
+func set_skill_star(current_tick: int, at: int) -> void:
+	
+	print("🌟")
+	is_collecting_skillstar = true
+	skillstar_start = current_tick
+	skillstar_end = current_tick + at
+
+
+func cancel_skill_star() -> void:
+	
+	if not is_collecting_skillstar:
+		return
+	
+	print("Skill star failed.")
+	skillstar_start = -1
+	skillstar_end = -1
+	is_collecting_skillstar = false
+
+
 func _process(_delta: float) -> void:
 	
 	if metronome == null:
@@ -240,3 +272,27 @@ func _process(_delta: float) -> void:
 	
 	if inputs_disabled:
 		return
+
+
+func _on_accurate_input(result: int, tick: int) -> void:
+	
+	# Only collect skill star if the input was an ace
+	if skillstar_end == tick and is_collecting_skillstar:
+		
+		print('Input was on the skilful one')
+		
+		if result == 0:
+			$SkillStar.play()
+			is_skillstar_collected = true
+			print("⭐ Skill star")
+		else:
+			# Do not cancel the skill star here because there may be 2 inputs on one tick and the other one can skill be aced.
+			# Otherwise if one input is early, the second one which would be an ace won't collect the skill star since it was already cancelled
+			# E.g. Catchy Tune
+			print("Input was not aced")
+
+
+func _on_perfect_loss() -> void:
+	
+	if metronome.tick >= skillstar_start and metronome.tick <= skillstar_end + barely:
+		cancel_skill_star()
