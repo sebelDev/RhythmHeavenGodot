@@ -26,4 +26,5 @@ description = "Time for a jog! Keep the beat and jump through hoops. The key? Li
 id = "xci_hooptrundling"
 wavmark = SubResource("Resource_icleg")
 chart = ExtResource("1_eehms")
+seconds_before_start = 0.01
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

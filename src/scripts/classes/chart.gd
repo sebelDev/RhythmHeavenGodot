@@ -5,16 +5,16 @@ var root: GameRoot
 
 var tree: SceneTree
 
-## The current tick of execution. Tracked manually to avoid desyncs
+## The current tick of execution.[br]Tracked manually to avoid desyncs
 var current_tick: int = 0
 
-## What BPM to run thesong at
-var bpm: float
-
+## Value to be set and stored before running.
 var preloads: Variant
 
-## The first engine that was loaded. Meant to be set when [method get_first_engine] is called
-var first_engine: GameEngine
+## The filepath to the scene of the first engine that should appear in this chart.[br]
+## The engine will be loaded before the chart runs. It will also automatically be parented to the [GameRoot]'s main [SubViewportContainer].[br]
+## Do not change if an engine is not to be loaded.
+var first_engine: String = ""
 
 func _init(r_root) -> void:
 	
@@ -46,15 +46,14 @@ func rest_b(beats: int) -> void:
 	await rest_until(complete_tick)
 
 
-## A.
-@abstract func setup()
+## Code to be executed before [method run] is called. Typically used to set [member preloads]
+func setup():
+	
+	pass
 
 
-@abstract func get_first_engine() -> GameEngine
-
-
-## A
-@abstract func run() -> void
+## The chart.
+@abstract func run(engine: GameEngine = null) -> void
 
 
 func get_result() -> GameResult:

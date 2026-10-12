@@ -49,7 +49,7 @@ func set_bubble(i: int, bubble: bool) -> void:
 ## Spawns a hoop. Pa pi pu pe po![br]
 ## The hoop passing sound is played as soon as this is called, the "Pa" sound is one beat after [param tick], and the input is 3 beats after.[br]
 ## [param bubble_state] should be a value valid for [member bubbles]. However, a value of [code]null[/code] indicates the bubble state won't be changed.
-func c_spawn_hoop(tick: int, bubble_state: Array[bool] = []) -> void:
+func c_spawn_hoop(tick: int, bubble_state: Array = []) -> void:
 	
 	$Sounds/RingPassing.play()
 	

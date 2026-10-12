@@ -1,5 +1,10 @@
 extends Chart
 
+func _init(r_root) -> void:
+	
+	super(r_root)
+	first_engine = "res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.tscn"
+
 
 func setup() -> void:
 	
@@ -10,17 +15,7 @@ func setup() -> void:
 	}
 
 
-func get_first_engine() -> GameEngine:
-	
-	return preloads.get("hooptrundling").instantiate()
-
-
-func run() -> void:
-	
-	var engine = get_first_engine() as XciHoopTrundling
-	engine.root = root
-	root.main_viewport_container.viewport.add_child(engine)
-	root.main_viewport_container.resize_to_engine(engine)
+func run(engine: GameEngine = null) -> void:
 	
 	#region start
 	await rest_b(5)

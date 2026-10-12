@@ -1,22 +1,12 @@
 extends Chart
 
-func get_first_engine() -> GameEngine:
+func _init(r_root) -> void:
 	
-	var engine = preloads.instantiate()
-	return engine
+	super(r_root)
+	first_engine = "res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.tscn"
 
 
-func setup() -> void:
-	
-	preloads = load("res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.tscn")
-
-
-func run() -> void:
-	
-	var engine = get_first_engine() as XciHoopTrundling
-	engine.root = root
-	root.main_viewport_container.viewport.add_child(engine)
-	root.main_viewport_container.resize_to_engine(engine)
+func run(engine: GameEngine = null) -> void:
 	
 	root.input_tracker.current_criteria = "basic"
 	

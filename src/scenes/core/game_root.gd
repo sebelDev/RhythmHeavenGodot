@@ -20,29 +20,58 @@ signal complete
 
 @onready var main_viewport_container: SubViewportContainer = $MainViewportContainer
 
+var chart: Chart
+var first_engine: GameEngine
 
 func _ready() -> void:
 	
 	$Debug.visible = OS.has_feature("debug") and $Debug.visible
 
 
-func start() -> void:
+## Loads the first [GameEngine] from the [GameMetadata]'s [Chart] and sets [member features]. Also disables inputs[br][br]
+## Called immediately after loading, but before [method start].[br]
+func setup() -> void:
 	
-	song.stream = game_meta.wavmark.song
-	metronome.wavmark = game_meta.wavmark
+	print_rich("[br][b]-- Setting up %s (%s) --[/b]" % [game_meta.name, game_meta.id])
 	
 	for f in game_meta.features:
 		features[f] = true
-	
 	$Debug.text = "Features: " + str(game_meta.features)
 	
+	chart = game_meta.chart.new(self)
+	
+	# Stop if no engine was set
+	if chart.first_engine.is_empty():
+		return
+	
+	# The load function is expected to return a PackedScene
+	first_engine = load(chart.first_engine).instantiate()
+	first_engine.root = self
+	main_viewport_container.viewport.add_child(first_engine)
+	main_viewport_container.resize_to_engine(first_engine)
+	
+	if game_meta.disable_input_on_load:
+		first_engine.controller.enabled = false
+
+
+## Plays the song and runs the chart. Also enables inputs[br][br]
+## Called a few seconds after loading and after [method setup] was called.[br]
+## If [method setup] was not previously called, this will not work properly.[br]
+func start() -> void:
+	
+	print("Starting song and chart!")
+	
+	if first_engine != null:
+		first_engine.controller.enabled = true
+	
+	song.stream = game_meta.wavmark.song
+	metronome.wavmark = game_meta.wavmark
 	metronome.process_mode = Node.PROCESS_MODE_INHERIT
 	
-	var chart: Chart = game_meta.chart.new(self)
 	chart.setup()
-	
 	song.play()
-	await chart.run()
+	
+	await chart.run(first_engine)
 
 
 func _process(delta: float) -> void:

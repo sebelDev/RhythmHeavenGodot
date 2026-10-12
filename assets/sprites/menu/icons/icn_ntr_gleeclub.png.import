@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://do1qf4k231u6n"
-path="res://.godot/imported/icn_ntr_gleeclub.webp-63e0d45174c7d7532688926d9e072575.ctex"
+uid="uid://yumxrm7cdvyf"
+path="res://.godot/imported/icn_ntr_gleeclub.png-a8bb9b0696329ca109face51c204df7f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/sprites/menu/icons/icn_ntr_gleeclub.webp"
-dest_files=["res://.godot/imported/icn_ntr_gleeclub.webp-63e0d45174c7d7532688926d9e072575.ctex"]
+source_file="res://assets/sprites/menu/icons/icn_ntr_gleeclub.png"
+dest_files=["res://.godot/imported/icn_ntr_gleeclub.png-a8bb9b0696329ca109face51c204df7f.ctex"]
 
 [params]
 

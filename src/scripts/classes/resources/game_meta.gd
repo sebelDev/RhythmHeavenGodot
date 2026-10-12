@@ -14,12 +14,22 @@ class_name GameMetadata extends Resource
 @export var has_skill_star := false
 
 @export_group("Loading")
+
+## Which practice script to use
+## TODO: Implement proper practice sequences
 @export var practice: Script
 
 ## Indicates tempo changes and song
 @export var wavmark: WAVMark
 
+## Which [Chart] script to use.
 @export var chart: Script
+
+## If true, the first game engine that is loaded before starting will not allow inputs.
+@export var disable_input_on_load := true
+
+## How many seconds before the game starts.
+@export var seconds_before_start: float = 0.5
 
 ## What features will be enabled for this game. Refer to [class GameRoot].
 @export var features: PackedStringArray
