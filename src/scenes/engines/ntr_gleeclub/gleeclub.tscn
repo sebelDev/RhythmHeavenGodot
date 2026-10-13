@@ -8,12 +8,13 @@
 [ext_resource type="AudioStream" uid="uid://bemg20h6wal10" path="res://assets/audio/sfx/ntr_gleeclub/conductor2.ogg" id="5_e6q0u"]
 [ext_resource type="AudioStream" uid="uid://ftynywyw3osc" path="res://assets/audio/sfx/ntr_gleeclub/conductor3.ogg" id="6_e6q0u"]
 [ext_resource type="AudioStream" uid="uid://d4k5g7k0nh6ba" path="res://assets/audio/sfx/ntr_gleeclub/conductor4.ogg" id="7_qaeuc"]
-[ext_resource type="AudioStream" uid="uid://cxp1iax50tn53" path="res://assets/audio/sfx/ntr_gleeclub/singLoop.ogg" id="8_uxaex"]
+[ext_resource type="AudioStream" uid="uid://dkj3y3ql1kenp" path="res://assets/audio/sfx/ntr_gleeclub/sing.wav" id="9_eele6"]
 [ext_resource type="AudioStream" uid="uid://bdcaswja4ttdg" path="res://assets/audio/sfx/ntr_gleeclub/wail.ogg" id="9_ks36d"]
 [ext_resource type="AudioStream" uid="uid://bs3o5jfkemnlj" path="res://assets/audio/sfx/ntr_gleeclub/wailStart.ogg" id="10_v65oj"]
 
 [node name="GleeClub" unique_id=630922295 instance=ExtResource("1_fwaeg")]
 script = ExtResource("2_eele6")
+screen_size = Vector2(192, 256)
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=1323508529]
 
@@ -42,15 +43,15 @@ stream = ExtResource("7_qaeuc")
 bus = &"Game0"
 
 [node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=618875793]
-stream = ExtResource("8_uxaex")
+stream = ExtResource("9_eele6")
 bus = &"Game0"
 
 [node name="Voice1" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=988335824]
-stream = ExtResource("8_uxaex")
+stream = ExtResource("9_eele6")
 bus = &"Game0"
 
 [node name="Voice2" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1503501531]
-stream = ExtResource("8_uxaex")
+stream = ExtResource("9_eele6")
 bus = &"Game0"
 
 [node name="Wail0" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1098779874]
@@ -75,3 +76,11 @@ bus = &"Game0"
 [node name="WailStart2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1826357711]
 stream = ExtResource("10_v65oj")
 bus = &"Game0"
+
+[node name="Label" type="Label" parent="." index="2" unique_id=922646761]
+offset_left = 20.0
+offset_top = 46.0
+offset_right = 908.0
+offset_bottom = 414.0
+theme_override_font_sizes/font_size = 38
+text = "GLEE CLUB"

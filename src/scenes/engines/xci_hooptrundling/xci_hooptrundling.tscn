@@ -51,6 +51,7 @@ bus = &"Game0"
 
 [node name="RingPassing" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1553564442]
 stream = ExtResource("9_5qp8w")
+max_polyphony = 10
 bus = &"Game0"
 
 [node name="TouchVoice" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=401700185]

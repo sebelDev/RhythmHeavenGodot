@@ -89,7 +89,7 @@ class Cue extends RefCounted:
 	## Which actions need to be pressed before the input can be met
 	var actions_left: PackedStringArray = ["a"]
 	
-	## The callable to call when this input is responded to. Expected to take the result as an argument.
+	## The callable to call when this input is responded to. Expected to take the result and cue object as arguments.
 	var callback_response: Callable
 	
 	## The callable to call when this input isn't met at all

@@ -4,7 +4,7 @@ class_name Controller extends Node
 const TOUCHSCREEN_ACTIONS = ["a"]
 
 ## Mouse velocity required for a flick to happen
-const FLICK_VELOCITY: float = 750.0
+const FLICK_VELOCITY: float = 600.0
 
 @export var enabled := true
 @export var allow_touchscreen := true
@@ -49,6 +49,12 @@ func is_touchscreen_just_released() -> bool:
 	return false
 
 
+## TODO: get a better name for this variable
+func is_last_movement_a_flick() -> bool:
+	
+	return Input.get_last_mouse_velocity().length() >= FLICK_VELOCITY
+
+
 func is_touchscreen_just_flicked() -> bool:
 	
-	return Input.get_last_mouse_velocity().length() >= FLICK_VELOCITY and is_touchscreen_just_released() and allow_touchscreen
+	return is_last_movement_a_flick() and is_touchscreen_just_released() and allow_touchscreen
