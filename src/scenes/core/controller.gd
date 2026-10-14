@@ -12,6 +12,8 @@ const FLICK_VELOCITY: float = 600.0
 ## Actions in this list will be treated as if they are not pressed
 @export var disabled_actions: PackedStringArray = []
 
+var current_touch_velocity: float = 0.0
+
 func is_action_just_pressed(action: String) -> bool:
 	return Input.is_action_just_pressed(action) and enabled and action not in disabled_actions
 
@@ -52,9 +54,19 @@ func is_touchscreen_just_released() -> bool:
 ## TODO: get a better name for this variable
 func is_last_movement_a_flick() -> bool:
 	
-	return Input.get_last_mouse_velocity().length() >= FLICK_VELOCITY
+	return current_touch_velocity >= FLICK_VELOCITY
 
 
 func is_touchscreen_just_flicked() -> bool:
 	
 	return is_last_movement_a_flick() and is_touchscreen_just_released() and allow_touchscreen
+
+
+func _process(delta: float) -> void:
+	
+	if allow_touchscreen:
+		
+		current_touch_velocity = (current_touch_velocity + Input.get_last_mouse_velocity().length()) / 2.0
+		
+		if is_zero_approx(current_touch_velocity):
+			current_touch_velocity = 0.0

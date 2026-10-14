@@ -15,8 +15,8 @@
 [ext_resource type="Resource" uid="uid://rqj0vg6261o3" path="res://src/data/games/doubledate.tres" id="13_uxre0"]
 [ext_resource type="Resource" uid="uid://cyi5gw3a5wcv7" path="res://src/data/games/gleeclub.tres" id="14_v5tjr"]
 [ext_resource type="Script" uid="uid://bm7u60wbgfl7n" path="res://src/charts/test_chart.gd" id="15_5sedd"]
-[ext_resource type="AudioStream" uid="uid://bhoe76nmp145d" path="res://assets/audio/practice/groove/tutorial_common_J_10_bpm162.cwv.wav" id="15_6x7lg"]
 [ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="15_uxre0"]
+[ext_resource type="AudioStream" uid="uid://cx4jlidmfkwxg" path="res://assets/audio/practice/ds/practice_gleeclub.mp3" id="16_5sedd"]
 [ext_resource type="Texture2D" uid="uid://c6qwajxvx0ovq" path="res://assets/sprites/menu/Rhythm_Heaven_Logo.svg.webp" id="16_acym7"]
 [ext_resource type="AudioStream" uid="uid://cb7xttodpbb2j" path="res://assets/audio/common/groove/common_send_mes_00.cwv.wav" id="16_v5tjr"]
 
@@ -38,7 +38,6 @@ description = "A wild jumble of previous games. (No practice.)"
 id = "ntr_remix5"
 wavmark = SubResource("Resource_fsdx5")
 chart = ExtResource("7_epmwi")
-disable_input_on_load = false
 features = PackedStringArray("remix")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -49,12 +48,11 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_6x7lg"]
 script = ExtResource("10_8x5ib")
-bpm = 162.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_5sedd"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("15_6x7lg")
+song = ExtResource("16_5sedd")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_6x7lg")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 

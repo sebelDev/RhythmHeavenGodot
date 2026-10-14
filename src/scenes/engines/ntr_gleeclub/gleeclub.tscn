@@ -9,8 +9,10 @@
 [ext_resource type="AudioStream" uid="uid://ftynywyw3osc" path="res://assets/audio/sfx/ntr_gleeclub/conductor3.ogg" id="6_e6q0u"]
 [ext_resource type="AudioStream" uid="uid://d4k5g7k0nh6ba" path="res://assets/audio/sfx/ntr_gleeclub/conductor4.ogg" id="7_qaeuc"]
 [ext_resource type="AudioStream" uid="uid://dkj3y3ql1kenp" path="res://assets/audio/sfx/ntr_gleeclub/sing.wav" id="9_eele6"]
-[ext_resource type="AudioStream" uid="uid://bdcaswja4ttdg" path="res://assets/audio/sfx/ntr_gleeclub/wail.ogg" id="9_ks36d"]
+[ext_resource type="AudioStream" uid="uid://k2rapl7rxket" path="res://assets/audio/sfx/ntr_gleeclub/wail.wav" id="10_eele6"]
 [ext_resource type="AudioStream" uid="uid://bs3o5jfkemnlj" path="res://assets/audio/sfx/ntr_gleeclub/wailStart.ogg" id="10_v65oj"]
+[ext_resource type="AudioStream" uid="uid://cteftfmue1l8a" path="res://assets/audio/sfx/ntr_gleeclub/batonUp.ogg" id="12_30ybc"]
+[ext_resource type="AudioStream" uid="uid://1xj6ottjsmvi" path="res://assets/audio/sfx/ntr_gleeclub/batonDown.ogg" id="13_pulih"]
 
 [node name="GleeClub" unique_id=630922295 instance=ExtResource("1_fwaeg")]
 script = ExtResource("2_eele6")
@@ -28,18 +30,22 @@ bus = &"Game0"
 
 [node name="TogetherNow0" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=565655789]
 stream = ExtResource("4_7568u")
+max_polyphony = 3
 bus = &"Game0"
 
 [node name="TogetherNow1" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=335191292]
 stream = ExtResource("5_e6q0u")
+max_polyphony = 3
 bus = &"Game0"
 
 [node name="TogetherNow2" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=216981166]
 stream = ExtResource("6_e6q0u")
+max_polyphony = 3
 bus = &"Game0"
 
 [node name="TogetherNow3" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=289389938]
 stream = ExtResource("7_qaeuc")
+max_polyphony = 3
 bus = &"Game0"
 
 [node name="Voice0" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=618875793]
@@ -55,14 +61,15 @@ stream = ExtResource("9_eele6")
 bus = &"Game0"
 
 [node name="Wail0" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1098779874]
-stream = ExtResource("9_ks36d")
+stream = ExtResource("10_eele6")
 bus = &"Game0"
 
 [node name="Wail1" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1431620767]
-stream = ExtResource("9_ks36d")
+stream = ExtResource("10_eele6")
 bus = &"Game0"
 
 [node name="Wail2" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=293982163]
+stream = ExtResource("10_eele6")
 bus = &"Game0"
 
 [node name="WailStart0" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1597177033]
@@ -73,14 +80,22 @@ bus = &"Game0"
 stream = ExtResource("10_v65oj")
 bus = &"Game0"
 
-[node name="WailStart2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1826357711]
+[node name="BatonUp" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1733258545]
+stream = ExtResource("12_30ybc")
+bus = &"Game0"
+
+[node name="BatonDown" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=111280455]
+stream = ExtResource("13_pulih")
+bus = &"Game0"
+
+[node name="WailStart2" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1826357711]
 stream = ExtResource("10_v65oj")
 bus = &"Game0"
 
 [node name="Label" type="Label" parent="." index="2" unique_id=922646761]
-offset_left = 20.0
-offset_top = 46.0
-offset_right = 908.0
-offset_bottom = 414.0
+offset_left = -7.0
+offset_top = 34.0
+offset_right = 881.0
+offset_bottom = 402.0
 theme_override_font_sizes/font_size = 38
 text = "GLEE CLUB"

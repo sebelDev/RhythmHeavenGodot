@@ -154,4 +154,5 @@ func _process(_delta: float) -> void:
 				
 				if c.is_valid():
 					c.call()
+			
 			schedule.erase(t)

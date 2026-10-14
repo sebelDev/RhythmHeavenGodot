@@ -279,8 +279,6 @@ func _on_accurate_input(result: int, tick: int) -> void:
 	# Only collect skill star if the input was an ace
 	if skillstar_end == tick and is_collecting_skillstar:
 		
-		print('Input was on the skilful one')
-		
 		if result == 0:
 			$SkillStar.play()
 			is_skillstar_collected = true
