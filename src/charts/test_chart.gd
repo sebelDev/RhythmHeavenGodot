@@ -98,3 +98,4 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_open(current_tick, 48, [0, 4, 7])
 	await rest_b(2)
 	engine.c_allclose(current_tick, true)
+	root.input_tracker.set_skill_star(current_tick, 48)

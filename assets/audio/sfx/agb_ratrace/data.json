@@ -1,0 +1,134 @@
+{
+  "id": "ratRaceGba",
+  "name": "Rat Race (GBA)",
+  "series": "tengoku",
+  "objects": [
+    {
+      "type": "cue",
+      "id": "*/trafficlight",
+      "name": "traffic light",
+      "deprecatedIDs": [],
+      "subtext": "",
+      "duration": 0.5
+    },
+    {
+      "type": "cue",
+      "id": "*/stop1",
+      "name": "stop - 1",
+      "deprecatedIDs": [],
+      "subtext": "",
+      "duration": 1.0
+    },
+    {
+      "type": "cue",
+      "id": "*/stop2",
+      "name": "stop - 2",
+      "deprecatedIDs": [],
+      "subtext": "",
+      "duration": 1.0
+    },
+    {
+      "type": "cue",
+      "id": "*/start",
+      "name": "start - 1",
+      "deprecatedIDs": [],
+      "subtext": "",
+      "duration": 1.5
+    },
+    {
+      "type": "cue",
+      "id": "*/victoryCheese",
+      "name": "cheese found",
+      "deprecatedIDs": [],
+      "subtext": "",
+      "duration": 1.0
+    },
+    {
+      "type": "pattern",
+      "id": "*_stopnolight",
+      "name": "stop - no light",
+      "deprecatedIDs": [],
+      "cues": [
+        {
+          "id": "*/stop1",
+          "beat": 0.0
+        },
+        {
+          "id": "*/stop2",
+          "beat": 1.0
+        }
+      ],
+      "subtext": ""
+    },
+    {
+      "type": "pattern",
+      "id": "*_stop",
+      "name": "stop - traffic light",
+      "deprecatedIDs": [],
+      "cues": [
+        {
+          "id": "*/trafficlight",
+          "beat": 0.0,
+          "track": 1
+        },
+        {
+          "id": "*/trafficlight",
+          "beat": 1.0,
+          "track": 1
+        },
+        {
+          "id": "*/trafficlight",
+          "beat": 2.0,
+          "track": 1
+        },
+        {
+          "id": "*/stop1",
+          "beat": 2.0
+        },
+        {
+          "id": "*/stop2",
+          "beat": 3.0
+        }
+      ],
+      "subtext": ""
+    },
+    {
+      "type": "pattern",
+      "id": "*_startnolight",
+      "name": "start - no light",
+      "deprecatedIDs": [],
+      "cues": [
+        {
+          "id": "*/start",
+          "beat": 0.0
+        }
+      ],
+      "subtext": ""
+    },
+    {
+      "type": "pattern",
+      "id": "*_start",
+      "name": "start - traffic light",
+      "deprecatedIDs": [],
+      "cues": [
+        {
+          "id": "*/trafficlight",
+          "beat": 0.0
+        },
+        {
+          "id": "*/trafficlight",
+          "beat": 1.0
+        },
+        {
+          "id": "*/trafficlight",
+          "beat": 2.0
+        },
+        {
+          "id": "*/start",
+          "beat": 3.0
+        }
+      ],
+      "subtext": ""
+    }
+  ]
+}

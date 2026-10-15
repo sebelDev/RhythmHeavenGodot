@@ -80,16 +80,16 @@ bus = &"Game0"
 stream = ExtResource("10_v65oj")
 bus = &"Game0"
 
-[node name="BatonUp" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1733258545]
+[node name="WailStart2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1826357711]
+stream = ExtResource("10_v65oj")
+bus = &"Game0"
+
+[node name="BatonUp" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1733258545]
 stream = ExtResource("12_30ybc")
 bus = &"Game0"
 
-[node name="BatonDown" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=111280455]
+[node name="BatonDown" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=111280455]
 stream = ExtResource("13_pulih")
-bus = &"Game0"
-
-[node name="WailStart2" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1826357711]
-stream = ExtResource("10_v65oj")
 bus = &"Game0"
 
 [node name="Label" type="Label" parent="." index="2" unique_id=922646761]
