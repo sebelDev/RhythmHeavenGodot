@@ -29,7 +29,7 @@ func is_action_just_released(action: String) -> bool:
 
 func is_touchscreen_down() -> bool:
 	
-	if not allow_touchscreen:
+	if not (allow_touchscreen and enabled):
 		return false
 	
 	for action in TOUCHSCREEN_ACTIONS:
@@ -41,7 +41,7 @@ func is_touchscreen_down() -> bool:
 
 func is_touchscreen_just_released() -> bool:
 	
-	if not allow_touchscreen:
+	if not (allow_touchscreen and enabled):
 		return false
 	
 	for action in TOUCHSCREEN_ACTIONS:
@@ -54,12 +54,12 @@ func is_touchscreen_just_released() -> bool:
 ## TODO: get a better name for this variable
 func is_last_movement_a_flick() -> bool:
 	
-	return current_touch_velocity >= FLICK_VELOCITY
+	return current_touch_velocity >= FLICK_VELOCITY and enabled
 
 
 func is_touchscreen_just_flicked() -> bool:
 	
-	return is_last_movement_a_flick() and is_touchscreen_just_released() and allow_touchscreen
+	return is_last_movement_a_flick() and is_touchscreen_just_released() and allow_touchscreen and enabled
 
 
 func _process(delta: float) -> void:

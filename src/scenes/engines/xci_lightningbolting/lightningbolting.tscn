@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://ctjnfbmdm047v"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_l0xuk"]
+[ext_resource type="Script" uid="uid://cmjnatpp2imw1" path="res://src/scenes/engines/xci_lightningbolting/lightningbolting.gd" id="2_l0xuk"]
+[ext_resource type="AudioStream" uid="uid://crmhc2h8sxne1" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_damage_00.fj.wav" id="3_oluhl"]
+[ext_resource type="AudioStream" uid="uid://60lc4t2n1n3w" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_spark_00.fj.wav" id="4_fx5og"]
+[ext_resource type="AudioStream" uid="uid://cvchd4dhfcdc8" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_spark_01.fj.wav" id="5_4ttw8"]
+[ext_resource type="AudioStream" uid="uid://cti4uhvuxqfma" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_warp_00.fj.wav" id="6_oj3t3"]
+[ext_resource type="AudioStream" uid="uid://ds4tf8ffprchi" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_warp_01.fj.wav" id="7_co5rt"]
+[ext_resource type="AudioStream" uid="uid://dw8klst3jmxlw" path="res://assets/audio/sfx/xci_lightningbolting/sfx/thunder_00_warp_02.fj.wav" id="8_6j3i5"]
+[ext_resource type="AudioStream" uid="uid://d3ip0sd4n3en1" path="res://assets/audio/sfx/xci_lightningbolting/voice/thunder_00_voice_bi_00.fj.wav" id="9_nwld1"]
+[ext_resource type="AudioStream" uid="uid://cdglsqij8q4h6" path="res://assets/audio/sfx/xci_lightningbolting/voice/thunder_00_voice_baan_00.fj.wav" id="10_84ocn"]
+[ext_resource type="AudioStream" uid="uid://hai6kq06n78u" path="res://assets/audio/sfx/xci_lightningbolting/voice/thunder_00_voice_n_00.fj.wav" id="11_5t2cp"]
+[ext_resource type="AudioStream" uid="uid://beiilhq23ltew" path="res://assets/audio/sfx/xci_lightningbolting/voice/thunder_00_voice_ba_00.fj.wav" id="12_nuycx"]
+[ext_resource type="AudioStream" uid="uid://cvdcgcyob55ud" path="res://assets/audio/sfx/xci_lightningbolting/voice/thunder_00_voice_buun_00.fj.wav" id="13_w2lv4"]
+[ext_resource type="Texture2D" uid="uid://bu6wh7tb2pglr" path="res://assets/sprites/games/xci_lightningbolting/ref.png" id="14_4vsau"]
+
+[node name="GameEngine" unique_id=630922295 instance=ExtResource("1_l0xuk")]
+script = ExtResource("2_l0xuk")
+metadata/supports_swing = true
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1848915414]
+
+[node name="Damage" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=261865238]
+stream = ExtResource("3_oluhl")
+bus = &"Game0"
+
+[node name="Spark00" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=539797499]
+stream = ExtResource("4_fx5og")
+bus = &"Game0"
+
+[node name="Spark01" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1604726424]
+stream = ExtResource("5_4ttw8")
+bus = &"Game0"
+
+[node name="Warp00" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1856961091]
+stream = ExtResource("6_oj3t3")
+bus = &"Game0"
+
+[node name="Warp01" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=481275032]
+stream = ExtResource("7_co5rt")
+bus = &"Game0"
+
+[node name="Warp02" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=267578966]
+stream = ExtResource("8_6j3i5")
+bus = &"Game0"
+
+[node name="Purple0" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1635643979]
+stream = ExtResource("9_nwld1")
+bus = &"Game0"
+
+[node name="Purple1" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=182662292]
+stream = ExtResource("10_84ocn")
+bus = &"Game0"
+
+[node name="Yellow0" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1613623805]
+stream = ExtResource("11_5t2cp")
+bus = &"Game0"
+
+[node name="Yellow1" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=333971289]
+stream = ExtResource("12_nuycx")
+bus = &"Game0"
+
+[node name="Yellow2" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=962652734]
+stream = ExtResource("13_w2lv4")
+bus = &"Game0"
+
+[node name="Ref" type="Sprite2D" parent="." index="2" unique_id=473695502]
+scale = Vector2(1.155, 1.155)
+texture = ExtResource("14_4vsau")
+centered = false

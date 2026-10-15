@@ -11,7 +11,8 @@ func setup():
 	preloads = {
 		"hooptrundling": load("res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.tscn"),
 		"fillbots": load("res://src/scenes/engines/ntr_fillbots/ntr_fillbots.tscn"),
-		"gleeclub": load(first_engine)
+		"gleeclub": load(first_engine),
+		"lightningbolting": load("res://src/scenes/engines/xci_lightningbolting/lightningbolting.tscn")
 	}
 
 
@@ -83,10 +84,16 @@ func run(engine: GameEngine = null) -> void:
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
+	engine.controller.enabled = false
 	
 	engine.c_spawn_robot(current_tick)
 	
-	await rest_b(5)
+	await rest_b(2)
+	engine.controller.enabled = true
+	await rest_b(2)
+	await rest(36)
+	engine.controller.enabled = false
+	await rest(12)
 	
 	# Change to glee club
 	engine.queue_free()
@@ -99,3 +106,18 @@ func run(engine: GameEngine = null) -> void:
 	await rest_b(2)
 	engine.c_allclose(current_tick, true)
 	root.input_tracker.set_skill_star(current_tick, 48)
+	
+	await rest_b(2)
+	
+	# Change to fillbots
+	engine.queue_free()
+	engine = preloads["lightningbolting"].instantiate() as XciLightningBolting
+	engine.root = root
+	root.main_viewport_container.viewport.add_child(engine)
+	root.main_viewport_container.resize_to_engine(engine)
+	
+	engine.c_yellow_cloud(current_tick - 48, 3)
+	
+	await rest_b(5)
+	engine.c_purple_cloud(current_tick, 3)
+	await rest_b(4)

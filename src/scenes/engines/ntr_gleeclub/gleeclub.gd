@@ -58,8 +58,7 @@ func choir_kid_close(i: int) -> void:
 func on_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
-		#print('Good.')
-		pass
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 	else:
 		print("Barely..")
 		root.input_tracker.perfect_loss.emit()
