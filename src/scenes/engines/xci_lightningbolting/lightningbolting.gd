@@ -21,6 +21,9 @@ func lightning_miss(cue: InputTracker.Cue) -> void:
 	print("ZAP!!!!")
 	root.input_tracker.perfect_loss.emit()
 	$Sounds/Damage.play()
+	
+	# Missing activates warp cooldown
+	next_warp = cue.tick + 24
 
 
 ## Starts a yellow lightning cloud 1 beat after [param tick].[br]
