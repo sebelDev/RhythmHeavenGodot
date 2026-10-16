@@ -15,10 +15,16 @@
 [ext_resource type="Resource" uid="uid://rqj0vg6261o3" path="res://src/data/games/doubledate.tres" id="13_uxre0"]
 [ext_resource type="Resource" uid="uid://cyi5gw3a5wcv7" path="res://src/data/games/gleeclub.tres" id="14_v5tjr"]
 [ext_resource type="Script" uid="uid://bm7u60wbgfl7n" path="res://src/charts/test_chart.gd" id="15_5sedd"]
+[ext_resource type="Script" uid="uid://d32nsbnpp1e7w" path="res://src/charts/xci_lightningbolting.gd" id="15_8fnvy"]
 [ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="15_uxre0"]
 [ext_resource type="AudioStream" uid="uid://cx4jlidmfkwxg" path="res://assets/audio/practice/ds/practice_gleeclub.mp3" id="16_5sedd"]
 [ext_resource type="Texture2D" uid="uid://c6qwajxvx0ovq" path="res://assets/sprites/menu/Rhythm_Heaven_Logo.svg.webp" id="16_acym7"]
+[ext_resource type="Texture2D" uid="uid://dbf0bxi4v82kt" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting.png" id="16_gsrs7"]
+[ext_resource type="AudioStream" uid="uid://b72comubxqjjc" path="res://assets/audio/bgm/xci_lightningbolting.wav" id="16_q0ysi"]
 [ext_resource type="AudioStream" uid="uid://cb7xttodpbb2j" path="res://assets/audio/common/groove/common_send_mes_00.cwv.wav" id="16_v5tjr"]
+[ext_resource type="Texture2D" uid="uid://cf2l67oxa2mg7" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting2.png" id="18_0mil5"]
+[ext_resource type="Script" uid="uid://cm2r6nhovto17" path="res://src/charts/xci_lightningbolting2.gd" id="18_55ucn"]
+[ext_resource type="AudioStream" uid="uid://bx8mx2mc1c3e" path="res://assets/audio/bgm/xci_lightningbolting2.wav" id="19_3u05n"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -41,9 +47,44 @@ chart = ExtResource("7_epmwi")
 features = PackedStringArray("remix")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_gsrs7"]
+script = ExtResource("10_8x5ib")
+bpm = 165.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_q0ysi"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("16_q0ysi")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_gsrs7")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
 [sub_resource type="Resource" id="Resource_v5tjr"]
 script = ExtResource("7_paxtu")
-name = "Clappy Trio"
+icon = ExtResource("16_gsrs7")
+name = "Lightning Bolting"
+description = "Nothing can stop you from dancing—not even lightning! Warp to the beat and keep moving your feet. "
+wavmark = SubResource("Resource_q0ysi")
+chart = ExtResource("15_8fnvy")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_mi8x1"]
+script = ExtResource("10_8x5ib")
+bpm = 165.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_0mil5"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("19_3u05n")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_mi8x1")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_55ucn"]
+script = ExtResource("7_paxtu")
+icon = ExtResource("18_0mil5")
+name = "Lightning Bolting 2"
+description = "Warp to the beat and avoid the lightning. Nervous? Your alien physiology can probably survive lightning. Yeah. "
+wavmark = SubResource("Resource_0mil5")
+chart = ExtResource("18_55ucn")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_6x7lg"]
@@ -130,13 +171,20 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = ExtResource("14_v5tjr")
 
-[node name="ClappyTrio" parent="VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
+[node name="LightningBolting" parent="VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
 visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_v5tjr")
+
+[node name="LightningBolting2" parent="VBoxContainer" unique_id=954739538 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_55ucn")
 
 [node name="TestChart" parent="VBoxContainer" unique_id=1376431236 instance=ExtResource("2_5lblj")]
 layout_mode = 2

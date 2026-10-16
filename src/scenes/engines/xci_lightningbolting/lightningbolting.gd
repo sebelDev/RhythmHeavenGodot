@@ -7,6 +7,7 @@ var next_warp := 0
 func lightning_response(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
+		print("Dodged!")
 		$Sounds/Warp01.play()
 		root.input_tracker.accurate_input.emit(result, cue.tick)
 	else:
@@ -24,7 +25,9 @@ func lightning_miss(cue: InputTracker.Cue) -> void:
 
 ## Starts a yellow lightning cloud 1 beat after [param tick].[br]
 ## by that i mean the first sound is one beat after, and the input is 3 beats after.[br]
-## Automatically accounts for swing, even when on an offbeat
+## Automatically accounts for swing, even when on an offbeat.[br][br]
+## If there is only one strike, the input should be 3 beats after the function.[br]
+## If there are more than one, the last one will be 3 + ([param strikes] - 1)*2 beats after.
 func c_yellow_cloud(tick: int, strikes: int = 1) -> void:
 	
 	var cue_tick = root.metronome.get_tick_swung(tick + 144)
@@ -75,7 +78,8 @@ func c_yellow_cloud(tick: int, strikes: int = 1) -> void:
 		tick += 96
 
 
-## Purple lightning strike. First cue sound is 24 ticks (swung) after [param tick]
+## Purple lightning strike. First cue sound is 24 ticks (swung) after [param tick].[br]
+## The last input should be 0.5 + [param strikes] beats after this is called.
 func c_purple_cloud(tick: int, strikes: int = 1) -> void:
 	
 	tick += 48
