@@ -11,10 +11,10 @@ config_version=5
 [application]
 
 config/name="Rhythm Heaven Godot"
+config/tags=PackedStringArray("gd_only")
 run/main_scene="uid://dpdhgjmfwu5eq"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://cqkd1v1r2riol"
-config/tags=PackedStringArray("gd_only")
 
 [audio]
 
