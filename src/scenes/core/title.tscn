@@ -164,7 +164,6 @@ theme = ExtResource("2_mu1ci")
 game = ExtResource("13_uxre0")
 
 [node name="GleeClub" parent="VBoxContainer" unique_id=1666945404 instance=ExtResource("2_5lblj")]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3

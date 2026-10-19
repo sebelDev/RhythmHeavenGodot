@@ -129,10 +129,12 @@ func c_allclose(current_tick: int, baton := false) -> void:
 ## [param close_input] determines whether the choir kids close their yaps after wailing. For remix purposes, this can be set to false.
 func c_togethernow(current_tick: int, chord: PackedInt32Array = [6, 6, 6], full := true, close_input := true) -> int:
 	
+	print("Together now!")
+	
 	if full:
 		
 		# Pitch like in Remix 1 DS
-		$Sounds/TogetherNowFull.pitch_scale = root.metronome.get_bpm() / 120
+		$Sounds/TogetherNowFull.pitch_scale = root.metronome.get_bpm() / 124.0
 		root.metronome.schedule_callable(current_tick + root.metronome.swing, $Sounds/TogetherNowFull.play)
 		
 	else:

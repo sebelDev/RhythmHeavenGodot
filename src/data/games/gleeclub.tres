@@ -1,6 +1,8 @@
 [gd_resource type="Resource" script_class="GameMetadata" format=3 uid="uid://cyi5gw3a5wcv7"]
 
+[ext_resource type="Texture2D" uid="uid://yumxrm7cdvyf" path="res://assets/sprites/menu/icons/icn_ntr_gleeclub.png" id="1_6d3j7"]
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="1_f4oh5"]
+[ext_resource type="Script" uid="uid://c2k5cusurffpf" path="res://src/charts/ntr_gleeclub.gd" id="1_p0mp0"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="2_y5g8m"]
 [ext_resource type="AudioStream" uid="uid://dceuejjswnco8" path="res://assets/audio/bgm/ntr_gleeclub.mp3" id="3_6d3j7"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="4_p0mp0"]
@@ -18,7 +20,10 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [resource]
 script = ExtResource("1_f4oh5")
+icon = ExtResource("1_6d3j7")
 name = "Glee Club"
 description = "Join a trio of chorus singers. You're the third, so you just have to keep up with the others! "
 wavmark = SubResource("Resource_f4oh5")
+chart = ExtResource("1_p0mp0")
+disable_input_on_load = false
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
