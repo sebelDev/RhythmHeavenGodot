@@ -1,4 +1,10 @@
+#  GET RID OF THESE FREAKING DS STORE FILES BRO
 .DS_Store
+assets/audio/.DS_Store
+*.DS_Store
+*/.DS_Store
+**/.DS_Store
+**.DS_Store
 
 # Godot 4+ specific ignores
 .godot/
