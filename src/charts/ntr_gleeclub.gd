@@ -46,7 +46,7 @@ func run(engine: GameEngine = null) -> void:
 	# Long part. Open for four beats then close
 	await rest_b(7)
 	print("Long open")
-	engine.c_open(current_tick, 192, [8, 6, 3])
+	engine.c_open(current_tick, 192, [7, 6, 3])
 	await rest_b(4)
 	engine.c_close(current_tick, 192)
 	await rest_b(8)
@@ -77,18 +77,36 @@ func run(engine: GameEngine = null) -> void:
 	
 	await rest_b(10)
 	
-	# The rhythm gooes like this:
-	# beat 1: choir kid 0 opens
+	# The rhythm goes like this:
+	# Beat (suwng)
+	# 1						Choir kid 0 opens
 	#
-	# beat 3: choir kid 1 opens
 	#
-	# beat 5: player opens
-	# beat 6: hey!
-	# beat 6.5-8: together now!
+	#
+	# 3						Choir kid 1 opens
+	#
+	#
+	#
+	# 5						Player opens
+	# 5.5					"To-"
+	# 6						"ge-", Baton up
+	# 6.5					"-ther "
+	# 7						" now!" Baton down
+	# 7.5					Choir kids wail
+	#
+	# 8.5					Choir kids close
 	engine.c_open(current_tick, 96, [3, 7, 10])
 	await rest_b(4)
-	engine.c_allclose(current_tick, true)
 	engine.c_togethernow(current_tick, [4, 8, 11])
+	await rest_b(1)
+	engine.c_allclose(current_tick, true)
+	
+	await rest_b(11)
+	
+	# Basic open
+	engine.c_open(current_tick, 96, [3, 7, 10])
+	await rest_b(6)
+	engine.c_allclose(current_tick, true)
 	
 	await rest_b(12)
 	

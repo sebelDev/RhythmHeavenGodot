@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c4g4cspxudxvu"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_8kock"]
+
+[node name="GameEngine" unique_id=630922295 instance=ExtResource("1_8kock")]
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1269806431]
