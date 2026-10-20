@@ -14,13 +14,13 @@ var yap_closed := false
 @onready var player_wail_start: AudioStreamPlayer = $Sounds/WailStart2
 
 ## The absolute semitone the player will sing the next time their yap is opened
-var next_player_note = 8
+var next_player_note = SEMITONE_OFFSET
 
 func _ready() -> void:
 	
 	yap_closed = controller.is_touchscreen_down()
 	if not yap_closed:
-		choir_kid_open(2, SEMITONE_OFFSET)
+		choir_kid_open(2, next_player_note)
 
 
 ## Accounts for [member SEMITONE_OFFSET]

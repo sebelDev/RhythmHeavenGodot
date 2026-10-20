@@ -26,4 +26,5 @@ description = "Join a trio of chorus singers. You're the third, so you just have
 wavmark = SubResource("Resource_f4oh5")
 chart = ExtResource("1_p0mp0")
 disable_input_on_load = false
+seconds_before_start = 1.5
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

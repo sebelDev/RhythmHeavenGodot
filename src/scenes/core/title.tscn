@@ -25,6 +25,8 @@
 [ext_resource type="Texture2D" uid="uid://cf2l67oxa2mg7" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting2.png" id="18_0mil5"]
 [ext_resource type="Script" uid="uid://cm2r6nhovto17" path="res://src/charts/xci_lightningbolting2.gd" id="18_55ucn"]
 [ext_resource type="AudioStream" uid="uid://bx8mx2mc1c3e" path="res://assets/audio/bgm/xci_lightningbolting2.wav" id="19_3u05n"]
+[ext_resource type="Script" uid="uid://rsjlnvpghky7" path="res://src/charts/ntr_remix6.gd" id="23_45pap"]
+[ext_resource type="AudioStream" uid="uid://bwxtm25ft1faa" path="res://assets/audio/bgm/rvl_remix6.wav" id="23_mi8x1"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -106,6 +108,25 @@ wavmark = SubResource("Resource_5sedd")
 chart = ExtResource("15_5sedd")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_sfeex"]
+script = ExtResource("10_8x5ib")
+bpm = 155.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_wpg3o"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("23_mi8x1")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_sfeex")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_45pap"]
+script = ExtResource("7_paxtu")
+name = "Test Remix 2"
+description = "Oops"
+wavmark = SubResource("Resource_wpg3o")
+chart = ExtResource("23_45pap")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -123,7 +144,7 @@ text = "this is tibby"
 
 [node name="VBoxContainer" type="GridContainer" parent="." unique_id=643044615]
 offset_left = 629.0
-offset_top = 430.0
+offset_top = 381.0
 offset_right = 1341.0
 offset_bottom = 1067.0
 theme = ExtResource("2_mu1ci")
@@ -171,7 +192,6 @@ theme = ExtResource("2_mu1ci")
 game = ExtResource("14_v5tjr")
 
 [node name="LightningBolting" parent="VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
-visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
@@ -192,6 +212,13 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_fwaeg")
 
+[node name="Remix6" parent="VBoxContainer" unique_id=1421210247 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_45pap")
+
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0
 offset_top = 955.0
@@ -204,7 +231,7 @@ text = "Quit"
 target = NodePath("..")
 
 [node name="RhythmHeavenLogo_svg" type="Sprite2D" parent="." unique_id=238748980]
-position = Vector2(970.00006, 231)
+position = Vector2(961.00006, 188)
 scale = Vector2(0.24615377, 0.24615385)
 texture = ExtResource("16_acym7")
 
