@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://lxy32x2pevte"]
+
+[ext_resource type="Script" uid="uid://evuy5tfppf5o" path="res://src/scenes/engines/rvl_taptroupe/tapper_body.gd" id="1_23fvm"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="1_h6q0q"]
+[ext_resource type="Resource" uid="uid://va8f1x78ernr" path="res://assets/sprites/games/rvl_taptroupe/tapman.tres" id="2_23fvm"]
+
+[node name="TapperBody" type="Node2D" unique_id=1419626412]
+script = ExtResource("1_23fvm")
+
+[node name="Body" parent="." unique_id=1553359997 instance=ExtResource("1_h6q0q")]
+position = Vector2(-357, -97)
+bxcad = ExtResource("2_23fvm")
+index = 3
+render_mode = 1
+
+[node name="Bow" parent="." unique_id=237558703 instance=ExtResource("1_h6q0q")]
+position = Vector2(-345, -147)
+bxcad = ExtResource("2_23fvm")
+index = 11
+render_mode = 1
+
+[node name="Head" parent="." unique_id=1548426756 instance=ExtResource("1_h6q0q")]
+position = Vector2(-354, -161)
+bxcad = ExtResource("2_23fvm")
+index = 2
+render_mode = 1

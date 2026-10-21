@@ -133,6 +133,7 @@ func run(engine: GameEngine = null) -> void:
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
+	engine.beat_animation()
 	
 	engine.c_basketball(current_tick)
 	await rest_b(2)
@@ -167,6 +168,8 @@ func run(engine: GameEngine = null) -> void:
 	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
+	
+	engine.beat_animation()
 	
 	engine.c_football(current_tick)
 	await rest_b(4)

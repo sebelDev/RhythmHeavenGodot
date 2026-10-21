@@ -27,6 +27,8 @@
 [ext_resource type="AudioStream" uid="uid://bx8mx2mc1c3e" path="res://assets/audio/bgm/xci_lightningbolting2.wav" id="19_3u05n"]
 [ext_resource type="Script" uid="uid://rsjlnvpghky7" path="res://src/charts/ntr_remix6.gd" id="23_45pap"]
 [ext_resource type="AudioStream" uid="uid://bwxtm25ft1faa" path="res://assets/audio/bgm/rvl_remix6.wav" id="23_mi8x1"]
+[ext_resource type="AudioStream" uid="uid://bxdn0cea6e2pb" path="res://assets/audio/practice/fever/TAP.wav" id="25_sfeex"]
+[ext_resource type="Script" uid="uid://dvm1atu1ufket" path="res://src/charts/rvl_taptest.gd" id="25_wpg3o"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -127,6 +129,24 @@ wavmark = SubResource("Resource_wpg3o")
 chart = ExtResource("23_45pap")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_wffdh"]
+script = ExtResource("10_8x5ib")
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_r8mnv"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("25_sfeex")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_wffdh")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_kfjvm"]
+script = ExtResource("7_paxtu")
+name = "Tap Troupe"
+id = "rvl_taptroupe"
+wavmark = SubResource("Resource_r8mnv")
+chart = ExtResource("25_wpg3o")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -218,6 +238,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_45pap")
+
+[node name="TapTroupe" parent="VBoxContainer" unique_id=446341485 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_kfjvm")
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0

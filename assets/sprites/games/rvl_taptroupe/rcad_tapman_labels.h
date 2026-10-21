@@ -1,0 +1,12 @@
+#define tapman_tapman_body	0	// (null)
+#define tapman_tapman_head	1	// (null)
+#define tapman_tapman_head_ok	2	// オッケー
+#define tapman_tapman_beat	3	// ビート
+#define tapman_tapman_beat2	4	// (null)
+#define tapman_tapman_cracker00	5	// (null)
+#define tapman_tapman_cracker01	6	// (null)
+#define tapman_tapman_cracker02	7	// (null)
+#define tapman_tapman_cracker03	8	// (null)
+#define tapman_tapman_cracker04	9	// (null)
+#define tapman_paper	10	// (null)
+#define tapman_tie	11	// ネクタイ

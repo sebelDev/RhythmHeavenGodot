@@ -1,0 +1,42 @@
+[gd_resource type="Resource" script_class="BRCAD" format=3]
+
+[ext_resource type="Script" path="res://src/scripts/bxcad/animation.gd" id="1_fy3eg"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/animation_step.gd" id="2_v3i1t"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/brcad.gd" id="3_05l0b"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/sprite.gd" id="4_k4bty"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/spritepart.gd" id="5_2og22"]
+
+[sub_resource type="Resource" id="Resource_t6plg"]
+script = ExtResource("2_v3i1t")
+duration = 4
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_1qfxe"]
+script = ExtResource("1_fy3eg")
+steps = Array[ExtResource("2_v3i1t")]([SubResource("Resource_t6plg")])
+
+[sub_resource type="Resource" id="Resource_grigs"]
+script = ExtResource("5_2og22")
+texture_pos = Rect2i(8, 8, 8, 8)
+pos = Vector2i(96, 284)
+scale = Vector2(104, 57)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_4ycua"]
+script = ExtResource("4_k4bty")
+parts = Array[ExtResource("5_2og22")]([SubResource("Resource_grigs")])
+parts_count = 1
+
+[resource]
+script = ExtResource("3_05l0b")
+spritesheet_num = 2
+sprite_count = 1
+sprites = Array[ExtResource("4_k4bty")]([SubResource("Resource_4ycua")])
+animations = Array[ExtResource("1_fy3eg")]([SubResource("Resource_1qfxe")])
+timestamp = 20100312
+texture_width = 64
+texture_height = 64

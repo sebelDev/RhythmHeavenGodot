@@ -127,9 +127,6 @@ scale = Vector2(0.456, 0.456)
 texture = ExtResource("9_1lgvc")
 centered = false
 
-[node name="Camera2D" type="Camera2D" parent="Visuals" index="10" unique_id=1703631422]
-zoom = Vector2(0.49, 0.49)
-
 [node name="Sounds" type="Node" parent="." index="3" unique_id=382892827]
 
 [node name="Impact" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=562196414]

@@ -16,6 +16,11 @@ var yap_closed := false
 ## The absolute semitone the player will sing the next time their yap is opened
 var next_player_note = SEMITONE_OFFSET
 
+## If true, all press and release inputs will be responded to.[br]
+## Different to setting [member controller.enabled] as the controller object will act as if the player released the touchscreen, which may not be desired in some cases.[br]
+## E.g. during a fadeout when the player might release before the engine is actually unloaded
+var listening_for_inputs := true
+
 func _ready() -> void:
 	
 	yap_closed = controller.is_touchscreen_down()
@@ -110,6 +115,7 @@ func c_close(current_tick: int, interval: int) -> int:
 func c_allclose(current_tick: int, baton := false) -> void:
 	
 	if baton:
+		print("HEY!")
 		$Sounds/BatonUp.play()
 	
 	var close_tick = current_tick + 48
@@ -178,6 +184,9 @@ func c_togethernow(current_tick: int, chord: PackedInt32Array = [6, 6, 6], full 
 
 
 func engine_handle_inputs() -> void:
+	
+	if not listening_for_inputs:
+		return
 	
 	if controller.is_touchscreen_down() and not yap_closed:
 		
