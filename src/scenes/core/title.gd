@@ -6,12 +6,8 @@ func _ready() -> void:
 	
 	$VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
-	'''
 	var b = BreadFactory.new()
-	b.bxcad_to_resource("res://assets/sprites/games/rvl_taptroupe/tap.brcad", "res://assets/sprites/games/rvl_taptroupe/tap.tres")
-	b.bxcad_to_resource("res://assets/sprites/games/rvl_taptroupe/tap_bg.brcad", "res://assets/sprites/games/rvl_taptroupe/tap_bg.tres")
-	b.bxcad_to_resource("res://assets/sprites/games/rvl_taptroupe/tapman.brcad", "res://assets/sprites/games/rvl_taptroupe/tapman.tres")
-	'''
+	b.bxcad_to_resource("res://assets/sprites/games/ctr_catchytune/long/step_00.bccad")
 
 
 func _on_quit_pressed() -> void:

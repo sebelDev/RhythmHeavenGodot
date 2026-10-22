@@ -75,7 +75,8 @@ render_mode = 1
 [node name="Tapper3" parent="Visuals" index="5" unique_id=1844643475 instance=ExtResource("2_sipsv")]
 position = Vector2(116, -284)
 bxcad = ExtResource("3_2gppw")
-index = 2
+index = 13
+frame = 10.49
 render_mode = 1
 
 [node name="FrameTop" parent="Visuals" index="6" unique_id=1224044571 instance=ExtResource("2_sipsv")]

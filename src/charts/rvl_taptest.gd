@@ -13,7 +13,12 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine.next_step = 96
 	
-	await rest_b(8)
+	for i in 2:
+		engine.other_tappers_play_animation(3, root.metronome.get_spb())
+		engine.get_node("Visuals/Tapper3").play_animation(3, root.metronome.get_spb())
+		await rest_b(1)
+	
+	await rest_b(2)
 	engine.switch_rhythm(current_tick, 6)
 	
 	await rest_b(8)
@@ -23,4 +28,4 @@ func run(engine: GameEngine = null) -> void:
 	engine.switch_rhythm(current_tick, 3)
 	
 	await rest_b(12)
-	engine.switch_rhythm(current_tick, 35)
+	engine.switch_rhythm(current_tick, 9)

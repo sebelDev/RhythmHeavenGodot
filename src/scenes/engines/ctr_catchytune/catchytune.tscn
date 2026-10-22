@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://ceypb5gj1iwpi"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_52vlc"]
+[ext_resource type="Script" uid="uid://bhcexns8j3apk" path="res://src/scenes/engines/ctr_catchytune/catchytune.gd" id="2_6aqhn"]
+[ext_resource type="Texture2D" uid="uid://dffdtvf4ndxm4" path="res://assets/sprites/games/ctr_catchytune/short/step_00.png" id="2_d7duh"]
+[ext_resource type="Texture2D" uid="uid://3cvh6q6gvqhi" path="res://assets/sprites/games/ctr_catchytune/short/step_01.png" id="3_6aqhn"]
+[ext_resource type="AudioStream" uid="uid://b576eeiqj246y" path="res://assets/audio/sfx/ctr_catchytune/blunder.wav" id="5_ebmbk"]
+[ext_resource type="AudioStream" uid="uid://c2jpg4defrffy" path="res://assets/audio/sfx/ctr_catchytune/catch_free.wav" id="6_cp2ft"]
+[ext_resource type="AudioStream" uid="uid://goyw2ng18rgc" path="res://assets/audio/sfx/ctr_catchytune/ding.wav" id="7_1sdau"]
+[ext_resource type="AudioStream" uid="uid://qmox2toscaub" path="res://assets/audio/sfx/ctr_catchytune/kick.wav" id="8_lo7vb"]
+[ext_resource type="AudioStream" uid="uid://dd0oswmgikk8i" path="res://assets/audio/sfx/ctr_catchytune/miss.wav" id="9_h1wdw"]
+[ext_resource type="AudioStream" uid="uid://c1eshgmyawoe1" path="res://assets/audio/sfx/ctr_catchytune/orange.wav" id="10_2u21y"]
+[ext_resource type="AudioStream" uid="uid://o36jh8ca4ucl" path="res://assets/audio/sfx/ctr_catchytune/pineapple.wav" id="11_ls61g"]
+[ext_resource type="AudioStream" uid="uid://j0xw30ykyuit" path="res://assets/audio/sfx/ctr_catchytune/slam.wav" id="12_uocll"]
+[ext_resource type="AudioStream" uid="uid://dfercdfhc7ldn" path="res://assets/audio/sfx/ctr_catchytune/slap.wav" id="13_5dj38"]
+[ext_resource type="AudioStream" uid="uid://dayppbwcimold" path="res://assets/audio/sfx/ctr_catchytune/smack.wav" id="14_os7lp"]
+[ext_resource type="AudioStream" uid="uid://blh0qq0hkt85f" path="res://assets/audio/sfx/ctr_catchytune/vocal2.wav" id="15_icmjx"]
+[ext_resource type="AudioStream" uid="uid://blwk2dptt2v6r" path="res://assets/audio/sfx/ctr_catchytune/vocal.wav" id="16_mn6nk"]
+[ext_resource type="AudioStream" uid="uid://do3k8r71dcal" path="res://assets/audio/sfx/ctr_catchytune/whack.wav" id="17_m2grt"]
+[ext_resource type="AudioStream" uid="uid://b77owiw46i5xy" path="res://assets/audio/sfx/ctr_catchytune/whoosh.wav" id="18_18ntn"]
+
+[node name="GameEngine" unique_id=630922295 instance=ExtResource("1_52vlc")]
+script = ExtResource("2_6aqhn")
+
+[node name="Step00" type="Sprite2D" parent="." index="1" unique_id=1467671680]
+position = Vector2(143, 121)
+texture = ExtResource("2_d7duh")
+
+[node name="Step01" type="Sprite2D" parent="." index="2" unique_id=1897489217]
+position = Vector2(284, 259)
+texture = ExtResource("3_6aqhn")
+
+[node name="SoundsPlus" type="Node2D" parent="." index="3" unique_id=1780785562]
+position = Vector2(320, 0)
+
+[node name="Blunder" type="AudioStreamPlayer2D" parent="SoundsPlus" index="0" unique_id=1743865090]
+position = Vector2(-320, 0)
+stream = ExtResource("5_ebmbk")
+bus = &"Game0"
+
+[node name="CatchFree" type="AudioStreamPlayer2D" parent="SoundsPlus" index="1" unique_id=354703733]
+position = Vector2(-320, 0)
+stream = ExtResource("6_cp2ft")
+bus = &"Game0"
+
+[node name="Ding" type="AudioStreamPlayer2D" parent="SoundsPlus" index="2" unique_id=1976359720]
+position = Vector2(-320, 0)
+stream = ExtResource("7_1sdau")
+bus = &"Game0"
+
+[node name="Kick" type="AudioStreamPlayer2D" parent="SoundsPlus" index="3" unique_id=888010268]
+position = Vector2(-320, 0)
+stream = ExtResource("8_lo7vb")
+bus = &"Game0"
+
+[node name="Miss" type="AudioStreamPlayer2D" parent="SoundsPlus" index="4" unique_id=107403005]
+position = Vector2(-320, 0)
+stream = ExtResource("9_h1wdw")
+bus = &"Game0"
+
+[node name="Orange" type="AudioStreamPlayer2D" parent="SoundsPlus" index="5" unique_id=63846464]
+position = Vector2(-320, 0)
+stream = ExtResource("10_2u21y")
+pitch_scale = 1.05
+bus = &"Game0"
+
+[node name="Pineapple" type="AudioStreamPlayer2D" parent="SoundsPlus" index="6" unique_id=494036752]
+position = Vector2(-320, 0)
+stream = ExtResource("11_ls61g")
+bus = &"Game0"
+
+[node name="Slam" type="AudioStreamPlayer2D" parent="SoundsPlus" index="7" unique_id=2023580952]
+position = Vector2(-320, 0)
+stream = ExtResource("12_uocll")
+pitch_scale = 3.0
+bus = &"Game0"
+
+[node name="Slap" type="AudioStreamPlayer2D" parent="SoundsPlus" index="8" unique_id=976208889]
+position = Vector2(-320, 0)
+stream = ExtResource("13_5dj38")
+bus = &"Game0"
+
+[node name="Smack" type="AudioStreamPlayer2D" parent="SoundsPlus" index="9" unique_id=1075799682]
+position = Vector2(-320, 0)
+stream = ExtResource("14_os7lp")
+bus = &"Game0"
+
+[node name="Vocal2" type="AudioStreamPlayer2D" parent="SoundsPlus" index="10" unique_id=2027754252]
+position = Vector2(-320, 0)
+stream = ExtResource("15_icmjx")
+bus = &"Game0"
+
+[node name="Vocal" type="AudioStreamPlayer2D" parent="SoundsPlus" index="11" unique_id=726970185]
+position = Vector2(-320, 0)
+stream = ExtResource("16_mn6nk")
+bus = &"Game0"
+
+[node name="Whack" type="AudioStreamPlayer2D" parent="SoundsPlus" index="12" unique_id=1013512392]
+position = Vector2(-320, 0)
+stream = ExtResource("17_m2grt")
+bus = &"Game0"
+
+[node name="Whoosh" type="AudioStreamPlayer2D" parent="SoundsPlus" index="13" unique_id=982604755]
+position = Vector2(-320, 0)
+stream = ExtResource("18_18ntn")
+bus = &"Game0"
+
+[node name="SoundsA" type="Node2D" parent="." index="4" unique_id=340578550]

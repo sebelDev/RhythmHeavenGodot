@@ -31,7 +31,7 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 	offset += 4
 	
 	for i in sprite_count:
-		print("sprite",i)
+		#print("sprite",i)
 		
 		var sprite = CellSprite.new()
 		new.sprites.append(sprite)
@@ -164,17 +164,14 @@ static func from_bytes(bytes: PackedByteArray) -> BCCAD:
 		# The length of the name is stored as a u8 number right before the string.
 		# Not that the code from flour would've said.
 		var name_length = bytes.decode_u8(offset)
-		offset += 1
 		
 		var name_binary := PackedByteArray([])
-		for x in offset:
-			name_binary.append(bytes.get(offset))
+		for x in name_length:
 			offset += 1
-		
-		var e = bytes.get(23160)
-		print(e)
+			name_binary.append(bytes.get(offset))
 		
 		anim.name = name_binary.get_string_from_utf8()
+		offset += 1
 		
 		anim.interpolation = bytes.decode_s32(offset)
 		offset += 4

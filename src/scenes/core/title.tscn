@@ -29,6 +29,8 @@
 [ext_resource type="AudioStream" uid="uid://bwxtm25ft1faa" path="res://assets/audio/bgm/rvl_remix6.wav" id="23_mi8x1"]
 [ext_resource type="AudioStream" uid="uid://bxdn0cea6e2pb" path="res://assets/audio/practice/fever/TAP.wav" id="25_sfeex"]
 [ext_resource type="Script" uid="uid://dvm1atu1ufket" path="res://src/charts/rvl_taptest.gd" id="25_wpg3o"]
+[ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="27_kfjvm"]
+[ext_resource type="Script" uid="uid://6yehuslo1hxk" path="res://src/charts/xci_germaerobics.gd" id="27_r8mnv"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -147,6 +149,25 @@ wavmark = SubResource("Resource_r8mnv")
 chart = ExtResource("25_wpg3o")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_544dp"]
+script = ExtResource("10_8x5ib")
+bpm = 126.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_nd5yw"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("27_kfjvm")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_544dp")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_p0mp0"]
+script = ExtResource("7_paxtu")
+name = "Hop Stop N Roll"
+id = "xci_hopstopnroll"
+wavmark = SubResource("Resource_nd5yw")
+chart = ExtResource("27_r8mnv")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -245,6 +266,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_kfjvm")
+
+[node name="HopStopNRoll" parent="VBoxContainer" unique_id=1177602431 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_p0mp0")
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0
