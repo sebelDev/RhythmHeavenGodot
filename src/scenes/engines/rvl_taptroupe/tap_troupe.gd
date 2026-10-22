@@ -63,10 +63,31 @@ class_name RvlTapTroupe extends GameEngine
 
 var next_step: int = -1
 
+var polymeter_start: int = -1
+var polymeter_end: int = -1
+var is_polymeter := false
+
+func switch_rhythm(current_tick: int, taps: int = 3) -> void:
+	
+	$Sounds/VoiceReady0.play()
+	root.metronome.schedule_callable(current_tick + 48, $Sounds/VoiceReady1.play)
+	root.metronome.schedule_callable(current_tick + 96, $Sounds/VoiceAnd.play)
+	
+	polymeter_start = current_tick + 48
+	polymeter_end = polymeter_start + 48 + (taps - 1)*32
+	
+	print("Ready!", polymeter_start, "-", polymeter_end)
+
+
 func on_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
-		$Sounds/Step0.play()
+		
+		if cue.metadata.get("whip"):
+			$Sounds/Whip.play()
+		else:
+			$Sounds/Step0.play()
+		
 	else:
 		$Sounds/Outofsync.play()
 
@@ -84,10 +105,44 @@ func engine_process() -> void:
 	
 	if root.metronome.tick >= next_step:
 		
-		var cue = InputTracker.Cue.new(next_step, on_input, on_miss, self)
-		root.input_tracker.cues.append(cue)
+		var metadata: Variant = {}
 		
-		next_step += 48
+		if next_step == polymeter_start:
+			# Ready! And..
+			next_step += 48
+			is_polymeter = true
+			root.metronome.schedule_callable(next_step, $Visuals/Tapper0.play_animation, [12, 0.2])
+		elif next_step > polymeter_start and next_step < polymeter_end:
+			# bom bom..
+			next_step += 32
+			
+			var steps_until_end = (polymeter_end - next_step) / 32
+			
+			if steps_until_end == 1:
+				root.metronome.schedule_callable(next_step, $Sounds/VoiceTap0.play)
+			elif steps_until_end == 0:
+				root.metronome.schedule_callable(next_step, $Sounds/VoiceTap1.play)
+			else:
+				root.metronome.schedule_callable(next_step, get_node("Sounds/VoiceBom" + str(steps_until_end % 2)).play)
+			
+			root.metronome.schedule_callable(next_step, $Visuals/Tapper0.play_animation, [6, 0.2])
+		elif next_step == polymeter_end:
+			# TAP!
+			is_polymeter = false
+			next_step += 32
+			metadata = {"whip": true}
+			next_step = roundi(float(next_step) / 48.0) * 48
+			root.metronome.schedule_callable(next_step, $Sounds/VoiceTap2.play)
+			root.metronome.schedule_callable(next_step, $Visuals/Tapper0.play_animation, [5, 0.2])
+		else:
+			# Regular rhythm. Tap every beat
+			next_step += 48
+			root.metronome.schedule_callable(next_step, $Visuals/Tapper0.play_animation, [4, 0.2])
+		
+		#root.metronome.schedule_callable(next_step, $Sounds/Step1.play)
+		var cue = InputTracker.Cue.new(next_step, on_input, on_miss, self)
+		cue.metadata = metadata
+		root.input_tracker.cues.append(cue)
 
 
 func engine_handle_inputs() -> void:
@@ -98,4 +153,4 @@ func engine_handle_inputs() -> void:
 		
 		if responses.is_empty():
 			$Sounds/Boing.play()
-			print('Unnecessary tap.')
+			#print(root.metronome.tick)

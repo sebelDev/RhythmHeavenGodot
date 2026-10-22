@@ -35,6 +35,11 @@
 [ext_resource type="AudioStream" uid="uid://b3s8it1ho2oxk" path="res://assets/audio/sfx/rvl_taptroupe/whip.wav" id="33_kllpc"]
 [ext_resource type="AudioStream" uid="uid://jsf0eg8br5qt" path="res://assets/audio/sfx/rvl_taptroupe/whoo.wav" id="34_fmiri"]
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_y5s42"]
+streams_count = 2
+stream_0/stream = ExtResource("24_jowfc")
+stream_1/stream = ExtResource("25_e6owc")
+
 [node name="TapTroupe" unique_id=630922295 instance=ExtResource("1_ft6nl")]
 script = ExtResource("2_6ebdy")
 screen_size = Vector2(834, 456)
@@ -80,7 +85,7 @@ index = 24
 render_mode = 1
 
 [node name="FrameBottom" parent="Visuals" index="7" unique_id=1000798356 instance=ExtResource("2_sipsv")]
-position = Vector2(-96, -285)
+position = Vector2(-96, -283)
 bxcad = ExtResource("3_2gppw")
 index = 25
 render_mode = 1
@@ -134,6 +139,7 @@ stream = ExtResource("16_cem74")
 
 [node name="Outofsync" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1158894499]
 stream = ExtResource("17_20per")
+pitch_scale = 9.0
 
 [node name="Popper" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1752774620]
 stream = ExtResource("18_fjw7e")
@@ -153,35 +159,32 @@ stream = ExtResource("22_e8iqq")
 [node name="Vilalger" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=937391889]
 stream = ExtResource("23_0iw0b")
 
-[node name="VoiceAnd0" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=830830016]
-stream = ExtResource("24_jowfc")
+[node name="VoiceAnd" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=830830016]
+stream = SubResource("AudioStreamRandomizer_y5s42")
 
-[node name="VoiceAnd1" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=784524681]
-stream = ExtResource("25_e6owc")
-
-[node name="VoiceBom0" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=103016229]
+[node name="VoiceBom0" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=103016229]
 stream = ExtResource("26_00cmw")
 
-[node name="VoiceBom1" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=1553964542]
+[node name="VoiceBom1" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=1553964542]
 stream = ExtResource("27_52jf3")
 
-[node name="VoiceReady0" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=419220324]
+[node name="VoiceReady0" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=419220324]
 stream = ExtResource("28_qomhb")
 
-[node name="VoiceReady1" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=600777125]
+[node name="VoiceReady1" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=600777125]
 stream = ExtResource("29_qpqio")
 
-[node name="VoiceTap0" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=1979892472]
+[node name="VoiceTap0" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=1979892472]
 stream = ExtResource("30_6x6bf")
 
-[node name="VoiceTap1" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=464652798]
+[node name="VoiceTap1" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=464652798]
 stream = ExtResource("31_47uqf")
 
-[node name="VoiceTap2" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=779374706]
+[node name="VoiceTap2" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=779374706]
 stream = ExtResource("32_4nplb")
 
-[node name="Whip" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=1267987407]
+[node name="Whip" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=1267987407]
 stream = ExtResource("33_kllpc")
 
-[node name="Whoo" type="AudioStreamPlayer" parent="Sounds" index="26" unique_id=1693061950]
+[node name="Whoo" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=1693061950]
 stream = ExtResource("34_fmiri")
