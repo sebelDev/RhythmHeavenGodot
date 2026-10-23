@@ -5,6 +5,8 @@ assets/audio/.DS_Store
 */.DS_Store
 **/.DS_Store
 **.DS_Store
+assets/.DS_Store
+assets/audio/sfx/.DS_Store
 
 # Godot 4+ specific ignores
 .godot/
