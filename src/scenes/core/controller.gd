@@ -51,6 +51,18 @@ func is_touchscreen_just_released() -> bool:
 	return false
 
 
+func is_touchscreen_just_pressed() -> bool:
+	
+	if not (allow_touchscreen and enabled):
+		return false
+	
+	for action in TOUCHSCREEN_ACTIONS:
+		if Input.is_action_just_pressed(action):
+			return true
+	
+	return false
+
+
 ## TODO: get a better name for this variable
 func is_last_movement_a_flick() -> bool:
 	

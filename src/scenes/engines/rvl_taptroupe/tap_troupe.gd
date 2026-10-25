@@ -75,7 +75,7 @@ func switch_rhythm(current_tick: int, taps: int = 3) -> void:
 	root.metronome.schedule_callable(current_tick + 96, $Sounds/VoiceAnd.play)
 	
 	polymeter_start = current_tick + 48
-	polymeter_end = polymeter_start + 48 + (taps - 1)*32
+	polymeter_end = polymeter_start + 48 + (taps - 1)*36
 	
 	print("Ready!", polymeter_start, "-", polymeter_end)
 
@@ -140,9 +140,9 @@ func engine_process() -> void:
 			
 		elif next_step > polymeter_start and next_step < polymeter_end:
 			# bom bom..
-			next_step += 32
+			next_step += 36
 			
-			var steps_until_end = (polymeter_end - next_step) / 32
+			var steps_until_end = (polymeter_end - next_step) / 36
 			
 			if steps_until_end == 1:
 				root.metronome.schedule_callable(next_step, $Sounds/VoiceTap0.play)
@@ -156,8 +156,8 @@ func engine_process() -> void:
 		elif next_step == polymeter_end:
 			# TAP!
 			is_polymeter = false
-			next_step += 32
 			metadata.set("whip", true)
+			next_step += 36
 			next_step = roundi(float(next_step) / 48.0) * 48
 			root.metronome.schedule_callable(next_step, $Sounds/VoiceTap2.play)
 			root.metronome.schedule_callable(next_step, $Visuals/Tapper0.play_animation, [5, 0.2])

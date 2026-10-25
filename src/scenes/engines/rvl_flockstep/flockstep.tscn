@@ -1,0 +1,165 @@
+[gd_scene format=3 uid="uid://bwjk1djnb0exw"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_ux84d"]
+[ext_resource type="Script" uid="uid://sgpdchtfbq2h" path="res://src/scenes/engines/rvl_flockstep/flockstep.gd" id="2_sg521"]
+[ext_resource type="AudioStream" uid="uid://its3h6gmce7c" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000000.wav" id="3_7u5ly"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="3_61cfa"]
+[ext_resource type="AudioStream" uid="uid://hmd213jg85gg" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000A.wav" id="4_dqplk"]
+[ext_resource type="Resource" uid="uid://dt3hqrdmd0q8a" path="res://assets/sprites/games/rvl_flockstep/birds_i.tres" id="4_yeeol"]
+[ext_resource type="Texture2D" uid="uid://bfbsaj0mmow3u" path="res://assets/sprites/games/rvl_flockstep/SOME01_2026-10-25_15-52-11.png" id="5_drh2b"]
+[ext_resource type="AudioStream" uid="uid://cif7s3ttc8o07" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000B.wav" id="5_p0syu"]
+[ext_resource type="AudioStream" uid="uid://b6ki73ecsxg7i" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000C.wav" id="6_gx4p8"]
+[ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="6_r2x0b"]
+[ext_resource type="AudioStream" uid="uid://c3rfawv5tw3jj" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000D.wav" id="7_64by1"]
+[ext_resource type="Resource" uid="uid://boidyg4qxgve3" path="res://assets/sprites/games/rvl_flockstep/birds_bg.tres" id="7_ychjt"]
+[ext_resource type="AudioStream" uid="uid://ni2kypwdxuxq" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000E.wav" id="8_ye22i"]
+[ext_resource type="AudioStream" uid="uid://dauissiht1tmg" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_0000000F.wav" id="9_o2ka3"]
+[ext_resource type="AudioStream" uid="uid://s6r4l0lhmyjo" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000001.wav" id="10_vjwuv"]
+[ext_resource type="AudioStream" uid="uid://cw456gpwkerpd" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000002.wav" id="11_8mari"]
+[ext_resource type="AudioStream" uid="uid://ccpcu4xtqwk4n" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000003.wav" id="12_5paeq"]
+[ext_resource type="AudioStream" uid="uid://o8eeaoee85s8" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000004.wav" id="13_pe2q3"]
+[ext_resource type="AudioStream" uid="uid://dpopas1bmimce" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000005.wav" id="14_jm44c"]
+[ext_resource type="AudioStream" uid="uid://dfx4b3p54wywj" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000006.wav" id="15_3n0aq"]
+[ext_resource type="AudioStream" uid="uid://luoch0u2dpht" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000007.wav" id="16_vkncg"]
+[ext_resource type="AudioStream" uid="uid://bdcuhh2612si7" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000008.wav" id="17_ojsvn"]
+[ext_resource type="AudioStream" uid="uid://vqol8k2tphpm" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000009.wav" id="18_tbhue"]
+[ext_resource type="AudioStream" uid="uid://db3yv5cjmmllq" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000010.wav" id="19_ib1a6"]
+[ext_resource type="AudioStream" uid="uid://bt3sbq5sv3cjn" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000011.wav" id="20_uofum"]
+[ext_resource type="AudioStream" uid="uid://3ynjphraglxh" path="res://assets/audio/sfx/rvl_flockstep/GROUP_MANY_BIRD_00000012.wav" id="21_24gtu"]
+
+[node name="Flockstep" unique_id=630922295 instance=ExtResource("1_ux84d")]
+script = ExtResource("2_sg521")
+screen_size = Vector2(834, 456)
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=484672589]
+
+[node name="Hm" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1624761384]
+stream = ExtResource("3_7u5ly")
+bus = &"Game0"
+
+[node name="Pop" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1535702593]
+stream = ExtResource("4_dqplk")
+bus = &"Game0"
+
+[node name="Crunch" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=175433492]
+stream = ExtResource("5_p0syu")
+bus = &"Game0"
+
+[node name="Rustle" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1706489794]
+stream = ExtResource("6_gx4p8")
+bus = &"Game0"
+
+[node name="Tap" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1612389918]
+stream = ExtResource("7_64by1")
+bus = &"Game0"
+
+[node name="CartoonStump0" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1256347798]
+stream = ExtResource("8_ye22i")
+bus = &"Game0"
+
+[node name="ManyBirdsFly" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=2091734720]
+stream = ExtResource("9_o2ka3")
+bus = &"Game0"
+
+[node name="EchoeySlam0" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=575370357]
+stream = ExtResource("10_vjwuv")
+bus = &"Game0"
+
+[node name="EchoeySlam1" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=62651566]
+stream = ExtResource("11_8mari")
+bus = &"Game0"
+
+[node name="Bump" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1966539618]
+stream = ExtResource("12_5paeq")
+bus = &"Game0"
+
+[node name="ManyBirdsFlyQuick" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1451301228]
+stream = ExtResource("13_pe2q3")
+bus = &"Game0"
+
+[node name="JumpCue0" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1816739958]
+stream = ExtResource("14_jm44c")
+bus = &"Game0"
+
+[node name="JumpCue1" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1689544337]
+stream = ExtResource("15_3n0aq")
+bus = &"Game0"
+
+[node name="JumpCue2" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1750921810]
+stream = ExtResource("16_vkncg")
+bus = &"Game0"
+
+[node name="Quack" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=414586799]
+stream = ExtResource("17_ojsvn")
+bus = &"Game0"
+
+[node name="Smack" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=849806234]
+stream = ExtResource("18_tbhue")
+bus = &"Game0"
+
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1950659379]
+stream = ExtResource("19_ib1a6")
+bus = &"Game0"
+
+[node name="Sheath" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=1343688862]
+stream = ExtResource("20_uofum")
+bus = &"Game0"
+
+[node name="JumpCue3" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=611748728]
+stream = ExtResource("21_24gtu")
+bus = &"Game0"
+
+[node name="Some0120261025155211" type="Sprite2D" parent="." index="2" unique_id=1534757693]
+modulate = Color(1, 1, 1, 0.2509804)
+texture = ExtResource("5_drh2b")
+
+[node name="Visuals" type="Node2D" parent="." index="3" unique_id=1968507323]
+
+[node name="Flock" type="Node2D" parent="Visuals" index="0" unique_id=283916277]
+
+[node name="Camera2D" type="Camera2D" parent="Visuals/Flock" index="0" unique_id=801307415]
+position_smoothing_enabled = true
+position_smoothing_speed = 60.0
+
+[node name="Background" parent="Visuals/Flock" index="1" unique_id=751260117 instance=ExtResource("3_61cfa")]
+position = Vector2(-513, -512)
+bxcad = ExtResource("7_ychjt")
+index = 1
+
+[node name="Bird0" parent="Visuals/Flock" index="2" unique_id=646150614 instance=ExtResource("3_61cfa")]
+z_as_relative = false
+position = Vector2(-615, -413)
+bxcad = ExtResource("4_yeeol")
+index = 8
+frame = 12.0
+render_mode = 1
+
+[node name="Bird1" parent="Visuals/Flock" index="3" unique_id=1553359997 instance=ExtResource("3_61cfa")]
+z_as_relative = false
+position = Vector2(-535, -413)
+bxcad = ExtResource("4_yeeol")
+index = 8
+frame = 12.0
+render_mode = 1
+
+[node name="Bird3" parent="Visuals/Flock" index="4" unique_id=844649645 instance=ExtResource("3_61cfa")]
+z_as_relative = false
+position = Vector2(-375, -413)
+bxcad = ExtResource("4_yeeol")
+index = 8
+frame = 12.0
+render_mode = 1
+
+[node name="Bird2" parent="Visuals" index="1" unique_id=938407641 instance=ExtResource("3_61cfa")]
+z_as_relative = false
+position = Vector2(-455, -413)
+bxcad = ExtResource("4_yeeol")
+index = 8
+frame = 12.0
+render_mode = 1
+
+[node name="You" parent="Visuals" index="2" unique_id=423304839 instance=ExtResource("3_61cfa")]
+position = Vector2(-472, -392)
+bxcad = ExtResource("6_r2x0b")
+index = 14
+render_mode = 1

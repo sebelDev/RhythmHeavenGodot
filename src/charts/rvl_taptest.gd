@@ -19,13 +19,13 @@ func run(engine: GameEngine = null) -> void:
 		await rest_b(1)
 	
 	await rest_b(2)
-	engine.switch_rhythm(current_tick, 6)
+	engine.switch_rhythm(current_tick, 3)
 	
 	await rest_b(8)
+	engine.switch_rhythm(current_tick, 6)
+	
+	await rest_b(12)
 	engine.switch_rhythm(current_tick, 12)
 	
 	await rest_b(12)
-	engine.switch_rhythm(current_tick, 3)
-	
-	await rest_b(12)
-	engine.switch_rhythm(current_tick, 9)
+	engine.switch_rhythm(current_tick, 18)

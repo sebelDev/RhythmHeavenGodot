@@ -243,6 +243,32 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 	return responses
 
 
+## Returns a list of [Cue]s at [param tick].[br]
+## If [param engine] is specified, only cues of that engine will be returned.
+func get_cues_at(tick: int, engine: GameEngine = null) -> Array[Cue]:
+	
+	var result: Array[Cue] = []
+	
+	for c in cues:
+		if c.tick == tick:
+			if engine == null or c.engine == engine:
+				result.append(c)
+				cues.erase(c)
+	
+	return result
+
+
+## See [member get_cues_at].
+func remove_cues_at(tick: int, engine: GameEngine = null) -> Array[Cue]:
+	
+	var removed: Array[Cue] = get_cues_at(tick, engine)
+	
+	for c in removed:
+		cues.erase(c)
+	
+	return removed
+
+
 ## Sets up the skill star to be collected
 func set_skill_star(current_tick: int, at: int) -> void:
 	

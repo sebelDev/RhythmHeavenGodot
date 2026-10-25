@@ -1,0 +1,162 @@
+[gd_scene format=3 uid="uid://cty5gaq28wbsx"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_cmwfi"]
+[ext_resource type="Script" uid="uid://8du3qnu3g2em" path="res://src/scenes/engines/ntr_karateman/karate_man_ds.gd" id="2_rbafi"]
+[ext_resource type="Texture2D" uid="uid://cfaxr16hree4y" path="res://assets/sprites/games/ntr_karateman/180px-Screenshot_DS_Karate_Man_Remix_8.png" id="2_wv17e"]
+[ext_resource type="AudioStream" uid="uid://d1g0883engyqt" path="res://assets/audio/sfx/ntr_karateman/00C7_02FA.wav" id="4_ehd74"]
+[ext_resource type="AudioStream" uid="uid://kve1dcy5un3a" path="res://assets/audio/sfx/ntr_karateman/00C7_02FF.wav" id="5_tbwen"]
+[ext_resource type="AudioStream" uid="uid://uvh556omjks2" path="res://assets/audio/sfx/ntr_karateman/00C7_016A.wav" id="6_cbvol"]
+[ext_resource type="AudioStream" uid="uid://rq1rn8yks43r" path="res://assets/audio/sfx/ntr_karateman/00C7_016B.wav" id="7_wbgds"]
+[ext_resource type="AudioStream" uid="uid://dx3yhhp8si13r" path="res://assets/audio/sfx/ntr_karateman/00C7_016C.wav" id="8_2e5bb"]
+[ext_resource type="AudioStream" uid="uid://bsoah3wuw4vw3" path="res://assets/audio/sfx/ntr_karateman/00C7_016D.wav" id="9_y70do"]
+[ext_resource type="AudioStream" uid="uid://8c07keuw3b7t" path="res://assets/audio/sfx/ntr_karateman/00C7_016E.wav" id="10_vk3wg"]
+[ext_resource type="AudioStream" uid="uid://dpu1rfcmcwnqs" path="res://assets/audio/sfx/ntr_karateman/00C7_016F.wav" id="11_g82nm"]
+[ext_resource type="AudioStream" uid="uid://c71bwbeo7dh4v" path="res://assets/audio/sfx/ntr_karateman/00C7_0162.wav" id="12_btd88"]
+[ext_resource type="AudioStream" uid="uid://bgqeqbrwwfyt6" path="res://assets/audio/sfx/ntr_karateman/00C7_0163.wav" id="13_4ryy7"]
+[ext_resource type="AudioStream" uid="uid://c1166aqkj66g4" path="res://assets/audio/sfx/ntr_karateman/00C7_0164.wav" id="14_ixtvd"]
+[ext_resource type="AudioStream" uid="uid://dl6bx81i1bqvn" path="res://assets/audio/sfx/ntr_karateman/00C7_0165.wav" id="15_wy5yl"]
+[ext_resource type="AudioStream" uid="uid://d0pv1tcbbaofg" path="res://assets/audio/sfx/ntr_karateman/00C7_0169.wav" id="16_tj5m0"]
+[ext_resource type="AudioStream" uid="uid://bkkdgx01fvcf0" path="res://assets/audio/sfx/ntr_karateman/00C7_0170.wav" id="17_mxbc0"]
+[ext_resource type="AudioStream" uid="uid://c67bre21o6wxj" path="res://assets/audio/sfx/ntr_karateman/00C7_0171.wav" id="18_g8dgk"]
+[ext_resource type="AudioStream" uid="uid://fiyvx6gx03xq" path="res://assets/audio/sfx/ntr_karateman/00C7_0172.wav" id="19_1daa7"]
+[ext_resource type="AudioStream" uid="uid://cq3otg3haevvg" path="res://assets/audio/sfx/ntr_karateman/00C7_0173.wav" id="20_0mo2t"]
+[ext_resource type="AudioStream" uid="uid://dbkxj3hbcjtj" path="res://assets/audio/sfx/ntr_karateman/00C7_0174.wav" id="21_1p6qf"]
+[ext_resource type="AudioStream" uid="uid://df1f0skmcwsf8" path="res://assets/audio/sfx/ntr_karateman/00C7_0175.wav" id="22_paka0"]
+[ext_resource type="AudioStream" uid="uid://b764djq71qi51" path="res://assets/audio/sfx/ntr_karateman/00C7_0315.wav" id="23_h7d5q"]
+[ext_resource type="AudioStream" uid="uid://bhkb6ictbl682" path="res://assets/audio/sfx/ntr_karateman/barrel.wav" id="24_pc318"]
+[ext_resource type="AudioStream" uid="uid://jqbmtgvqs5p7" path="res://assets/audio/sfx/ntr_karateman/barrelBreak.ogg" id="25_bmjcq"]
+[ext_resource type="AudioStream" uid="uid://dekbec5ak0ire" path="res://assets/audio/sfx/ntr_karateman/drum.wav" id="26_cvang"]
+[ext_resource type="AudioStream" uid="uid://bo8ftse4hn22g" path="res://assets/audio/sfx/ntr_karateman/fly.wav" id="27_fg70f"]
+[ext_resource type="AudioStream" uid="uid://dir8rgc3kj3ia" path="res://assets/audio/sfx/ntr_karateman/glass.wav" id="28_7kxk6"]
+[ext_resource type="AudioStream" uid="uid://cw63rabf0rnq5" path="res://assets/audio/sfx/ntr_karateman/lightbulbHit.ogg" id="29_38fa7"]
+[ext_resource type="AudioStream" uid="uid://clygfab8nu6ff" path="res://assets/audio/sfx/ntr_karateman/lightbulbOut.ogg" id="30_4lqii"]
+[ext_resource type="AudioStream" uid="uid://k2s7akhny8sc" path="res://assets/audio/sfx/ntr_karateman/pot.wav" id="31_3c6g6"]
+[ext_resource type="AudioStream" uid="uid://bdfibaatkrfqy" path="res://assets/audio/sfx/ntr_karateman/potHit.ogg" id="32_snahc"]
+[ext_resource type="AudioStream" uid="uid://w874yhvog1fh" path="res://assets/audio/sfx/ntr_karateman/potOffbeatOut.ogg" id="33_v156b"]
+[ext_resource type="AudioStream" uid="uid://di3fxr44pruf5" path="res://assets/audio/sfx/ntr_karateman/voice_hit3_0.wav" id="34_rexbr"]
+[ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="34_tbwen"]
+[ext_resource type="AudioStream" uid="uid://bm1af37yjsh8e" path="res://assets/audio/sfx/ntr_karateman/voice_hit3_1.wav" id="35_82o2b"]
+[ext_resource type="AudioStream" uid="uid://daspukjengq58" path="res://assets/audio/sfx/ntr_karateman/voice_kick.wav" id="36_03pfa"]
+[ext_resource type="AudioStream" uid="uid://bbjjlji7mjumt" path="res://assets/audio/sfx/ntr_karateman/voice_punch1.wav" id="37_fomlv"]
+[ext_resource type="AudioStream" uid="uid://g2epgonmrgem" path="res://assets/audio/sfx/ntr_karateman/voice_punch.wav" id="38_scaq0"]
+[ext_resource type="AudioStream" uid="uid://frah6yyj1mtd" path="res://assets/audio/sfx/ntr_karateman/whoosh.wav" id="39_fhkpj"]
+
+[node name="KarateManDS" unique_id=630922295 instance=ExtResource("1_cmwfi")]
+script = ExtResource("2_rbafi")
+
+[node name="180PxScreenshotDsKarateManRemix8" type="Sprite2D" parent="." index="1" unique_id=549475265]
+texture = ExtResource("2_wv17e")
+centered = false
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=757882233]
+
+[node name="00c702fa" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=460769714]
+stream = ExtResource("4_ehd74")
+
+[node name="00c702ff" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=372302179]
+stream = ExtResource("5_tbwen")
+
+[node name="00c7016a" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1347849189]
+stream = ExtResource("6_cbvol")
+
+[node name="00c7016b" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1036541077]
+stream = ExtResource("7_wbgds")
+
+[node name="00c7016c" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=116953349]
+stream = ExtResource("8_2e5bb")
+
+[node name="00c7016d" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1717882150]
+stream = ExtResource("9_y70do")
+
+[node name="00c7016e" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=711751724]
+stream = ExtResource("10_vk3wg")
+
+[node name="00c7016f" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1401067872]
+stream = ExtResource("11_g82nm")
+
+[node name="00c70162" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1545497729]
+stream = ExtResource("12_btd88")
+
+[node name="00c70163" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1361049735]
+stream = ExtResource("13_4ryy7")
+
+[node name="00c70164" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1477690231]
+stream = ExtResource("14_ixtvd")
+
+[node name="00c70165" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1768478885]
+stream = ExtResource("15_wy5yl")
+
+[node name="00c70169" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=803648619]
+stream = ExtResource("16_tj5m0")
+
+[node name="00c70170" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1159199417]
+stream = ExtResource("17_mxbc0")
+
+[node name="00c70171" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1752884322]
+stream = ExtResource("18_g8dgk")
+
+[node name="00c70172" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1388784232]
+stream = ExtResource("19_1daa7")
+
+[node name="00c70173" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=534501763]
+stream = ExtResource("20_0mo2t")
+
+[node name="00c70174" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=907612723]
+stream = ExtResource("21_1p6qf")
+
+[node name="00c70175" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=28421165]
+stream = ExtResource("22_paka0")
+
+[node name="00c70315" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=2132615195]
+stream = ExtResource("23_h7d5q")
+
+[node name="Barrel" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=654041808]
+stream = ExtResource("24_pc318")
+
+[node name="BarrelBreak" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=1376543573]
+stream = ExtResource("25_bmjcq")
+
+[node name="Drum" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=609465484]
+stream = ExtResource("26_cvang")
+
+[node name="Fly" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=1172012411]
+stream = ExtResource("27_fg70f")
+
+[node name="Glass" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=741052259]
+stream = ExtResource("28_7kxk6")
+
+[node name="LightbulbHit" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=920886680]
+stream = ExtResource("29_38fa7")
+
+[node name="LightbulbOut" type="AudioStreamPlayer" parent="Sounds" index="26" unique_id=417422979]
+stream = ExtResource("30_4lqii")
+
+[node name="Pot" type="AudioStreamPlayer" parent="Sounds" index="27" unique_id=384546338]
+stream = ExtResource("31_3c6g6")
+
+[node name="PotHit" type="AudioStreamPlayer" parent="Sounds" index="28" unique_id=1735947006]
+stream = ExtResource("32_snahc")
+
+[node name="PotOffbeatOut" type="AudioStreamPlayer" parent="Sounds" index="29" unique_id=220329276]
+stream = ExtResource("33_v156b")
+
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="30" unique_id=1945983062]
+stream = ExtResource("34_tbwen")
+
+[node name="VoiceHit30" type="AudioStreamPlayer" parent="Sounds" index="31" unique_id=313779680]
+stream = ExtResource("34_rexbr")
+
+[node name="VoiceHit31" type="AudioStreamPlayer" parent="Sounds" index="32" unique_id=1100134057]
+stream = ExtResource("35_82o2b")
+
+[node name="VoiceKick" type="AudioStreamPlayer" parent="Sounds" index="33" unique_id=1689847752]
+stream = ExtResource("36_03pfa")
+
+[node name="VoicePunch1" type="AudioStreamPlayer" parent="Sounds" index="34" unique_id=451368873]
+stream = ExtResource("37_fomlv")
+
+[node name="VoicePunch" type="AudioStreamPlayer" parent="Sounds" index="35" unique_id=1514342021]
+stream = ExtResource("38_scaq0")
+
+[node name="PunchFree" type="AudioStreamPlayer" parent="Sounds" index="36" unique_id=1168723860]
+stream = ExtResource("39_fhkpj")

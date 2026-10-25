@@ -34,104 +34,141 @@
 [ext_resource type="AudioStream" uid="uid://djl3ij06w1fo0" path="res://assets/audio/sfx/xci_germaerobics/bacteria_00_sign_voice_e_02.fj.wav" id="32_y524p"]
 [ext_resource type="AudioStream" uid="uid://rkruybar2jvw" path="res://assets/audio/sfx/xci_germaerobics/bacteria_00_sign_voice_e_03.fj.wav" id="33_h5u6g"]
 [ext_resource type="AudioStream" uid="uid://r0lut7xuvsjb" path="res://assets/audio/sfx/xci_germaerobics/bacteria_00_siren_whistle_00.fj.wav" id="34_2slpr"]
+[ext_resource type="Texture2D" uid="uid://bgiixewfwl5ht" path="res://assets/sprites/games/xci_germaerobics/refernece.png" id="35_80myp"]
 
 [node name="HopStopNRoll" unique_id=630922295 instance=ExtResource("1_mof51")]
 script = ExtResource("2_mof51")
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=1015969244]
 
-[node name="Bacteria00FriendsDown00_fj" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1248469067]
+[node name="FriendsDown" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1248469067]
 stream = ExtResource("3_11ktj")
+bus = &"Game0"
 
-[node name="Bacteria00FriendsRest00_fj" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=759623050]
+[node name="FriendsRest" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=759623050]
 stream = ExtResource("4_80myp")
+bus = &"Game0"
 
-[node name="Bacteria00FriendsUp00_fj" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=907317849]
+[node name="FriendsUp" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=907317849]
 stream = ExtResource("5_hgjxq")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceA00_fj" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1375195387]
 stream = ExtResource("6_1nwvh")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceA01_fj" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=999710571]
 stream = ExtResource("7_psyjm")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceB00_fj" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1171402853]
 stream = ExtResource("8_br8p4")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceC00_fj" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1186096091]
 stream = ExtResource("9_m5k2b")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceC01_fj" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1430413970]
 stream = ExtResource("10_vt7mo")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceC02_fj" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=537388340]
 stream = ExtResource("11_klo5l")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceE00_fj" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=880343528]
 stream = ExtResource("12_ff5bm")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceE01_fj" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1505356794]
 stream = ExtResource("13_2td3x")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceE02_fj" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=120284696]
 stream = ExtResource("14_7pdxg")
+bus = &"Game0"
 
 [node name="Bacteria00FriendsVoiceE03_fj" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1135075700]
 stream = ExtResource("15_3jr1m")
+bus = &"Game0"
 
 [node name="VoiceFree" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=79211697]
 stream = ExtResource("16_dtqqi")
+bus = &"Game0"
 
 [node name="VoiceMiss" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=504919997]
 stream = ExtResource("17_udwwe")
+bus = &"Game0"
 
 [node name="VoiceSlip" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=433055141]
 stream = ExtResource("18_ceumr")
+bus = &"Game0"
 
 [node name="PlayerDown" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=758444240]
 stream = ExtResource("19_g7w5w")
+bus = &"Game0"
 
 [node name="PlayerUp" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=1432294390]
 stream = ExtResource("20_tobs5")
+bus = &"Game0"
 
 [node name="Okay0" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=1607545178]
 stream = ExtResource("21_6bpwa")
+bus = &"Game0"
 
 [node name="Okay1" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=261712529]
 stream = ExtResource("22_draqh")
+bus = &"Game0"
 
 [node name="Countout0" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=1454924503]
 stream = ExtResource("23_cxn8w")
+bus = &"Game0"
 
 [node name="Countout1" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=718047731]
 stream = ExtResource("24_28tqv")
+bus = &"Game0"
 
 [node name="Countout2" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=428917865]
 stream = ExtResource("25_d447k")
+bus = &"Game0"
 
 [node name="Countout3" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=886556493]
 stream = ExtResource("26_a1nb5")
+bus = &"Game0"
 
 [node name="FastCue0" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=440952079]
 stream = ExtResource("27_js4fw")
+bus = &"Game0"
 
 [node name="FastCue1" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=1023849735]
 stream = ExtResource("28_iqhsw")
+bus = &"Game0"
 
 [node name="FastCue2" type="AudioStreamPlayer" parent="Sounds" index="26" unique_id=650496668]
 stream = ExtResource("29_l212s")
+bus = &"Game0"
 
 [node name="SlowCue0" type="AudioStreamPlayer" parent="Sounds" index="27" unique_id=2030475891]
 stream = ExtResource("30_t1nra")
+bus = &"Game0"
 
 [node name="SlowCue1" type="AudioStreamPlayer" parent="Sounds" index="28" unique_id=917707169]
 stream = ExtResource("31_mtm2i")
+bus = &"Game0"
 
 [node name="SlowCue2" type="AudioStreamPlayer" parent="Sounds" index="29" unique_id=1320603628]
 stream = ExtResource("32_y524p")
+bus = &"Game0"
 
 [node name="SlowCue3" type="AudioStreamPlayer" parent="Sounds" index="30" unique_id=217482390]
 stream = ExtResource("33_h5u6g")
+bus = &"Game0"
 
 [node name="SirenWhistle" type="AudioStreamPlayer" parent="Sounds" index="31" unique_id=41653613]
 stream = ExtResource("34_2slpr")
+bus = &"Game0"
+
+[node name="Refernece" type="Sprite2D" parent="." index="2" unique_id=1756714981]
+texture = ExtResource("35_80myp")
+centered = false

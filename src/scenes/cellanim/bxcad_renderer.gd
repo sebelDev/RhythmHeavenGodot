@@ -33,6 +33,8 @@ signal animation_complete
 
 @export var render_mode := RenderMode.SPRITE
 
+@export var texture_override: Texture2D
+
 @export_tool_button("Render", "CanvasItem") var r = render
 @export_tool_button("Clear children", "Remove") var c = clear
 
@@ -107,6 +109,7 @@ func render() -> void:
 				
 				if current_frame >= frame:
 					exceeded = true
+					print(current_frame, ", ", frame)
 					break
 				
 				current_frame += s.duration
@@ -119,6 +122,7 @@ func render() -> void:
 				step = animation.steps[-1]
 			
 			sprite = bxcad.sprites[step.sprite]
+			print(step.sprite, sprite)
 		
 		
 		var i = 0
@@ -126,7 +130,10 @@ func render() -> void:
 			var spritepart = Sprite2D.new()
 			spritepart.add_to_group("Sprite")
 			
-			spritepart.texture = bxcad.texture
+			if texture_override != null:
+				spritepart.texture = texture_override
+			else:
+				spritepart.texture = bxcad.texture
 			
 			# Duuuuude
 			spritepart.centered = false
@@ -146,7 +153,7 @@ func render() -> void:
 			spritepart.flip_v = part.flip_y
 			
 			spritepart.modulate = part.multiply_color
-			spritepart.modulate.a = part.opacity
+			spritepart.modulate.a = part.opacity / 255.0
 			
 			spritepart.name = "Part%s" % i
 			

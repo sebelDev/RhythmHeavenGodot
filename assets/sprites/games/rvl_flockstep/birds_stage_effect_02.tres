@@ -1,0 +1,190 @@
+[gd_resource type="Resource" script_class="BRCAD" format=3]
+
+[ext_resource type="Script" path="res://src/scripts/bxcad/animation.gd" id="1_6ntay"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/animation_step.gd" id="2_bpdtd"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/brcad.gd" id="3_a6yav"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/sprite.gd" id="4_yi8c1"]
+[ext_resource type="Script" path="res://src/scripts/bxcad/spritepart.gd" id="5_p72lp"]
+
+[sub_resource type="Resource" id="Resource_fnfhv"]
+script = ExtResource("2_bpdtd")
+duration = 2
+scale = Vector2(1.4, 1.4)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_2kxkl"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.35, 1.35)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_rd52u"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.3, 1.3)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_sseb3"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.25, 1.25)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_kur62"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.2, 1.2)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_e6qks"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.15, 1.15)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_r83ih"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.1, 1.1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_ctia8"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1.05, 1.05)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_0rvgr"]
+script = ExtResource("2_bpdtd")
+duration = 1
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_00xas"]
+script = ExtResource("2_bpdtd")
+duration = 2
+unk0 = 50
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_6qujr"]
+script = ExtResource("2_bpdtd")
+duration = 2
+unk0 = 35
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_b0txq"]
+script = ExtResource("2_bpdtd")
+duration = 2
+unk0 = 20
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_l8h8y"]
+script = ExtResource("2_bpdtd")
+duration = 2
+unk0 = 10
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_4q1vo"]
+script = ExtResource("2_bpdtd")
+duration = 30
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_r4es6"]
+script = ExtResource("1_6ntay")
+steps = Array[ExtResource("2_bpdtd")]([SubResource("Resource_fnfhv"), SubResource("Resource_2kxkl"), SubResource("Resource_rd52u"), SubResource("Resource_sseb3"), SubResource("Resource_kur62"), SubResource("Resource_e6qks"), SubResource("Resource_r83ih"), SubResource("Resource_ctia8"), SubResource("Resource_0rvgr"), SubResource("Resource_00xas"), SubResource("Resource_6qujr"), SubResource("Resource_b0txq"), SubResource("Resource_l8h8y"), SubResource("Resource_4q1vo")])
+
+[sub_resource type="Resource" id="Resource_np3aj"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(16, 488, 8, 8)
+pos = Vector2i(96, 147)
+scale = Vector2(104, 91.25)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_rny74"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(56, 488, 8, 8)
+pos = Vector2i(425, 648)
+scale = Vector2(3.75, 28.75)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_y8060"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(56, 488, 8, 8)
+pos = Vector2i(674, 648)
+scale = Vector2(3.75, 28.75)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_dh28d"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(8, 8, 496, 328)
+pos = Vector2i(139, 261)
+scale = Vector2(1.503214, 1.503214)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_b7xv1"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(8, 8, 496, 328)
+pos = Vector2i(845, 261)
+scale = Vector2(1.503214, 1.503214)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_nybw2"]
+script = ExtResource("5_p72lp")
+texture_pos = Rect2i(8, 8, 496, 328)
+pos = Vector2i(64965, 261)
+scale = Vector2(1.503214, 1.503214)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_lqgho"]
+script = ExtResource("4_yi8c1")
+parts = Array[ExtResource("5_p72lp")]([SubResource("Resource_np3aj"), SubResource("Resource_rny74"), SubResource("Resource_y8060"), SubResource("Resource_dh28d"), SubResource("Resource_b7xv1"), SubResource("Resource_nybw2")])
+parts_count = 6
+
+[resource]
+script = ExtResource("3_a6yav")
+spritesheet_num = 8
+sprite_count = 1
+sprites = Array[ExtResource("4_yi8c1")]([SubResource("Resource_lqgho")])
+animations = Array[ExtResource("1_6ntay")]([SubResource("Resource_r4es6")])
+timestamp = 20100312
+texture_width = 512
+texture_height = 512

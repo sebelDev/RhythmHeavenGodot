@@ -9,6 +9,29 @@ func _init(r_root) -> void:
 
 func run(engine: GameEngine = null) -> void:
 	
-	await rest_b(2)
 	engine = engine as XciGermAerobics
-	engine.start_aerobics(current_tick)
+	
+	await rest_b(2)
+	engine.c_stop_aerobics(current_tick)
+	await rest_b(4)
+	engine.c_stop_aerobics(current_tick)
+	
+	await rest_b(12)
+	engine.c_start_aerobics(current_tick)
+	await rest_b(30)
+	engine.c_start_slow_aerobics(current_tick)
+	await rest_b(26)
+	engine.c_start_aerobics(current_tick)
+	await rest_b(14)
+	engine.c_start_slow_aerobics(current_tick)
+	await rest_b(6)
+	
+	print('And hack')
+	engine.c_start_aerobics(current_tick)
+	await rest_b(10)
+	engine.c_start_slow_aerobics(current_tick)
+	await rest_b(14)
+	engine.c_start_aerobics(current_tick)
+	
+	await rest_b(12)
+	engine.c_stop_aerobics(current_tick)

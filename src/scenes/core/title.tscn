@@ -29,8 +29,13 @@
 [ext_resource type="AudioStream" uid="uid://bwxtm25ft1faa" path="res://assets/audio/bgm/rvl_remix6.wav" id="23_mi8x1"]
 [ext_resource type="AudioStream" uid="uid://bxdn0cea6e2pb" path="res://assets/audio/practice/fever/TAP.wav" id="25_sfeex"]
 [ext_resource type="Script" uid="uid://dvm1atu1ufket" path="res://src/charts/rvl_taptest.gd" id="25_wpg3o"]
-[ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="27_kfjvm"]
 [ext_resource type="Script" uid="uid://6yehuslo1hxk" path="res://src/charts/xci_germaerobics.gd" id="27_r8mnv"]
+[ext_resource type="Texture2D" uid="uid://20gxg6l22oqs" path="res://assets/sprites/menu/icons/icn_xci_germaerobics.png" id="28_o736a"]
+[ext_resource type="AudioStream" uid="uid://b4kumfbvn3my0" path="res://assets/audio/bgm/xci_germaerobics.wav" id="29_o736a"]
+[ext_resource type="AudioStream" uid="uid://b5ck21lcfe1ok" path="res://assets/audio/practice/ds/practice_common.mp3" id="30_8unxg"]
+[ext_resource type="AudioStream" uid="uid://bcy1k4p5k7exu" path="res://assets/audio/practice/fever/KANTRING.wav" id="30_8urjw"]
+[ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
+[ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -151,21 +156,62 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_544dp"]
 script = ExtResource("10_8x5ib")
-bpm = 126.0
+bpm = 145.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_nd5yw"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("27_kfjvm")
+song = ExtResource("29_o736a")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_544dp")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_p0mp0"]
 script = ExtResource("7_paxtu")
-name = "Hop Stop N Roll"
-id = "xci_hopstopnroll"
+icon = ExtResource("28_o736a")
+name = "Germ Aerobics"
+description = "Join a colony of germs and learn the value of moving together! You're an important part of this forest's ecosystem. "
+id = "xci_germaerobics"
 wavmark = SubResource("Resource_nd5yw")
 chart = ExtResource("27_r8mnv")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_8urjw"]
+script = ExtResource("10_8x5ib")
+bpm = 130.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_olmpe"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("30_8urjw")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_8urjw")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_eda8u"]
+script = ExtResource("7_paxtu")
+name = "Flock Step"
+description = "It's amazing to see so many birds migrating together. Of course, to avoid stepping on each others' toes, they'll need good rhythm... "
+id = "rvl_flockstep"
+wavmark = SubResource("Resource_olmpe")
+chart = ExtResource("30_eda8u")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_8unxg"]
+script = ExtResource("10_8x5ib")
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_o736a"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("30_8unxg")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_8unxg")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_q7rwt"]
+script = ExtResource("7_paxtu")
+name = "Karate Man"
+description = "Who knew karate training could be so brutal? A punch will take care of most things, but those bombs call for a solid kick! "
+id = "ntr_karateman"
+wavmark = SubResource("Resource_o736a")
+chart = ExtResource("30_olmpe")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -185,7 +231,7 @@ text = "this is tibby"
 
 [node name="VBoxContainer" type="GridContainer" parent="." unique_id=643044615]
 offset_left = 629.0
-offset_top = 381.0
+offset_top = 300.0
 offset_right = 1341.0
 offset_bottom = 1067.0
 theme = ExtResource("2_mu1ci")
@@ -267,12 +313,26 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_kfjvm")
 
-[node name="HopStopNRoll" parent="VBoxContainer" unique_id=1177602431 instance=ExtResource("2_5lblj")]
+[node name="GermAerobics" parent="VBoxContainer" unique_id=1177602431 instance=ExtResource("2_5lblj")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_p0mp0")
+
+[node name="Flockstep" parent="VBoxContainer" unique_id=182365822 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_eda8u")
+
+[node name="KarateManDS" parent="VBoxContainer" unique_id=4441955 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_q7rwt")
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0
@@ -286,8 +346,8 @@ text = "Quit"
 target = NodePath("..")
 
 [node name="RhythmHeavenLogo_svg" type="Sprite2D" parent="." unique_id=238748980]
-position = Vector2(961.00006, 188)
-scale = Vector2(0.24615377, 0.24615385)
+position = Vector2(976.00006, 150)
+scale = Vector2(0.19020973, 0.19020979)
 texture = ExtResource("16_acym7")
 
 [node name="HSlider" type="HSlider" parent="." unique_id=1527416461]
