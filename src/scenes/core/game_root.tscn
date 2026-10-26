@@ -5,7 +5,38 @@
 [ext_resource type="AudioStream" uid="uid://c4u4iyvmt1bqm" path="res://assets/audio/beep.wav" id="4_weih2"]
 [ext_resource type="PackedScene" uid="uid://5l4nnm0qw857" path="res://src/scenes/core/viewport_container.tscn" id="5_u5t2e"]
 [ext_resource type="FontFile" uid="uid://cjw864v5u1b4h" path="res://assets/fonts/seurat.otf" id="6_t4qr3"]
+[ext_resource type="AudioStream" uid="uid://dwxjomtr4xofy" path="res://assets/audio/common/countin_1a.wav" id="7_4macw"]
 [ext_resource type="PackedScene" uid="uid://c0etj1qa0bdgd" path="res://src/scenes/rhythm/metronome.tscn" id="7_ct0y1"]
+[ext_resource type="AudioStream" uid="uid://pogythdl00en" path="res://assets/audio/common/countin_1b.wav" id="8_pqwxl"]
+[ext_resource type="AudioStream" uid="uid://ey3enspcyugq" path="res://assets/audio/common/countin_2a.wav" id="9_pqwxl"]
+[ext_resource type="AudioStream" uid="uid://cdgvi7tmy4rva" path="res://assets/audio/common/countin_2b.wav" id="10_weih2"]
+[ext_resource type="AudioStream" uid="uid://bn4nxx15ds741" path="res://assets/audio/common/countin_3a.wav" id="11_t4qr3"]
+[ext_resource type="AudioStream" uid="uid://bi7eeemmc86g4" path="res://assets/audio/common/countin_3b.wav" id="12_ct0y1"]
+[ext_resource type="AudioStream" uid="uid://bk50q5mtuqibd" path="res://assets/audio/common/countin_4a.wav" id="13_ovoee"]
+[ext_resource type="AudioStream" uid="uid://57c4ljajsers" path="res://assets/audio/common/countin_4b.wav" id="14_b4a7j"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_brlus"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("7_4macw")
+stream_1/stream = ExtResource("8_pqwxl")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_weih2"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("9_pqwxl")
+stream_1/stream = ExtResource("10_weih2")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u5t2e"]
+streams_count = 2
+stream_0/stream = ExtResource("11_t4qr3")
+stream_1/stream = ExtResource("12_ct0y1")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ovoee"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("13_ovoee")
+stream_1/stream = ExtResource("14_b4a7j")
 
 [node name="GameRoot" type="Node" unique_id=1518333772]
 script = ExtResource("1_53u4w")
@@ -52,6 +83,22 @@ vertical_alignment = 2
 [node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("7_ct0y1")]
 process_mode = 4
 song = NodePath("../Song")
+
+[node name="Countin1" type="AudioStreamPlayer" parent="." unique_id=160996209]
+stream = SubResource("AudioStreamRandomizer_brlus")
+bus = &"SFX"
+
+[node name="Countin2" type="AudioStreamPlayer" parent="." unique_id=648904062]
+stream = SubResource("AudioStreamRandomizer_weih2")
+bus = &"SFX"
+
+[node name="Countin3" type="AudioStreamPlayer" parent="." unique_id=1587488521]
+stream = SubResource("AudioStreamRandomizer_u5t2e")
+bus = &"SFX"
+
+[node name="Countin4" type="AudioStreamPlayer" parent="." unique_id=501680158]
+stream = SubResource("AudioStreamRandomizer_ovoee")
+bus = &"SFX"
 
 [connection signal="perfect_loss" from="InputTracker" to="." method="_on_input_tracker_perfect_loss" flags=6]
 [connection signal="finished" from="Song" to="." method="_on_song_finished"]

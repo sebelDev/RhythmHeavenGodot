@@ -11,3 +11,7 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine = engine as RvlFlockStep
 	engine.next_step = 48
+	
+	root.countin_3.play()
+	await rest_b(1)
+	root.countin_4.play()

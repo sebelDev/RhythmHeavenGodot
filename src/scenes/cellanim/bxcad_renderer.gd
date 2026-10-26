@@ -109,7 +109,7 @@ func render() -> void:
 				
 				if current_frame >= frame:
 					exceeded = true
-					print(current_frame, ", ", frame)
+					#print(current_frame, ", ", frame)
 					break
 				
 				current_frame += s.duration
@@ -122,7 +122,7 @@ func render() -> void:
 				step = animation.steps[-1]
 			
 			sprite = bxcad.sprites[step.sprite]
-			print(step.sprite, sprite)
+			#print(step.sprite, sprite)
 		
 		
 		var i = 0

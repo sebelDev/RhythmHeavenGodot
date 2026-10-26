@@ -20,6 +20,12 @@ signal complete
 
 @onready var main_viewport_container: SubViewportContainer = $MainViewportContainer
 
+@onready var countin_1: AudioStreamPlayer = $Countin1
+@onready var countin_2: AudioStreamPlayer = $Countin2
+@onready var countin_3: AudioStreamPlayer = $Countin3
+@onready var countin_4: AudioStreamPlayer = $Countin4
+
+
 var chart: Chart
 var first_engine: GameEngine
 
