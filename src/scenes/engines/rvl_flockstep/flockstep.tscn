@@ -100,10 +100,12 @@ bus = &"Game0"
 
 [node name="JumpCue0" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1816739958]
 stream = ExtResource("14_jm44c")
+pitch_scale = 1.15
 bus = &"Game0"
 
 [node name="JumpCue1" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1689544337]
 stream = ExtResource("15_3n0aq")
+pitch_scale = 1.6
 bus = &"Game0"
 
 [node name="JumpCue2" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1750921810]
@@ -145,10 +147,11 @@ texture = ExtResource("5_drh2b")
 [node name="Visuals" type="Node2D" parent="." index="3" unique_id=1968507323]
 
 [node name="Background" type="Parallax2D" parent="Visuals" index="0" unique_id=1108745805]
+scroll_offset = Vector2(-417, -228)
 repeat_size = Vector2(864, 0)
 
 [node name="Sprite" parent="Visuals/Background" index="0" unique_id=751260117 instance=ExtResource("3_61cfa")]
-position = Vector2(-513, -512)
+position = Vector2(-96, -284)
 bxcad = ExtResource("7_ychjt")
 index = 1
 
@@ -160,32 +163,32 @@ position_smoothing_speed = 10.0
 z_as_relative = false
 position = Vector2(-615, -413)
 bxcad = ExtResource("4_yeeol")
-index = 8
-frame = 12.0
+index = 6
+frame = 8.0
 render_mode = 1
 
 [node name="Bird1" parent="Visuals" index="3" unique_id=1553359997 instance=ExtResource("3_61cfa")]
 z_as_relative = false
 position = Vector2(-535, -413)
 bxcad = ExtResource("4_yeeol")
-index = 8
-frame = 12.0
+index = 6
+frame = 8.0
 render_mode = 1
 
 [node name="Bird2" parent="Visuals" index="4" unique_id=938407641 instance=ExtResource("3_61cfa")]
 z_as_relative = false
 position = Vector2(-454, -413)
 bxcad = ExtResource("4_yeeol")
-index = 8
-frame = 12.0
+index = 6
+frame = 8.0
 render_mode = 1
 
 [node name="Bird3" parent="Visuals" index="5" unique_id=844649645 instance=ExtResource("3_61cfa")]
 z_as_relative = false
 position = Vector2(-375, -413)
 bxcad = ExtResource("4_yeeol")
-index = 8
-frame = 12.0
+index = 6
+frame = 8.0
 render_mode = 1
 
 [node name="You" parent="Visuals" index="6" unique_id=423304839 instance=ExtResource("3_61cfa")]

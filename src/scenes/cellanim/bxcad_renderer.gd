@@ -119,6 +119,7 @@ func render() -> void:
 			if not exceeded:
 				if Engine.is_editor_hint():
 					return
+				playing_animation = false
 				step = animation.steps[-1]
 			
 			sprite = bxcad.sprites[step.sprite]

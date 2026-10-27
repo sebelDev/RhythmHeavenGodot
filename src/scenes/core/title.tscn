@@ -33,9 +33,9 @@
 [ext_resource type="Texture2D" uid="uid://20gxg6l22oqs" path="res://assets/sprites/menu/icons/icn_xci_germaerobics.png" id="28_o736a"]
 [ext_resource type="AudioStream" uid="uid://b4kumfbvn3my0" path="res://assets/audio/bgm/xci_germaerobics.wav" id="29_o736a"]
 [ext_resource type="AudioStream" uid="uid://b5ck21lcfe1ok" path="res://assets/audio/practice/ds/practice_common.mp3" id="30_8unxg"]
-[ext_resource type="AudioStream" uid="uid://bcy1k4p5k7exu" path="res://assets/audio/practice/fever/KANTRING.wav" id="30_8urjw"]
 [ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
 [ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
+[ext_resource type="AudioStream" uid="uid://skummpoki2ke" path="res://assets/audio/bgm/rvl_flockstep.wav" id="31_eda8u"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -182,7 +182,7 @@ metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_olmpe"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("30_8urjw")
+song = ExtResource("31_eda8u")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_8urjw")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
