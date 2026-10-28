@@ -35,3 +35,6 @@ func run(engine: GameEngine = null) -> void:
 	
 	await rest_b(12)
 	engine.c_stop_aerobics(current_tick)
+	
+	await rest_b(4)
+	engine.c_fast(current_tick)

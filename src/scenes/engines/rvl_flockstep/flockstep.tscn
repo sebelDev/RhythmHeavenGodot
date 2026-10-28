@@ -101,19 +101,23 @@ bus = &"Game0"
 [node name="JumpCue0" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1816739958]
 stream = ExtResource("14_jm44c")
 pitch_scale = 1.15
+max_polyphony = 4
 bus = &"Game0"
 
 [node name="JumpCue1" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1689544337]
 stream = ExtResource("15_3n0aq")
 pitch_scale = 1.6
+max_polyphony = 4
 bus = &"Game0"
 
 [node name="JumpCue2" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1750921810]
 stream = ExtResource("16_vkncg")
+max_polyphony = 4
 bus = &"Game0"
 
 [node name="JumpCue3" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=611748728]
 stream = ExtResource("21_24gtu")
+max_polyphony = 4
 bus = &"Game0"
 
 [node name="Quack" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=414586799]

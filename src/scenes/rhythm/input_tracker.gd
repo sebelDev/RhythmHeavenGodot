@@ -81,6 +81,11 @@ class Cue extends RefCounted:
 	## This should always be true for release inputs.
 	var accept_ghost := false
 	
+	## A cue is satisfied if the player pressed the right button(s) during the timing window, slip input or accurately.[br]
+	## The InputTracker node deletes satisfied cues AFTER their timing windows have passed and not immediately after they are satisfied [br]
+	## to allow game engines to cancel their satisfaction afterwards. (mainly Wii games which have mutually exclusive A+B and A actions)
+	var satisfied := false
+	
 	## Which actions are necessary to be inputted.
 	## This does not need to use real action names as game engines handle which inputs are sent to this node.
 	## Putting multiple will work like Groove games such as High Five Fever and Crab Snacks where 2 actions of 2 buttons must be done at the same time, instead of 1 action controlled by 2 buttons like Packing Pests.
@@ -89,15 +94,18 @@ class Cue extends RefCounted:
 	## Which actions need to be pressed before the input can be met
 	var actions_left: PackedStringArray = ["a"]
 	
-	## The callable to call when this input is responded to. Expected to take the result and cue object as arguments.
+	## The callable to call when this input is responded to. Expected to take the [Cue] and result (int) as arguments.
 	var callback_response: Callable
 	
-	## The callable to call when this input isn't met at all
+	## The callable to call when this input has been responded to but is later cancelled. Takes the [Cue] object as an argument.
+	var callback_response_cancel: Callable
+	
+	## The callable to call when this input isn't met at all. Takes the [Cue] as an argument
 	var callback_miss: Callable
 	
 	## When an input with more than one button is missed, however at least one button was pressed.
 	## Does not apply to cues that only require one button
-	## E.g. A+B
+	## E.g. Left+A in Crab Snacks
 	var callback_fail: Callable
 	
 	## The engine this cue came from.
@@ -148,6 +156,25 @@ class Cue extends RefCounted:
 		return GHOST_INPUT
 
 
+## Performs relevant operations for treating a cue as satisfied.
+func treat_cue_as_satisfied(cue: Cue, result: int) -> void:
+	
+	cue.satisfied = true
+	input_results.get_or_add(current_criteria, []).append(result)
+	cue.callback_response.call(cue, result)
+
+
+## Performs relevant operations for undoing effects after treating a cue as satisfied.[br]
+## The cue this is called on should have a [member Cue.callback_response_cancel] set.
+func undo_cue_satisfy(cue: Cue) -> void:
+	
+	cue.satisfied = false
+	input_results.get_or_add(current_criteria, []).erase(cue.results.get(0))
+	
+	if cue.callback_response_cancel != null:
+		cue.callback_response_cancel.call(cue)
+
+
 ## Delete all missed/invalid cues
 func cleanup_cues(current_tick: int) -> void:
 	
@@ -157,6 +184,10 @@ func cleanup_cues(current_tick: int) -> void:
 			print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
 			continue
+		
+		if cue.satisfied and current_tick > cue.tick + barely:
+			cues.erase(cue)
+			return
 		
 		# Met
 		if cue.type == Cue.InputType.RELEASE and cue.auto_release and current_tick >= cue.tick:
@@ -201,6 +232,10 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 	
 	for cue in cues:
 		
+		# Cue has been responded to and should be ignored
+		if cue.satisfied:
+			continue
+		
 		if not is_instance_valid(cue.engine):
 			print("Erased invalid %s cue for tick %s" % [cue.label, cue.tick])
 			cues.erase(cue)
@@ -231,10 +266,9 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 				#print(cue.results)
 				#result = min(cue.results)
 			
-			input_results.get_or_add(current_criteria, []).append(result)
+			cue.results.append(result)
+			treat_cue_as_satisfied(cue, result)
 			responses.append(cue)
-			cue.callback_response.call(cue, result)
-			cues.erase(cue)
 			
 		else:
 			print('Input partially met, result ', result)
