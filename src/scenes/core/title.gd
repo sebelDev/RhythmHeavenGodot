@@ -3,8 +3,7 @@ extends CanvasLayer
 func _ready() -> void:
 	
 	$HSlider.value = AudioServer.get_bus_volume_linear(0)
-	
-	$VBoxContainer/DiscDog.grab_focus.call_deferred()
+	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
 	var b = BreadFactory.new()
 	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_i.brcad")

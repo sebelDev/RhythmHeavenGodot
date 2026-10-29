@@ -146,22 +146,21 @@ func on_jump_input(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/Boing.play()
 		$Sounds/Smack.play()
 		root.input_tracker.perfect_loss.emit()
+		
+		if result < 0:
+			player_bird.play_animation(19, 0.6)
+		else:
+			player_bird.play_animation(20, 0.6)
 
 
 ## All birds bob their legs.
 func all_birds_beat() -> void:
 	
 	for b in auto_birds:
-		if step_i % 2 == 0:
-			b.play_animation(6, 0.5)
-		else:
-			b.play_animation(0, 0.5)
+		b.play_animation(6, 0.5)
 	
 	if not player_bird.playing_animation:
-		if _player_step_i % 2 == 0:
-			player_bird.play_animation(6, 0.5)
-		else:
-			player_bird.play_animation(0, 0.5)
+		player_bird.play_animation(0, 0.5)
 
 
 ## All birds lift their legs in preparation to walk

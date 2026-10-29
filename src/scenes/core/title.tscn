@@ -36,6 +36,8 @@
 [ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
 [ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
 [ext_resource type="AudioStream" uid="uid://skummpoki2ke" path="res://assets/audio/bgm/rvl_flockstep.wav" id="31_eda8u"]
+[ext_resource type="Script" uid="uid://d4agd2yhye4ta" path="res://src/charts/xci_ribbitrocket.gd" id="37_gdp6d"]
+[ext_resource type="AudioStream" uid="uid://ds3h802hd1okg" path="res://assets/audio/bgm/xci_ribbitrocket.wav" id="37_q7rwt"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -214,6 +216,26 @@ wavmark = SubResource("Resource_o736a")
 chart = ExtResource("30_olmpe")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_d0ebj"]
+script = ExtResource("10_8x5ib")
+bpm = 134.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_4dmbh"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("37_q7rwt")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_d0ebj")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_gdp6d"]
+script = ExtResource("7_paxtu")
+name = "Ribbit Rocket"
+description = "frogs hoppin"
+id = "xci_ribbitrocket"
+wavmark = SubResource("Resource_4dmbh")
+chart = ExtResource("37_gdp6d")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -228,111 +250,6 @@ offset_right = 1726.0
 offset_bottom = 770.0
 theme = ExtResource("2_mu1ci")
 text = "this is tibby"
-
-[node name="VBoxContainer" type="GridContainer" parent="." unique_id=643044615]
-offset_left = 629.0
-offset_top = 300.0
-offset_right = 1341.0
-offset_bottom = 1067.0
-theme = ExtResource("2_mu1ci")
-
-[node name="DiscDog" parent="VBoxContainer" unique_id=1258377478 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = ExtResource("4_j8rlk")
-
-[node name="HoopTrundling" parent="VBoxContainer" unique_id=38197100 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = ExtResource("4_l3s4b")
-
-[node name="Fillbots" parent="VBoxContainer" unique_id=528573585 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = ExtResource("5_x1iev")
-
-[node name="Remix5" parent="VBoxContainer" unique_id=31146697 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_j8rlk")
-
-[node name="DoubleDate" parent="VBoxContainer" unique_id=400627386 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = ExtResource("13_uxre0")
-
-[node name="GleeClub" parent="VBoxContainer" unique_id=1666945404 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = ExtResource("14_v5tjr")
-
-[node name="LightningBolting" parent="VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_v5tjr")
-
-[node name="LightningBolting2" parent="VBoxContainer" unique_id=954739538 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_55ucn")
-
-[node name="TestChart" parent="VBoxContainer" unique_id=1376431236 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_fwaeg")
-
-[node name="Remix6" parent="VBoxContainer" unique_id=1421210247 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_45pap")
-
-[node name="TapTroupe" parent="VBoxContainer" unique_id=446341485 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_kfjvm")
-
-[node name="GermAerobics" parent="VBoxContainer" unique_id=1177602431 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_p0mp0")
-
-[node name="Flockstep" parent="VBoxContainer" unique_id=182365822 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_eda8u")
-
-[node name="KarateManDS" parent="VBoxContainer" unique_id=4441955 instance=ExtResource("2_5lblj")]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_q7rwt")
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0
@@ -381,6 +298,124 @@ Directional Buttons - WASD/Arrow Keys"
 
 [node name="SoundTest" type="AudioStreamPlayer" parent="." unique_id=1071090622]
 stream = ExtResource("16_v5tjr")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=168417094]
+offset_left = 489.0
+offset_top = 324.0
+offset_right = 1456.0
+offset_bottom = 1044.0
+
+[node name="VBoxContainer" type="GridContainer" parent="ScrollContainer" unique_id=643044615]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+
+[node name="DiscDog" parent="ScrollContainer/VBoxContainer" unique_id=1258377478 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("4_j8rlk")
+
+[node name="HoopTrundling" parent="ScrollContainer/VBoxContainer" unique_id=38197100 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("4_l3s4b")
+
+[node name="Fillbots" parent="ScrollContainer/VBoxContainer" unique_id=528573585 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("5_x1iev")
+
+[node name="Remix5" parent="ScrollContainer/VBoxContainer" unique_id=31146697 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_j8rlk")
+
+[node name="DoubleDate" parent="ScrollContainer/VBoxContainer" unique_id=400627386 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("13_uxre0")
+
+[node name="GleeClub" parent="ScrollContainer/VBoxContainer" unique_id=1666945404 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = ExtResource("14_v5tjr")
+
+[node name="LightningBolting" parent="ScrollContainer/VBoxContainer" unique_id=1789796836 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_v5tjr")
+
+[node name="LightningBolting2" parent="ScrollContainer/VBoxContainer" unique_id=954739538 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_55ucn")
+
+[node name="TestChart" parent="ScrollContainer/VBoxContainer" unique_id=1376431236 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_fwaeg")
+
+[node name="Remix6" parent="ScrollContainer/VBoxContainer" unique_id=1421210247 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_45pap")
+
+[node name="TapTroupe" parent="ScrollContainer/VBoxContainer" unique_id=446341485 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_kfjvm")
+
+[node name="GermAerobics" parent="ScrollContainer/VBoxContainer" unique_id=1177602431 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_p0mp0")
+
+[node name="Flockstep" parent="ScrollContainer/VBoxContainer" unique_id=182365822 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_eda8u")
+
+[node name="KarateManDS" parent="ScrollContainer/VBoxContainer" unique_id=4441955 instance=ExtResource("2_5lblj")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_q7rwt")
+
+[node name="RibbitRocket" parent="ScrollContainer/VBoxContainer" unique_id=316805326 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_gdp6d")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]
