@@ -11,14 +11,16 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine = engine as XciRibbitRocket
 	
-	await rest_b(2)
+	engine.c_spawn_frog(current_tick)
+	
+	await rest_b(8)
 	
 	engine.c_spawn_frog(current_tick)
 	
-	await rest_b(4)
+	await rest_b(5)
 	
 	engine.c_spawn_frog(current_tick)
 	
-	await rest_b(4)
+	await rest_b(5)
 	
-	engine.c_spawn_frog(current_tick)
+	engine.c_spawn_tadpole(current_tick)

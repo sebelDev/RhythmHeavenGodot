@@ -108,11 +108,18 @@ func run(engine: GameEngine = null) -> void:
 	await rest_b(6)
 	engine.c_allclose(current_tick, true)
 	
-	await rest_b(12)
+	await rest_b(10)
 	
 	# Basic open
+	print("Semifinal open")
 	engine.c_open(current_tick, 96, [3, 7, 10])
 	await rest_b(6)
 	engine.c_allclose(current_tick, true)
 	
-	await rest_b(12)
+	await rest_b(6)
+	
+	await rest(32)
+	engine.c_open(current_tick, 48, [7, 7, 7])
+	await rest(16)
+	engine.c_close(current_tick, 48)
+	

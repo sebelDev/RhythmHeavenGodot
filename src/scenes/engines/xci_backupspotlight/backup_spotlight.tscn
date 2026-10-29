@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://bhuhdrqccsmic"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_isd83"]
+[ext_resource type="AudioStream" uid="uid://27wwjebp4mmu" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_clap_00.fj.wav" id="2_kthw5"]
+[ext_resource type="Texture2D" uid="uid://cn0qy0ce7l7xl" path="res://assets/sprites/games/xci_backupspotlight/Screenshot_Switch_Backup_Spotlight.png" id="2_ydegp"]
+[ext_resource type="AudioStream" uid="uid://bb42rb165d0r0" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_damage_00.fj.wav" id="3_bjjif"]
+[ext_resource type="AudioStream" uid="uid://bb2pdyrnbkjjn" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_player_down_00.fj.wav" id="4_t20m4"]
+[ext_resource type="AudioStream" uid="uid://1pogk5owur3s" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_player_up_00.fj.wav" id="5_we8pi"]
+[ext_resource type="AudioStream" uid="uid://yhxcufanrse0" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_sign_left_00.fj.wav" id="6_4y4tg"]
+[ext_resource type="AudioStream" uid="uid://dvrktynhboxis" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_sign_right_00.fj.wav" id="7_l0mbr"]
+[ext_resource type="AudioStream" uid="uid://dsvtecyr1xudv" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_slip_00.fj.wav" id="8_irdam"]
+[ext_resource type="AudioStream" uid="uid://bwbpw74mt72vk" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_step_a_00.fj.wav" id="9_ifwgl"]
+[ext_resource type="AudioStream" uid="uid://xw4wrq6crubx" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_boom_00.fj.wav" id="10_1hsvx"]
+[ext_resource type="AudioStream" uid="uid://b6oaupsksfwbx" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_boom_01.fj.wav" id="11_enerj"]
+[ext_resource type="AudioStream" uid="uid://dqvkkyqmqwxic" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_dan_00.fj.wav" id="12_qsdao"]
+[ext_resource type="AudioStream" uid="uid://0onwdhd0l2fw" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_dan_01.fj.wav" id="13_abvmq"]
+[ext_resource type="AudioStream" uid="uid://c4vhjcj5y1yvd" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_guu_00.fj.wav" id="14_t3x2m"]
+[ext_resource type="AudioStream" uid="uid://ji88e6frx84l" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_hai_00.fj.wav" id="15_jnm0k"]
+[ext_resource type="AudioStream" uid="uid://b303vo5t8tofh" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_kin_00.fj.wav" id="16_mm27t"]
+[ext_resource type="AudioStream" uid="uid://cq1m8jkdt03cy" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_stop_brake_00.fj.wav" id="17_3umxu"]
+[ext_resource type="AudioStream" uid="uid://c8pvmglfwv8ej" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_stop_one_00.fj.wav" id="18_6e4dx"]
+[ext_resource type="AudioStream" uid="uid://bcmi4ndupf53t" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_stop_three_00.fj.wav" id="19_h1kp3"]
+[ext_resource type="AudioStream" uid="uid://cnux5vrtywwmc" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_stop_two_00.fj.wav" id="20_2oa01"]
+[ext_resource type="AudioStream" uid="uid://cttuvmbvbcdey" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_zu_00.fj.wav" id="21_dx5ya"]
+
+[node name="BackupSpotlight" unique_id=630922295 instance=ExtResource("1_isd83")]
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=91035415]
+
+[node name="Clap" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1460004696]
+stream = ExtResource("2_kthw5")
+
+[node name="Damage" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1887426105]
+stream = ExtResource("3_bjjif")
+
+[node name="PlayerDown" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=229604729]
+stream = ExtResource("4_t20m4")
+
+[node name="PlayerUp" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=155245849]
+stream = ExtResource("5_we8pi")
+
+[node name="SignLeft" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1159681239]
+stream = ExtResource("6_4y4tg")
+
+[node name="SignRight" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1898604729]
+stream = ExtResource("7_l0mbr")
+
+[node name="Slip" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=833166226]
+stream = ExtResource("8_irdam")
+
+[node name="StepA" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=1867323559]
+stream = ExtResource("9_ifwgl")
+
+[node name="Boom00" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1797822597]
+stream = ExtResource("10_1hsvx")
+
+[node name="Boom01" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1158494444]
+stream = ExtResource("11_enerj")
+
+[node name="Dan00" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=2073849413]
+stream = ExtResource("12_qsdao")
+
+[node name="Dan01" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=846113569]
+stream = ExtResource("13_abvmq")
+
+[node name="Guu00" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=2066088048]
+stream = ExtResource("14_t3x2m")
+
+[node name="Hai00" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=60239989]
+stream = ExtResource("15_jnm0k")
+
+[node name="Kin00" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1227193068]
+stream = ExtResource("16_mm27t")
+
+[node name="VoiceStopBrake" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=972562170]
+stream = ExtResource("17_3umxu")
+
+[node name="VoiceStopOne" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=2048846854]
+stream = ExtResource("18_6e4dx")
+
+[node name="VoiceStopThree" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=888903075]
+stream = ExtResource("19_h1kp3")
+
+[node name="VoiceStopTwo" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=128695757]
+stream = ExtResource("20_2oa01")
+
+[node name="Zu" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=24601427]
+stream = ExtResource("21_dx5ya")
+
+[node name="ScreenshotSwitchBackupSpotlight" type="Sprite2D" parent="." index="2" unique_id=237378033]
+texture = ExtResource("2_ydegp")
+centered = false

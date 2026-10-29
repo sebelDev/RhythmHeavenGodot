@@ -31,13 +31,19 @@
 [ext_resource type="Script" uid="uid://dvm1atu1ufket" path="res://src/charts/rvl_taptest.gd" id="25_wpg3o"]
 [ext_resource type="Script" uid="uid://6yehuslo1hxk" path="res://src/charts/xci_germaerobics.gd" id="27_r8mnv"]
 [ext_resource type="Texture2D" uid="uid://20gxg6l22oqs" path="res://assets/sprites/menu/icons/icn_xci_germaerobics.png" id="28_o736a"]
+[ext_resource type="Texture2D" uid="uid://d04sdfwj1ynho" path="res://assets/sprites/menu/icons/icn_rvl_taptroupe.png" id="29_4dmbh"]
 [ext_resource type="AudioStream" uid="uid://b4kumfbvn3my0" path="res://assets/audio/bgm/xci_germaerobics.wav" id="29_o736a"]
 [ext_resource type="AudioStream" uid="uid://b5ck21lcfe1ok" path="res://assets/audio/practice/ds/practice_common.mp3" id="30_8unxg"]
 [ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
 [ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
 [ext_resource type="AudioStream" uid="uid://skummpoki2ke" path="res://assets/audio/bgm/rvl_flockstep.wav" id="31_eda8u"]
+[ext_resource type="Texture2D" uid="uid://byglqu1ytn1e1" path="res://assets/sprites/menu/icons/icn_rvl_flockstep.png" id="35_0o0oj"]
 [ext_resource type="Script" uid="uid://d4agd2yhye4ta" path="res://src/charts/xci_ribbitrocket.gd" id="37_gdp6d"]
 [ext_resource type="AudioStream" uid="uid://ds3h802hd1okg" path="res://assets/audio/bgm/xci_ribbitrocket.wav" id="37_q7rwt"]
+[ext_resource type="Texture2D" uid="uid://cf5yd6xb8plpl" path="res://assets/sprites/menu/icons/icn_xci_ribbitrocket.png" id="39_d0ebj"]
+[ext_resource type="Script" uid="uid://dbh5126ww1oia" path="res://src/charts/test_chart_2.gd" id="42_uet6c"]
+[ext_resource type="Texture2D" uid="uid://csl8uayxixgrl" path="res://assets/sprites/menu/icons/icn_xci_fruitflex.png" id="42_uyq7u"]
+[ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="44_uet6c"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -150,6 +156,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_kfjvm"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("29_4dmbh")
 name = "Tap Troupe"
 id = "rvl_taptroupe"
 wavmark = SubResource("Resource_r8mnv")
@@ -190,6 +197,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_eda8u"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("35_0o0oj")
 name = "Flock Step"
 description = "It's amazing to see so many birds migrating together. Of course, to avoid stepping on each others' toes, they'll need good rhythm... "
 id = "rvl_flockstep"
@@ -229,11 +237,33 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_gdp6d"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("39_d0ebj")
 name = "Ribbit Rocket"
-description = "frogs hoppin"
+description = "Help the frogs hit new heights! Match the beat and turn that lily pad into a launch pad for your froggy friends. "
 id = "xci_ribbitrocket"
 wavmark = SubResource("Resource_4dmbh")
 chart = ExtResource("37_gdp6d")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_uyq7u"]
+script = ExtResource("10_8x5ib")
+bpm = 126.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_bmee6"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("44_uet6c")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_uyq7u")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_0o0oj"]
+script = ExtResource("7_paxtu")
+icon = ExtResource("42_uyq7u")
+name = "Test Chart 2"
+description = "biceps"
+id = "xci_fruitflex"
+wavmark = SubResource("Resource_bmee6")
+chart = ExtResource("42_uet6c")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -416,6 +446,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_gdp6d")
+
+[node name="FruitFlex" parent="ScrollContainer/VBoxContainer" unique_id=634622114 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_0o0oj")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

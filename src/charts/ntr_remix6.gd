@@ -189,4 +189,37 @@ func run(engine: GameEngine = null) -> void:
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
 	
+	engine.c_purple_cloud(current_tick)
+	await rest_b(4)
+	engine.c_purple_cloud(current_tick, 3)
+	await rest_b(8)
+	
+	engine.c_yellow_cloud(current_tick, 3)
+	
+	await rest_b(8)
+	
+	#endregion
+	
+	#region "Serious" part
+	# Cut to glee club with all choir kids singing
+	engine.queue_free()
+	engine = preloads.get("gleeclub").instantiate() as NtrGleeClub
+	engine.next_player_note = 10
+	
+	engine.root = root
+	root.main_viewport_container.viewport.add_child(engine)
+	root.main_viewport_container.resize_to_engine(engine)
+	
+	engine.choir_kid_open(0, 3)
+	engine.choir_kid_open(1, 7)
+	
+	await rest_b(1)
+	engine.c_close(current_tick, 48)
+	
+	await rest_b(3)
+	
+	engine.c_open(current_tick, 96, [3, 7, 10])
+	await rest_b(1)
+	engine.c_close(current_tick, 96)
+	
 	#endregion

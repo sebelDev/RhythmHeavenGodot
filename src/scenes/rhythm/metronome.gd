@@ -18,14 +18,14 @@ var tick: float = 0.0
 var schedule: Dictionary[int, Array] = {}
 
 ## Delta of playback
-var playback_position_delta: float
+var _playback_position_delta: float
 
-var last_playback_position: float
+var _last_playback_position: float
 
-var playback_position: float
+var _playback_position: float
 
 ## Predicted
-var next_playback_position: float
+var _next_playback_position: float
 
 ## Delta of process
 var time_delta: float
@@ -107,13 +107,14 @@ func schedule_callable(t: int, c: Callable, args: Array = []) -> void:
 ## Gets the playback position of the song with extra precision. Does not account for latency
 func get_playback_position() -> float:
 	
-	last_playback_position = playback_position
-	playback_position = song.get_playback_position()
-	playback_position_delta = playback_position - last_playback_position
+	_last_playback_position = _playback_position
+	_playback_position = song.get_playback_position()
 	
-	next_playback_position = playback_position + playback_position_delta
+	_playback_position_delta = _playback_position - _last_playback_position
 	
-	return playback_position
+	_next_playback_position = _playback_position + _playback_position_delta
+	
+	return _playback_position
 
 
 func _process(_delta: float) -> void:

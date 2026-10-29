@@ -51,6 +51,7 @@ func set_bubble(i: int, bubble: bool) -> void:
 ## [param bubble_state] should be a value valid for [member bubbles]. However, a value of [code]null[/code] indicates the bubble state won't be changed.
 func c_spawn_hoop(tick: int, bubble_state: Array = []) -> void:
 	
+	$Sounds/RingPassing.pitch_scale = root.metronome.get_bpm() / 106.0
 	$Sounds/RingPassing.play()
 	
 	# Schedule the sounds to be played

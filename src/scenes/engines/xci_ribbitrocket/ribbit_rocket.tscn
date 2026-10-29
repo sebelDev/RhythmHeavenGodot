@@ -22,6 +22,7 @@
 [ext_resource type="AudioStream" uid="uid://bjkcm7oojrw6a" path="res://assets/audio/sfx/xci_ribbitrocket/OTAMA_SIGN_01.fj.wav" id="20_v6cgo"]
 [ext_resource type="AudioStream" uid="uid://b0qtbog7w33b" path="res://assets/audio/sfx/xci_ribbitrocket/OTAMA_SIGN_02.fj.wav" id="21_4t4xm"]
 [ext_resource type="AudioStream" uid="uid://ckhrbame1a8sx" path="res://assets/audio/sfx/xci_ribbitrocket/PADDLE_00.fj.wav" id="22_2i2k3"]
+[ext_resource type="Texture2D" uid="uid://dueof7ex1u5g2" path="res://assets/sprites/games/xci_ribbitrocket/Screenshot_Switch_Ribbit_Rocket_Practice.jpg" id="23_n5erm"]
 
 [node name="RibbitRocket" unique_id=630922295 instance=ExtResource("1_kqt3v")]
 script = ExtResource("2_eysbf")
@@ -107,6 +108,11 @@ bus = &"Game0"
 [node name="Paddle00_fj" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=1151562222]
 stream = ExtResource("22_2i2k3")
 bus = &"Game0"
+
+[node name="ScreenshotSwitchRibbitRocketPractice" type="Sprite2D" parent="Sounds" index="20" unique_id=1292360223]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("23_n5erm")
+centered = false
 
 [node name="Label" type="Label" parent="." index="2" unique_id=705235517]
 offset_right = 40.0

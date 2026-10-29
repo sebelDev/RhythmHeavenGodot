@@ -1,1 +1,0 @@
-Fruit Flex sounds ripped by RiffyDiffy. Give credit to Nintendo, Intelligent Systems and TNX. Credit to me is optional, but would be appreciated.

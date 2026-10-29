@@ -34,7 +34,10 @@ func c_start_aerobics(current_tick: int) -> void:
 
 ## Starts slow aerobics (rhythm [code]1[/code]). Input every other beat.[br]
 ## Cancels regular rhythm.
+## Un, deux, trois, quatre!
 func c_start_slow_aerobics(current_tick: int) -> void:
+	
+	print("Un, deux, trois, quatre!")
 	
 	$Sounds/SlowCue0.play()
 	root.metronome.schedule_callable(current_tick + 48, $Sounds/SlowCue1.play)
@@ -122,11 +125,14 @@ func create_input(tick: int, up: bool) -> void:
 	root.input_tracker.remove_cues_at(tick, self)
 	
 	var action
+	var label
 	if up:
 		action = "a"
+		label = "Stretch"
 		root.metronome.schedule_callable(tick, $Sounds/FriendsDown.play)
 	else:
 		action = "down"
+		label = "Squat"
 		root.metronome.schedule_callable(tick, $Sounds/FriendsUp.play)
 	
 	root.metronome.schedule_callable(tick, set, ["other_germs_up", up])
@@ -134,6 +140,7 @@ func create_input(tick: int, up: bool) -> void:
 	var cue = InputTracker.Cue.new(tick, on_input, on_miss, self, InputTracker.Cue.InputType.PRESS, [action])
 	cue.metadata = {}
 	cue.metadata.set("up", up)
+	cue.label = label
 	
 	root.input_tracker.cues.append(cue)
 
