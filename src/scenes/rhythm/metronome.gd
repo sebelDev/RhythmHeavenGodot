@@ -105,19 +105,18 @@ func schedule_callable(t: int, c: Callable, args: Array = []) -> void:
 
 
 ## Gets the playback position of the song with extra precision. Does not account for latency
-func get_playback_position() -> float:
+func get_playback_position(delta: float) -> float:
 	
-	_last_playback_position = _playback_position
-	_playback_position = song.get_playback_position()
-	
-	_playback_position_delta = _playback_position - _last_playback_position
-	
-	_next_playback_position = _playback_position + _playback_position_delta
+	if song.playing:
+		_last_playback_position = _playback_position
+		_playback_position = song.get_playback_position()
+	else:
+		_playback_position += delta
 	
 	return _playback_position
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	
 	if song == null:
 		return
@@ -136,7 +135,7 @@ func _process(_delta: float) -> void:
 	# (142 / 60) beats in a second
 	var spb = get_spb()
 	
-	var current_playback_position = get_playback_position() + AudioServer.get_time_since_last_mix()
+	var current_playback_position = get_playback_position(delta) + AudioServer.get_time_since_last_mix()
 	
 	var tempo_change_i = wavmark.tempo_changes.find(last_tempo_change)
 	var time_at_tempo_change = wavmark.get_time_at_tempo_change(tempo_change_i)

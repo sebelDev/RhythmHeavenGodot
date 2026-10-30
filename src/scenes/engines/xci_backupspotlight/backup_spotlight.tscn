@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bhuhdrqccsmic"]
 
 [ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_isd83"]
+[ext_resource type="Script" uid="uid://bxxjbufqh0fif" path="res://src/scenes/engines/xci_backupspotlight/backup_spotlight.gd" id="2_bjjif"]
 [ext_resource type="AudioStream" uid="uid://27wwjebp4mmu" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_clap_00.fj.wav" id="2_kthw5"]
 [ext_resource type="Texture2D" uid="uid://cn0qy0ce7l7xl" path="res://assets/sprites/games/xci_backupspotlight/Screenshot_Switch_Backup_Spotlight.png" id="2_ydegp"]
 [ext_resource type="AudioStream" uid="uid://bb42rb165d0r0" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_damage_00.fj.wav" id="3_bjjif"]
@@ -24,6 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://cttuvmbvbcdey" path="res://assets/audio/sfx/xci_backupspotlight/dancer_00_voice_zu_00.fj.wav" id="21_dx5ya"]
 
 [node name="BackupSpotlight" unique_id=630922295 instance=ExtResource("1_isd83")]
+script = ExtResource("2_bjjif")
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=91035415]
 
@@ -90,3 +92,11 @@ stream = ExtResource("21_dx5ya")
 [node name="ScreenshotSwitchBackupSpotlight" type="Sprite2D" parent="." index="2" unique_id=237378033]
 texture = ExtResource("2_ydegp")
 centered = false
+
+[node name="Label" type="Label" parent="." index="3" unique_id=2047454996]
+offset_left = 658.0
+offset_top = 145.0
+offset_right = 716.0
+offset_bottom = 283.0
+theme_override_font_sizes/font_size = 101
+text = "0"

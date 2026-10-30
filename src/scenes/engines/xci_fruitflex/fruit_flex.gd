@@ -35,6 +35,7 @@ func c_apple(tick: int, green: bool = false) -> void:
 	root.metronome.schedule_callable(tick + 36, $Sounds/SignA.play)
 	root.metronome.schedule_callable(tick + 36, $Sounds/VoiceSignA00.play)
 	
+	root.metronome.schedule_callable(tick + 48, $Sounds/SignA.play)
 	root.metronome.schedule_callable(tick + 48, $Sounds/VoiceSignA01.play)
 	
 	var cue_0 = InputTracker.Cue.new(tick + 96, on_flex, on_miss, self)
@@ -50,11 +51,13 @@ func c_apple(tick: int, green: bool = false) -> void:
 	root.input_tracker.cues.append(cue_0)
 	root.input_tracker.cues.append(cue_1)
 
+
 func c_lemon(tick: int) -> void:
 	
 	root.metronome.schedule_callable(tick + 24, $Sounds/SignB.play)
 	root.metronome.schedule_callable(tick + 24, $Sounds/VoiceSignB00.play)
 	
+	root.metronome.schedule_callable(tick + 48, $Sounds/SignB.play)
 	root.metronome.schedule_callable(tick + 48, $Sounds/VoiceSignB01.play)
 	
 	var cue_0 = InputTracker.Cue.new(tick + 96, on_flex, on_miss, self)

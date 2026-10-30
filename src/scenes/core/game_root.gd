@@ -93,6 +93,8 @@ func _process(delta: float) -> void:
 
 
 func _on_song_finished() -> void:
+	
+	print("Song complete")
 	complete.emit()
 
 
