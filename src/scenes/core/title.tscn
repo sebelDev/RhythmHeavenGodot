@@ -37,7 +37,10 @@
 [ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
 [ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
 [ext_resource type="AudioStream" uid="uid://skummpoki2ke" path="res://assets/audio/bgm/rvl_flockstep.wav" id="31_eda8u"]
+[ext_resource type="AudioStream" uid="uid://v8puoc4lw6wf" path="res://assets/audio/bgm/xci_germaerobics2.wav" id="34_m4h0r"]
+[ext_resource type="Script" uid="uid://dl8eg5rk3f780" path="res://src/charts/xci_germaerobics2.gd" id="34_w2qet"]
 [ext_resource type="Texture2D" uid="uid://byglqu1ytn1e1" path="res://assets/sprites/menu/icons/icn_rvl_flockstep.png" id="35_0o0oj"]
+[ext_resource type="Texture2D" uid="uid://dwnti42ej3kvm" path="res://assets/sprites/menu/icons/icn_xci_germaerobics2.png" id="35_k17vf"]
 [ext_resource type="Script" uid="uid://d4agd2yhye4ta" path="res://src/charts/xci_ribbitrocket.gd" id="37_gdp6d"]
 [ext_resource type="AudioStream" uid="uid://ds3h802hd1okg" path="res://assets/audio/bgm/xci_ribbitrocket.wav" id="37_q7rwt"]
 [ext_resource type="Texture2D" uid="uid://cf5yd6xb8plpl" path="res://assets/sprites/menu/icons/icn_xci_ribbitrocket.png" id="39_d0ebj"]
@@ -182,6 +185,27 @@ description = "Join a colony of germs and learn the value of moving together! Yo
 id = "xci_germaerobics"
 wavmark = SubResource("Resource_nd5yw")
 chart = ExtResource("27_r8mnv")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_k17vf"]
+script = ExtResource("10_8x5ib")
+bpm = 147.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_uet6c"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("34_m4h0r")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_k17vf")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_w2qet"]
+script = ExtResource("7_paxtu")
+icon = ExtResource("35_k17vf")
+name = "Germ Aerobics 2"
+description = "Nothing like some group exercise to motivate germs! Dark, spooky forests are good for motivation too...right? "
+id = "xci_germaerobics2"
+wavmark = SubResource("Resource_uet6c")
+chart = ExtResource("34_w2qet")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_8urjw"]
@@ -424,6 +448,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_p0mp0")
+
+[node name="GermAerobics2" parent="ScrollContainer/VBoxContainer" unique_id=480268562 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_w2qet")
 
 [node name="Flockstep" parent="ScrollContainer/VBoxContainer" unique_id=182365822 instance=ExtResource("2_5lblj")]
 layout_mode = 2

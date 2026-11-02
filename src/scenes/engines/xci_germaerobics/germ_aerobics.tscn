@@ -36,7 +36,7 @@
 [ext_resource type="AudioStream" uid="uid://r0lut7xuvsjb" path="res://assets/audio/sfx/xci_germaerobics/bacteria_00_siren_whistle_00.fj.wav" id="34_2slpr"]
 [ext_resource type="Texture2D" uid="uid://bgiixewfwl5ht" path="res://assets/sprites/games/xci_germaerobics/refernece.png" id="35_80myp"]
 
-[node name="HopStopNRoll" unique_id=630922295 instance=ExtResource("1_mof51")]
+[node name="GermAerobics" unique_id=630922295 instance=ExtResource("1_mof51")]
 script = ExtResource("2_mof51")
 
 [node name="Sounds" type="Node" parent="." index="1" unique_id=1015969244]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://canokheatw2n2"]
+
+[ext_resource type="PackedScene" uid="uid://c6bgadti7p2a" path="res://src/scenes/engines/xci_germaerobics/germ_aerobics.tscn" id="1_aearl"]
+[ext_resource type="Texture2D" uid="uid://dk13gbgvtneyy" path="res://assets/sprites/games/xci_germaerobics/Screenshot_Switch_Germ_Aerobics_2.jpeg" id="2_bb5bu"]
+
+[node name="GermAerobics2" unique_id=630922295 instance=ExtResource("1_aearl")]
+
+[node name="Refernece" parent="." index="2" unique_id=1756714981]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_bb5bu")
