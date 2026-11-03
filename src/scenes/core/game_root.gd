@@ -24,7 +24,7 @@ signal complete
 @onready var countin_2: AudioStreamPlayer = $Countin2
 @onready var countin_3: AudioStreamPlayer = $Countin3
 @onready var countin_4: AudioStreamPlayer = $Countin4
-
+@onready var cowbell: AudioStreamPlayer = $Cowbell
 
 var chart: Chart
 var first_engine: GameEngine
@@ -71,11 +71,13 @@ func start() -> void:
 		first_engine.controller.enabled = true
 	
 	song.stream = game_meta.wavmark.song
+	metronome.beats_before_song = game_meta.beats_before_song
+	
 	metronome.wavmark = game_meta.wavmark
 	metronome.process_mode = Node.PROCESS_MODE_INHERIT
 	
 	chart.setup()
-	song.play()
+	#song.play()
 	
 	await chart.run(first_engine)
 

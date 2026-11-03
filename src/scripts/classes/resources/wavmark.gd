@@ -35,3 +35,18 @@ func get_time_at_tempo_change(i: int) -> float:
 			break
 	
 	return time
+
+
+func get_beat_at_tempo_change(i: int) -> float:
+	
+	var beat := 0.0
+	var x = 0
+	
+	for t in tempo_changes:
+		
+		beat += t.beat
+		
+		if x >= i:
+			break
+	
+	return beat

@@ -1,10 +1,11 @@
-[gd_resource type="Resource" script_class="BRCAD" format=3]
+[gd_resource type="Resource" script_class="BRCAD" format=3 uid="uid://c5k2aml8sufop"]
 
-[ext_resource type="Script" path="res://src/scripts/bxcad/animation.gd" id="1_p155t"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/animation_step.gd" id="2_dn06q"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/brcad.gd" id="3_pansh"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/sprite.gd" id="4_e0h2m"]
-[ext_resource type="Script" path="res://src/scripts/bxcad/spritepart.gd" id="5_c62m2"]
+[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_p155t"]
+[ext_resource type="Script" uid="uid://dlofjgp4xcn2e" path="res://src/scripts/bxcad/animation_step.gd" id="2_dn06q"]
+[ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://src/scripts/bxcad/brcad.gd" id="3_pansh"]
+[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="4_e0h2m"]
+[ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="5_c62m2"]
+[ext_resource type="Texture2D" uid="uid://cyptylixn2teb" path="res://assets/sprites/games/rvl_flockstep/cellanim.tpl-6.png" id="6_dn06q"]
 
 [sub_resource type="Resource" id="Resource_tga1c"]
 script = ExtResource("2_dn06q")
@@ -8348,3 +8349,4 @@ animations = Array[ExtResource("1_p155t")]([SubResource("Resource_21klh"), SubRe
 timestamp = 20100312
 texture_width = 1024
 texture_height = 1024
+texture = ExtResource("6_dn06q")

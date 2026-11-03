@@ -31,5 +31,9 @@ class_name GameMetadata extends Resource
 ## How many seconds before the game starts.
 @export var seconds_before_start: float = 0.5
 
+## The song will start playing this amount of beats after starting.[br]
+## The metronome will run before the song plays.
+@export var beats_before_song: float = 0.0
+
 ## What features will be enabled for this game. Refer to [class GameRoot].
 @export var features: PackedStringArray

@@ -227,6 +227,7 @@ description = "It's amazing to see so many birds migrating together. Of course, 
 id = "rvl_flockstep"
 wavmark = SubResource("Resource_olmpe")
 chart = ExtResource("30_eda8u")
+beats_before_song = 2.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_8unxg"]

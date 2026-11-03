@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://vcssvukooyt7" path="res://assets/audio/sfx/rvl_flockstep/step3.ogg" id="23_64by1"]
 [ext_resource type="AudioStream" uid="uid://45hdn1122ca" path="res://assets/audio/sfx/rvl_flockstep/step2.ogg" id="23_gx4p8"]
 [ext_resource type="AudioStream" uid="uid://duvpr27prnork" path="res://assets/audio/sfx/rvl_flockstep/step4.ogg" id="24_gx4p8"]
+[ext_resource type="Resource" uid="uid://c5k2aml8sufop" path="res://assets/sprites/games/rvl_flockstep/birds_stage_effect_00.tres" id="31_ye22i"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7u5ly"]
 playback_mode = 2
@@ -199,4 +200,13 @@ render_mode = 1
 position = Vector2(-472, -392)
 bxcad = ExtResource("6_r2x0b")
 index = 14
+render_mode = 1
+
+[node name="StageEffect0" type="Parallax2D" parent="Visuals" index="7" unique_id=826859338]
+visible = false
+
+[node name="BXCADRenderer" parent="Visuals/StageEffect0" index="0" unique_id=655507709 instance=ExtResource("3_61cfa")]
+position = Vector2(-513, -511)
+bxcad = ExtResource("31_ye22i")
+index = 1
 render_mode = 1

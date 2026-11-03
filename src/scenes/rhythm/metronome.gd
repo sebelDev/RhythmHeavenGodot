@@ -5,7 +5,15 @@ class_name Metronome extends Node
 ## Emitted every beat
 signal beat_passed
 
-@export var song: AudioStreamPlayer
+@export var song: AudioStreamPlayer:
+	set(value):
+		
+		if song != null:
+			song.finished.disconnect(on_song_finished)
+		
+		song = value
+		song.finished.connect(on_song_finished)
+
 @export var wavmark: WAVMark
 
 @onready var label: Label = $Label
@@ -13,19 +21,16 @@ signal beat_passed
 var beat: float = 0.0
 var last_beat: float = 0.0
 
+var beats_before_song: float = 0.0
+
 var tick: float = 0.0
 
 var schedule: Dictionary[int, Array] = {}
 
-## Delta of playback
-var _playback_position_delta: float
+var song_ended: bool = false
 
-var _last_playback_position: float
-
+## Seconds passed.
 var _playback_position: float
-
-## Predicted
-var _next_playback_position: float
 
 ## Delta of process
 var time_delta: float
@@ -36,6 +41,11 @@ var swing: int = 24
 func get_bpm() -> float:
 	
 	return wavmark.get_last_tempo_change(beat).bpm
+
+
+func on_song_finished() -> void:
+	
+	song_ended = true
 
 
 ## Applies swing to a tick. Lossy due to the nature of integers.
@@ -92,6 +102,9 @@ func get_tick_unswung() -> int:
 ## seconds per beat
 func get_spb() -> float:
 	
+	# 60 seconds in a minute
+	# 142 beats in a minute
+	# (142 / 60) beats in a second
 	return 60.0 / get_bpm()
 
 
@@ -108,18 +121,14 @@ func schedule_callable(t: int, c: Callable, args: Array = []) -> void:
 func get_playback_position(delta: float) -> float:
 	
 	if song.playing:
-		_last_playback_position = _playback_position
-		_playback_position = song.get_playback_position()
+		_playback_position = song.get_playback_position() + (beats_before_song * get_spb())
 	else:
 		_playback_position += delta
 	
 	return _playback_position
 
 
-func _process(delta: float) -> void:
-	
-	if song == null:
-		return
+func update_beat(delta: float) -> void:
 	
 	last_beat = beat
 	
@@ -130,9 +139,6 @@ func _process(delta: float) -> void:
 		last_tempo_change = wavmark.get_last_tempo_change(beat)
 		bpm = last_tempo_change.bpm
 	
-	# 60 seconds in a minute
-	# 142 beats in a minute
-	# (142 / 60) beats in a second
 	var spb = get_spb()
 	
 	var current_playback_position = get_playback_position(delta) + AudioServer.get_time_since_last_mix()
@@ -141,9 +147,23 @@ func _process(delta: float) -> void:
 	var time_at_tempo_change = wavmark.get_time_at_tempo_change(tempo_change_i)
 	beat = (current_playback_position - time_at_tempo_change) / spb
 	beat += last_tempo_change.beat
-	
-	label.text = "BPM %s\nBeat %s" % [bpm, beat]
 	tick = floor(beat * 48.0)
+
+
+func _process(delta: float) -> void:
+	
+	if song == null:
+		return
+	
+	if wavmark == null:
+		return
+	
+	update_beat(delta)
+	
+	if beat >= beats_before_song and (not song.playing) and (not song_ended):
+		song.play((beat - beats_before_song) * get_spb())
+	
+	label.text = str(beat)
 	
 	if floor(beat) > floor(last_beat):
 		beat_passed.emit()
