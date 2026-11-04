@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://n4fq7oj06xol"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_q0laa"]
+[ext_resource type="Script" uid="uid://dumidxebbu18v" path="res://src/scenes/engines/rvl_donkdonk/donkdonk.gd" id="2_5m3jn"]
+[ext_resource type="Texture2D" uid="uid://dpb28t3rtdp8u" path="res://assets/sprites/games/rvl_donkdonk/Screenshot_Wii_Donk-Donk.png" id="2_otcnc"]
+[ext_resource type="AudioStream" uid="uid://clp2hct7jbhnl" path="res://assets/audio/sfx/rvl_donkdonk/rhre/blastoff.ogg" id="4_jvjkt"]
+[ext_resource type="AudioStream" uid="uid://dj6jn5xogt583" path="res://assets/audio/sfx/rvl_donkdonk/rhre/clank.ogg" id="5_v34q7"]
+[ext_resource type="AudioStream" uid="uid://b0oqoaehg0t0n" path="res://assets/audio/sfx/rvl_donkdonk/rhre/clankPractice.ogg" id="6_mjx6p"]
+[ext_resource type="AudioStream" uid="uid://bd5dt2pafqr2m" path="res://assets/audio/sfx/rvl_donkdonk/rhre/clonk.ogg" id="7_b1so2"]
+[ext_resource type="AudioStream" uid="uid://cxg1gadmv4ca6" path="res://assets/audio/sfx/rvl_donkdonk/rhre/clonkPractice.ogg" id="8_fu8xg"]
+[ext_resource type="AudioStream" uid="uid://k8dgkkwg6od0" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDoot1.ogg" id="9_kqgu5"]
+[ext_resource type="AudioStream" uid="uid://c0lp0ogt066vg" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDoot2.ogg" id="10_1cmgl"]
+[ext_resource type="AudioStream" uid="uid://ba6lh1s3wtcya" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDoot3.ogg" id="11_ejoj0"]
+[ext_resource type="AudioStream" uid="uid://bc58qouk5625n" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDuh1.ogg" id="12_irc2f"]
+[ext_resource type="AudioStream" uid="uid://2aevait4m1nl" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDuh2.ogg" id="13_bbr6p"]
+[ext_resource type="AudioStream" uid="uid://dfxh67j65ibww" path="res://assets/audio/sfx/rvl_donkdonk/rhre/deetDeetDuh3.ogg" id="14_a5k8n"]
+[ext_resource type="AudioStream" uid="uid://8so2j8uaywjq" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDonk1.ogg" id="15_bdl0a"]
+[ext_resource type="AudioStream" uid="uid://bwy83e686jxbd" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDonk2.ogg" id="16_ytdmw"]
+[ext_resource type="AudioStream" uid="uid://cvqtug37lh1n1" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDwonk1.ogg" id="17_xwl8p"]
+[ext_resource type="AudioStream" uid="uid://gwjljxytsofh" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDwonk2.ogg" id="18_les4u"]
+[ext_resource type="AudioStream" uid="uid://dmqhv4b5xtosq" path="res://assets/audio/sfx/rvl_donkdonk/rhre/hangar.ogg" id="19_svy2n"]
+
+[node name="DonkDonk" unique_id=630922295 instance=ExtResource("1_q0laa")]
+script = ExtResource("2_5m3jn")
+
+[node name="ScreenshotWiiDonkDonk" type="Sprite2D" parent="." index="1" unique_id=832859732]
+texture = ExtResource("2_otcnc")
+centered = false
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=2077519796]
+
+[node name="Blastoff" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=330542808]
+stream = ExtResource("4_jvjkt")
+
+[node name="Clank" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=2022752500]
+stream = ExtResource("5_v34q7")
+
+[node name="ClankPractice" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=445821219]
+stream = ExtResource("6_mjx6p")
+
+[node name="Clonk" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1839111636]
+stream = ExtResource("7_b1so2")
+
+[node name="ClonkPractice" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1141418353]
+stream = ExtResource("8_fu8xg")
+
+[node name="DeetDeetDoot1" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1478777499]
+stream = ExtResource("9_kqgu5")
+
+[node name="DeetDeetDoot2" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1069596925]
+stream = ExtResource("10_1cmgl")
+
+[node name="DeetDeetDoot3" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=175281251]
+stream = ExtResource("11_ejoj0")
+
+[node name="DeetDeetDuh1" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=2146691352]
+stream = ExtResource("12_irc2f")
+
+[node name="DeetDeetDuh2" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=169999692]
+stream = ExtResource("13_bbr6p")
+
+[node name="DeetDeetDuh3" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1472840945]
+stream = ExtResource("14_a5k8n")
+
+[node name="DonkDonk1" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1285093486]
+stream = ExtResource("15_bdl0a")
+
+[node name="DonkDonk2" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=386180193]
+stream = ExtResource("16_ytdmw")
+
+[node name="DonkDwonk1" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=704885776]
+stream = ExtResource("17_xwl8p")
+
+[node name="DonkDwonk2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1047844819]
+stream = ExtResource("18_les4u")
+
+[node name="Hangar" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1460761009]
+stream = ExtResource("19_svy2n")

@@ -33,9 +33,7 @@
 [ext_resource type="Texture2D" uid="uid://20gxg6l22oqs" path="res://assets/sprites/menu/icons/icn_xci_germaerobics.png" id="28_o736a"]
 [ext_resource type="Texture2D" uid="uid://d04sdfwj1ynho" path="res://assets/sprites/menu/icons/icn_rvl_taptroupe.png" id="29_4dmbh"]
 [ext_resource type="AudioStream" uid="uid://b4kumfbvn3my0" path="res://assets/audio/bgm/xci_germaerobics.wav" id="29_o736a"]
-[ext_resource type="AudioStream" uid="uid://b5ck21lcfe1ok" path="res://assets/audio/practice/ds/practice_common.mp3" id="30_8unxg"]
 [ext_resource type="Script" uid="uid://1881rghayfv0" path="res://src/charts/rvl_flockstep.gd" id="30_eda8u"]
-[ext_resource type="Script" uid="uid://bs0mg77y0xeox" path="res://src/charts/ntr_karateman.gd" id="30_olmpe"]
 [ext_resource type="AudioStream" uid="uid://skummpoki2ke" path="res://assets/audio/bgm/rvl_flockstep.wav" id="31_eda8u"]
 [ext_resource type="AudioStream" uid="uid://v8puoc4lw6wf" path="res://assets/audio/bgm/xci_germaerobics2.wav" id="34_m4h0r"]
 [ext_resource type="Script" uid="uid://dl8eg5rk3f780" path="res://src/charts/xci_germaerobics2.gd" id="34_w2qet"]
@@ -44,9 +42,13 @@
 [ext_resource type="Script" uid="uid://d4agd2yhye4ta" path="res://src/charts/xci_ribbitrocket.gd" id="37_gdp6d"]
 [ext_resource type="AudioStream" uid="uid://ds3h802hd1okg" path="res://assets/audio/bgm/xci_ribbitrocket.wav" id="37_q7rwt"]
 [ext_resource type="Texture2D" uid="uid://cf5yd6xb8plpl" path="res://assets/sprites/menu/icons/icn_xci_ribbitrocket.png" id="39_d0ebj"]
+[ext_resource type="Script" uid="uid://cstc1qbaenuyo" path="res://src/charts/ntr_lockstep.gd" id="40_rq0ck"]
+[ext_resource type="Texture2D" uid="uid://do5hpfin4g1rl" path="res://assets/sprites/menu/icons/icn_ntr_lockstep.png" id="40_w2qet"]
+[ext_resource type="AudioStream" uid="uid://bcqldilfyrv" path="res://assets/audio/bgm/ntr_lockstep.mp3" id="41_k17vf"]
 [ext_resource type="Script" uid="uid://dbh5126ww1oia" path="res://src/charts/test_chart_2.gd" id="42_uet6c"]
 [ext_resource type="Texture2D" uid="uid://csl8uayxixgrl" path="res://assets/sprites/menu/icons/icn_xci_fruitflex.png" id="42_uyq7u"]
 [ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="44_uet6c"]
+[ext_resource type="Script" uid="uid://j7d2ntv77jrb" path="res://src/charts/rvl_donkdonk.gd" id="49_bqqw8"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -230,25 +232,6 @@ chart = ExtResource("30_eda8u")
 beats_before_song = 2.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
-[sub_resource type="Resource" id="Resource_8unxg"]
-script = ExtResource("10_8x5ib")
-metadata/_custom_type_script = "uid://xo0bmgan8njw"
-
-[sub_resource type="Resource" id="Resource_o736a"]
-script = ExtResource("8_y1gsc")
-song = ExtResource("30_8unxg")
-tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_8unxg")])
-metadata/_custom_type_script = "uid://byxk0t1djlfqn"
-
-[sub_resource type="Resource" id="Resource_q7rwt"]
-script = ExtResource("7_paxtu")
-name = "Karate Man"
-description = "Who knew karate training could be so brutal? A punch will take care of most things, but those bombs call for a solid kick! "
-id = "ntr_karateman"
-wavmark = SubResource("Resource_o736a")
-chart = ExtResource("30_olmpe")
-metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
-
 [sub_resource type="Resource" id="Resource_d0ebj"]
 script = ExtResource("10_8x5ib")
 bpm = 134.0
@@ -289,6 +272,45 @@ description = "biceps"
 id = "xci_fruitflex"
 wavmark = SubResource("Resource_bmee6")
 chart = ExtResource("42_uet6c")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_bqqw8"]
+script = ExtResource("10_8x5ib")
+bpm = 162.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_rq0ck"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("41_k17vf")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_bqqw8")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_q44sx"]
+script = ExtResource("7_paxtu")
+icon = ExtResource("40_w2qet")
+name = "Lockstep"
+id = "ntr_lockstep"
+wavmark = SubResource("Resource_rq0ck")
+chart = ExtResource("40_rq0ck")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_oliye"]
+script = ExtResource("10_8x5ib")
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_buqap"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("16_5sedd")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_oliye")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_7uiih"]
+script = ExtResource("7_paxtu")
+name = "Donk Donk"
+description = "Uhh yeah."
+id = "rvl_donkdonk"
+wavmark = SubResource("Resource_buqap")
+chart = ExtResource("49_bqqw8")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -464,14 +486,6 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_eda8u")
 
-[node name="KarateManDS" parent="ScrollContainer/VBoxContainer" unique_id=4441955 instance=ExtResource("2_5lblj")]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_q7rwt")
-
 [node name="RibbitRocket" parent="ScrollContainer/VBoxContainer" unique_id=316805326 instance=ExtResource("2_5lblj")]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -485,6 +499,20 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_0o0oj")
+
+[node name="Lockstep" parent="ScrollContainer/VBoxContainer" unique_id=4441955 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_q44sx")
+
+[node name="DonkDonk" parent="ScrollContainer/VBoxContainer" unique_id=2123502809 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_7uiih")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

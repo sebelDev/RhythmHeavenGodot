@@ -109,21 +109,78 @@ func run(engine: GameEngine = null) -> void:
 	
 	await rest_b(4)
 	
-	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(6)
-	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(6)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(16)
+	engine.c_jump(current_tick); await rest_b(16)
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(12)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(8)
 	
+	#-------
+	print("Midpoint..")
+	#engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(4)
 	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(2)
 	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(2)
-	
-	print("Long section")
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(4)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(8)
+	engine.c_jump(current_tick); await rest_b(4)
 	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(14)
 	engine.c_jump(current_tick); await rest_b(2)
-	await rest_b(14)
+	engine.c_jump(current_tick); await rest_b(2)
 	
 	
 	print("Chart end")
+	
+	'''
+	aaaabb
+	aaaaaabb
+	aaaaaabb
+	aabb
+	aabb
+	aaaaaaaaaaaaaabb
+	aaaaaaaaaaaaaabb
+	aabb
+	aaaaaabb
+	aaaaaaaaaabb
+	
+	aaaaaabb
+	aaaaaabb
+	aaaaaabb
+	aabb
+	aaaaaabb
+	aaaaaabb
+	aabb
+	'''
+	'''
+	------
+	aaaaaabb
+	aaaaaabb
+	aabb
+	bb
+	bb
+	aabb
+	aabb
+	aaaaaabb
+	aaaaaabb
+	aabb
+	bb
+	bb
+	xxxxxxxxaaaaaabb
+	aaaaaabb
+	aaaaaabb
+	aabb
+	aabb
+	aaaaaaaa...
+	'''

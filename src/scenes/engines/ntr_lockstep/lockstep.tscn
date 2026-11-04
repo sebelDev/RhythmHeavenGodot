@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://dllt17yvvc3g3"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_u0u7c"]
+[ext_resource type="Script" uid="uid://cvuavsheobqfv" path="res://src/scenes/engines/ntr_lockstep/lockstep.gd" id="2_4oeyx"]
+[ext_resource type="AudioStream" uid="uid://cqwe6lgvu1bc6" path="res://assets/audio/sfx/ntr_lockstep/clap.wav" id="3_cgm2b"]
+[ext_resource type="AudioStream" uid="uid://dkywx0qpo5i1t" path="res://assets/audio/sfx/ntr_lockstep/offbeatHit.ogg" id="4_6o2gt"]
+[ext_resource type="AudioStream" uid="uid://djyyntc2j07hm" path="res://assets/audio/sfx/ntr_lockstep/offbeatStepHigh.ogg" id="5_k6e5r"]
+[ext_resource type="AudioStream" uid="uid://cugsn2niq26dl" path="res://assets/audio/sfx/ntr_lockstep/offbeatStepLow.ogg" id="6_q44sx"]
+[ext_resource type="AudioStream" uid="uid://2bm7vbnyrafh" path="res://assets/audio/sfx/ntr_lockstep/onbeatHit.ogg" id="7_su7ub"]
+[ext_resource type="AudioStream" uid="uid://dlbl2m2giafu0" path="res://assets/audio/sfx/ntr_lockstep/onbeatStepHigh.ogg" id="8_kyxqg"]
+[ext_resource type="AudioStream" uid="uid://by0k44a6mcjur" path="res://assets/audio/sfx/ntr_lockstep/onbeatStepLow.ogg" id="9_hdc2l"]
+[ext_resource type="AudioStream" uid="uid://c28xh6uovul4y" path="res://assets/audio/sfx/ntr_lockstep/switch1.ogg" id="10_0eice"]
+[ext_resource type="AudioStream" uid="uid://cqbvd2bcea7wq" path="res://assets/audio/sfx/ntr_lockstep/switch2.ogg" id="11_0r2re"]
+[ext_resource type="AudioStream" uid="uid://4kxqt4f1kks1" path="res://assets/audio/sfx/ntr_lockstep/switch3.ogg" id="12_2bvq4"]
+[ext_resource type="AudioStream" uid="uid://voxni53g4lsm" path="res://assets/audio/sfx/ntr_lockstep/switch4.ogg" id="13_m2i5e"]
+[ext_resource type="AudioStream" uid="uid://csevj1i1nqp6i" path="res://assets/audio/sfx/ntr_lockstep/switch5.ogg" id="14_o8j6j"]
+[ext_resource type="AudioStream" uid="uid://bsdmohamsge5a" path="res://assets/audio/sfx/ntr_lockstep/switch6.ogg" id="15_xcfwc"]
+[ext_resource type="AudioStream" uid="uid://o86jur11uo4c" path="res://assets/audio/sfx/rvl_taptroupe/boing.wav" id="16_6o2gt"]
+[ext_resource type="AudioStream" uid="uid://ne01sca0x82q" path="res://assets/audio/sfx/rvl_taptroupe/outofsync.wav" id="17_k6e5r"]
+[ext_resource type="Texture2D" uid="uid://j0gxpihmi2fy" path="res://assets/sprites/games/ntr_lockstep/Screenshot_DS_Lockstep.png" id="18_q44sx"]
+
+[node name="Lockstep" unique_id=630922295 instance=ExtResource("1_u0u7c")]
+script = ExtResource("2_4oeyx")
+screen_size = Vector2(192, 256)
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1199239640]
+
+[node name="Clap" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=2141599742]
+stream = ExtResource("3_cgm2b")
+bus = &"Game0"
+
+[node name="OffbeatHit" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1816257570]
+stream = ExtResource("4_6o2gt")
+bus = &"Game0"
+
+[node name="OffbeatStepHigh" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1344422473]
+stream = ExtResource("5_k6e5r")
+bus = &"Game0"
+
+[node name="OffbeatStepLow" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1552407460]
+stream = ExtResource("6_q44sx")
+bus = &"Game0"
+
+[node name="OnbeatHit" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1045117623]
+stream = ExtResource("7_su7ub")
+bus = &"Game0"
+
+[node name="OnbeatStepHigh" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=2108420087]
+stream = ExtResource("8_kyxqg")
+bus = &"Game0"
+
+[node name="OnbeatStepLow" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1078258519]
+stream = ExtResource("9_hdc2l")
+bus = &"Game0"
+
+[node name="SwitchA1" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=239201525]
+stream = ExtResource("10_0eice")
+bus = &"Game0"
+
+[node name="SwitchA2" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=901601033]
+stream = ExtResource("11_0r2re")
+bus = &"Game0"
+
+[node name="SwitchA3" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1489305934]
+stream = ExtResource("12_2bvq4")
+bus = &"Game0"
+
+[node name="SwitchA4" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1696890301]
+stream = ExtResource("13_m2i5e")
+bus = &"Game0"
+
+[node name="SwitchB1" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=2021601971]
+stream = ExtResource("14_o8j6j")
+bus = &"Game0"
+
+[node name="SwitchB2" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1880438134]
+stream = ExtResource("15_xcfwc")
+bus = &"Game0"
+
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=312678531]
+stream = ExtResource("16_6o2gt")
+bus = &"Game0"
+
+[node name="Slip" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=911463191]
+stream = ExtResource("17_k6e5r")
+pitch_scale = 8.75
+bus = &"Game0"
+
+[node name="ScreenshotDsLockstep" type="Sprite2D" parent="Sounds" index="15" unique_id=671721090]
+texture = ExtResource("18_q44sx")
+centered = false

@@ -14,7 +14,9 @@ var _others_side: int = 0:
 var next_step: int = -1
 var stop_step: int = -1
 var step_i: int = 0
+
 var step_side: int = 0
+var side_changed: bool = false
 
 var _voice_volume: float = 1.0
 
@@ -99,9 +101,11 @@ func c_flashy_move(tick: int) -> void:
 		_voice_volume = 1.0
 	)
 	
+	step_side *= -1
+	side_changed = true
+	
 	create_turn_input(tick+96+24, step_side)
 	create_pose_input(tick+144)
-	step_side *= -1
 	
 	if rhythm == 0:
 		step_i = 0
@@ -216,11 +220,14 @@ func single_step() -> void:
 			_player_posing = false
 			
 		root.metronome.schedule_callable(next_step, play_hai_voice, [_voice_volume])
+		side_changed = false
 		create_pose_input(next_step)
 	elif rhythm == 1:
 		create_turn_input(next_step, step_side)
 	
-	step_side = -_others_side
+	if !side_changed:
+		step_side = -_others_side
+		side_changed = true
 	
 	step_i += 1
 	
