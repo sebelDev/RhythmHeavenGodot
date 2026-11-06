@@ -69,7 +69,7 @@ func play_animation(i: int, duration: float) -> void:
 		current_animation_tween = null
 	
 	# Setup the tween
-	var animation_length = animation.get_length() - 2
+	var animation_length = animation.get_length() - 1
 	#print(animation_length)
 	current_animation_tween = create_tween()
 	current_animation_tween.tween_property(self, "frame", animation_length, duration)
@@ -84,82 +84,82 @@ func play_animation(i: int, duration: float) -> void:
 	current_animation_tween.finished.connect(set.bind("playing_animation", false))
 
 
-func render() -> void:
+func get_current_sprite() -> CellSprite:
 	
-	clear()
+	if bxcad == null:
+		return
 	
-	if bxcad is BRCAD or bxcad is BCCAD:
+	if index > bxcad.sprites.size() - 1 or index < 0:
+		return
+	
+	var sprite: CellSprite
+	
+	if render_mode == RenderMode.SPRITE:
+		sprite = bxcad.sprites[index]
+	else:
 		
-		if index >= bxcad.sprites.size() - 1 or index <= 0:
+		# Find the first step that goes past the frame, and pick the previous one
+		var animation = bxcad.animations.get(index) as CellAnimation
+		var step: CellAnimationStep = animation.get_step_at_frame(frame)
+		
+		if step == null:
 			return
 		
-		var sprite: CellSprite
+		sprite = bxcad.sprites.get(step.sprite)
+	
+	return sprite
+
+
+func _draw() -> void:
+	
+	var sprite = get_current_sprite()
+
+
+
+func render() -> void:
+
+	clear()
+	
+	if not (bxcad is BRCAD or bxcad is BCCAD):
+		return
+	
+	var sprite: CellSprite = get_current_sprite()
+	
+	if sprite == null:
+		return
+	
+	for part: CellSpritePart in sprite.parts:
+		var spritepart = Sprite2D.new()
+		spritepart.add_to_group("Sprite")
 		
-		if render_mode == RenderMode.SPRITE:
-			sprite = bxcad.sprites[index]
+		if texture_override != null:
+			spritepart.texture = texture_override
 		else:
-			var animation = bxcad.animations[index]
-			
-			# Find the first step that goes past the frame, and pick the previous one
-			var step: CellAnimationStep = animation.steps[0]
-			var current_frame = 0
-			var exceeded = false
-			
-			for s in animation.steps:
-				
-				if current_frame >= frame:
-					exceeded = true
-					#print(current_frame, ", ", frame)
-					break
-				
-				current_frame += s.duration
-				step = s
-			
-			# Just use the last frame if not in editor
-			if not exceeded:
-				if Engine.is_editor_hint():
-					return
-				playing_animation = false
-				step = animation.steps[-1]
-			
-			sprite = bxcad.sprites[step.sprite]
-			#print(step.sprite, sprite)
+			spritepart.texture = bxcad.texture
 		
+		# Duuuuude
+		spritepart.centered = false
 		
-		var i = 0
-		for part: CellSpritePart in sprite.parts:
-			var spritepart = Sprite2D.new()
-			spritepart.add_to_group("Sprite")
-			
-			if texture_override != null:
-				spritepart.texture = texture_override
-			else:
-				spritepart.texture = bxcad.texture
-			
-			# Duuuuude
-			spritepart.centered = false
-			
-			spritepart.region_rect = part.texture_pos
-			spritepart.region_enabled = true
-			
-			spritepart.position = part.pos
-			spritepart.scale = part.scale
-			spritepart.rotation_degrees = part.rotation
-			
-			# move bck
-			var halfsize = Vector2(part.texture_pos.size / 2)
-			spritepart.position -= halfsize.rotated(deg_to_rad(part.rotation)) - halfsize
-			
-			spritepart.flip_h = part.flip_x
-			spritepart.flip_v = part.flip_y
-			
-			spritepart.modulate = part.multiply_color
-			spritepart.modulate.a = part.opacity / 255.0
-			
-			spritepart.name = "Part%s" % i
-			
-			add_child(spritepart)
-			i += 1
+		spritepart.region_rect = part.texture_pos
+		spritepart.region_enabled = true
+		
+		spritepart.position = part.pos
+		spritepart.scale = part.scale
+		spritepart.rotation_degrees = part.rotation
+		
+		# move bck
+		var halfsize = Vector2(part.texture_pos.size / 2)
+		spritepart.position -= halfsize.rotated(deg_to_rad(part.rotation)) - halfsize
+		
+		spritepart.flip_h = part.flip_x
+		spritepart.flip_v = part.flip_y
+		
+		spritepart.modulate = part.multiply_color
+		spritepart.modulate.a = part.opacity / 255.0
+		
+		#spritepart.name = "Part%s" % i
+		
+		add_child(spritepart)
 
 
 func _ready() -> void:
