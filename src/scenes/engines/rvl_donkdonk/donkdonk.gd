@@ -6,6 +6,42 @@ var switch_step: int = -1
 ## -1 means none. 0 means donk donk. 1 means deet deet dah.
 var rhythm: int = -1
 
+func on_input(cue: InputTracker.Cue, result: int) -> void:
+	
+	$Sounds/ClonkPractice.play()
+	
+	if abs(result) < 3:
+		
+		$Visuals/Effect1B.play_animation(10, root.metronome.get_spb())
+		$Visuals/Effect2B.play_animation(10, root.metronome.get_spb())
+		
+		$Visuals/Pole1.cancel_animation()
+		
+		$Visuals/Body0.play_animation(4, root.metronome.get_spb())
+		$Visuals/Body1.play_animation(4, root.metronome.get_spb())
+		$Visuals/Body2.play_animation(4, root.metronome.get_spb())
+		
+	else:
+		print("Slip.")
+		root.input_tracker.perfect_loss.emit()
+		
+		$Visuals/Body0.play_animation(5, root.metronome.get_spb())
+		
+		$Visuals/Body1.play_animation(4, root.metronome.get_spb())
+		$Visuals/Pole1.play_animation(3, root.metronome.get_spb() * 2.0)
+		
+		$Visuals/Body2.play_animation(5, root.metronome.get_spb())
+
+
+func on_miss(cue: InputTracker.Cue) -> void:
+	
+	$Sounds/Boing.play()
+	root.input_tracker.perfect_loss.emit()
+	
+	$Visuals/Body0.play_animation(6, root.metronome.get_spb() * 1.5)
+	$Visuals/Body2.play_animation(6, root.metronome.get_spb() * 1.5)
+
+
 func c_switch(current_tick: int) -> void:
 	
 	switch_step = current_tick + 96
@@ -19,11 +55,23 @@ func c_switch(current_tick: int) -> void:
 		root.metronome.schedule_callable(switch_step + 64, $Sounds/DeetDeetDoot3.play)
 
 
+func play_donker_premotion(donker: BXCADRenderer) -> void:
+	
+	if donker.playing_animation and donker.index not in [4, 5]:
+		donker.play_animation(7, root.metronome.get_spb())
+
+
 func create_input(tick: int, sound: AudioStreamPlayer = null) -> void:
 	
 	if sound != null:
 		print("No sound?")
 		root.metronome.schedule_callable(tick, sound.play)
+	
+	root.metronome.schedule_callable(tick, play_donker_premotion, [$Visuals/Body0])
+	root.metronome.schedule_callable(tick, play_donker_premotion, [$Visuals/Body2])
+	
+	var cue = InputTracker.Cue.new(tick, on_input, on_miss, self)
+	root.input_tracker.cues.append(cue)
 
 
 func single_step() -> void:
@@ -58,8 +106,24 @@ func single_step() -> void:
 
 func engine_process() -> void:
 	
+	# I KNEW IT I WAS RIGHT
+	$Visuals/Body1.position = $Visuals/Pole1.to_local($Visuals/Pole1.get_special_position_local()) + Vector2(-1615.0, -1070.0)
+	
 	if next_step < 0:
 		return
 	
 	if root.metronome.tick >= next_step:
 		single_step()
+
+
+func engine_handle_inputs() -> void:
+	
+	if controller.is_action_just_pressed("a"):
+		var responses = root.input_tracker.process_button("a", self)
+		
+		if responses.is_empty():
+			$Sounds/Boing.play()
+			root.input_tracker.perfect_loss.emit()
+			
+			$Visuals/Body1.play_animation(6, root.metronome.get_spb() * 1.5)
+			$Visuals/Pole1.play_animation(3, root.metronome.get_spb() * 2.0)

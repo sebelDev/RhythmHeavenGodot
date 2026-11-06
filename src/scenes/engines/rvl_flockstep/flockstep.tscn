@@ -241,6 +241,7 @@ index = 14
 render_mode = 1
 
 [node name="StageEffect0" type="Parallax2D" parent="Visuals" index="7" unique_id=826859338]
+visible = false
 
 [node name="BXCADRenderer" parent="Visuals/StageEffect0" index="0" unique_id=655507709 instance=ExtResource("3_61cfa")]
 position = Vector2(-513, -511)
@@ -249,6 +250,7 @@ index = 1
 render_mode = 1
 
 [node name="StageEffect1" type="Parallax2D" parent="Visuals" index="8" unique_id=241445770]
+visible = false
 
 [node name="BXCADRenderer" parent="Visuals/StageEffect1" index="0" unique_id=83479989 instance=ExtResource("3_61cfa")]
 position = Vector2(-507, -513)

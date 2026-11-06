@@ -17,17 +17,29 @@
 [ext_resource type="AudioStream" uid="uid://8so2j8uaywjq" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDonk1.ogg" id="15_bdl0a"]
 [ext_resource type="AudioStream" uid="uid://bwy83e686jxbd" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDonk2.ogg" id="16_ytdmw"]
 [ext_resource type="AudioStream" uid="uid://cvqtug37lh1n1" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDwonk1.ogg" id="17_xwl8p"]
+[ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="18_ejoj0"]
 [ext_resource type="AudioStream" uid="uid://gwjljxytsofh" path="res://assets/audio/sfx/rvl_donkdonk/rhre/donkDwonk2.ogg" id="18_les4u"]
 [ext_resource type="AudioStream" uid="uid://dmqhv4b5xtosq" path="res://assets/audio/sfx/rvl_donkdonk/rhre/hangar.ogg" id="19_svy2n"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="20_v34q7"]
+[ext_resource type="Resource" uid="uid://b7lska0024kgg" path="res://assets/sprites/games/rvl_donkdonk/concons.tres" id="21_mjx6p"]
+[ext_resource type="Texture2D" uid="uid://8xeqfryj7eyx" path="res://assets/sprites/games/rvl_donkdonk/Screenshot_Wii_Donk-Donk_Practice.png" id="22_b1so2"]
+[ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="23_fu8xg"]
+[ext_resource type="Resource" uid="uid://1h116vvjhj84" path="res://assets/sprites/games/rvl_donkdonk/concons_bg_00.tres" id="24_kqgu5"]
+[ext_resource type="Resource" uid="uid://c6udlv6sbend1" path="res://assets/sprites/games/rvl_donkdonk/concons_bg_01.tres" id="25_1cmgl"]
 
 [node name="DonkDonk" unique_id=630922295 instance=ExtResource("1_q0laa")]
 script = ExtResource("2_5m3jn")
+screen_size = Vector2(834, 456)
 
 [node name="ScreenshotWiiDonkDonk" type="Sprite2D" parent="." index="1" unique_id=832859732]
 texture = ExtResource("2_otcnc")
-centered = false
 
-[node name="Sounds" type="Node" parent="." index="2" unique_id=2077519796]
+[node name="ScreenshotWiiDonkDonkPractice" type="Sprite2D" parent="." index="2" unique_id=162814149]
+modulate = Color(1, 1, 1, 0.5019608)
+scale = Vector2(1.17, 1.17)
+texture = ExtResource("22_b1so2")
+
+[node name="Sounds" type="Node" parent="." index="3" unique_id=2077519796]
 
 [node name="Blastoff" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=330542808]
 stream = ExtResource("4_jvjkt")
@@ -68,11 +80,129 @@ stream = ExtResource("15_bdl0a")
 [node name="DonkDonk2" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=386180193]
 stream = ExtResource("16_ytdmw")
 
-[node name="DonkDwonk1" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=704885776]
+[node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1399231930]
+stream = ExtResource("18_ejoj0")
+
+[node name="DonkDwonk1" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=704885776]
 stream = ExtResource("17_xwl8p")
 
-[node name="DonkDwonk2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1047844819]
+[node name="DonkDwonk2" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1047844819]
 stream = ExtResource("18_les4u")
 
-[node name="Hangar" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1460761009]
+[node name="Hangar" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1460761009]
 stream = ExtResource("19_svy2n")
+
+[node name="Visuals" type="Node2D" parent="." index="4" unique_id=1052518512]
+
+[node name="Camera" type="Camera2D" parent="Visuals" index="0" unique_id=1305329834]
+zoom = Vector2(0.855, 0.855)
+
+[node name="PracticeDoor" type="Node2D" parent="Visuals" index="1" unique_id=442822747]
+position = Vector2(-1, -1)
+
+[node name="DoorL" parent="Visuals/PracticeDoor" index="0" unique_id=956548066 instance=ExtResource("20_v34q7")]
+position = Vector2(-587, -599.99994)
+scale = Vector2(1.17, 1.17)
+bxcad = ExtResource("25_1cmgl")
+render_mode = 1
+show_special_position = null
+
+[node name="DoorR" parent="Visuals/PracticeDoor" index="1" unique_id=1494253093 instance=ExtResource("20_v34q7")]
+position = Vector2(-587, -599.99994)
+scale = Vector2(1.17, 1.17)
+bxcad = ExtResource("25_1cmgl")
+index = 1
+render_mode = 1
+show_special_position = null
+
+[node name="Effect1B" parent="Visuals" index="2" unique_id=2114558217 instance=ExtResource("20_v34q7")]
+position = Vector2(-569, -404)
+bxcad = ExtResource("21_mjx6p")
+index = 10
+frame = 37.0
+render_mode = 1
+show_special_position = null
+
+[node name="Effect2B" parent="Visuals" index="3" unique_id=1475177190 instance=ExtResource("20_v34q7")]
+position = Vector2(-394, -404)
+bxcad = ExtResource("21_mjx6p")
+index = 10
+frame = 37.0
+render_mode = 1
+show_special_position = null
+
+[node name="Body0" parent="Visuals" index="4" unique_id=1234650393 instance=ExtResource("20_v34q7")]
+position = Vector2(-744, -428)
+bxcad = ExtResource("21_mjx6p")
+index = 4
+frame = 37.0
+render_mode = 1
+show_special_position = null
+
+[node name="Pole0" parent="Visuals" index="5" unique_id=1125922432 instance=ExtResource("20_v34q7")]
+position = Vector2(-728, -281)
+bxcad = ExtResource("21_mjx6p")
+index = 3
+frame = 59.0
+render_mode = 1
+show_special_position = null
+
+[node name="Body1" parent="Visuals" index="6" unique_id=40326018 instance=ExtResource("20_v34q7")]
+position = Vector2(-570, -428)
+bxcad = ExtResource("21_mjx6p")
+index = 4
+frame = 32.66
+render_mode = 1
+show_special_position = null
+
+[node name="Pole1" parent="Visuals" index="7" unique_id=1718598861 instance=ExtResource("20_v34q7")]
+position = Vector2(-554, -281)
+bxcad = ExtResource("21_mjx6p")
+index = 3
+frame = 59.0
+render_mode = 1
+show_special_position = null
+
+[node name="Body2" parent="Visuals" index="8" unique_id=520855905 instance=ExtResource("20_v34q7")]
+position = Vector2(-393, -428)
+bxcad = ExtResource("21_mjx6p")
+index = 4
+frame = 37.0
+render_mode = 1
+show_special_position = null
+
+[node name="Pole2" parent="Visuals" index="9" unique_id=1599120562 instance=ExtResource("20_v34q7")]
+position = Vector2(-377, -281)
+bxcad = ExtResource("21_mjx6p")
+index = 3
+frame = 59.0
+render_mode = 1
+show_special_position = null
+
+[node name="Shuttle" parent="Visuals" index="10" unique_id=1553359997 instance=ExtResource("20_v34q7")]
+position = Vector2(-569, -172)
+bxcad = ExtResource("21_mjx6p")
+render_mode = 1
+show_special_position = null
+
+[node name="You" parent="Visuals" index="11" unique_id=157084 instance=ExtResource("20_v34q7")]
+position = Vector2(-634, -379)
+scale = Vector2(1.17, 1.17)
+bxcad = ExtResource("23_fu8xg")
+index = 14
+render_mode = 1
+show_special_position = null
+
+[node name="Octopus" parent="Visuals" index="12" unique_id=1907094998 instance=ExtResource("20_v34q7")]
+position = Vector2(-286, -352)
+bxcad = ExtResource("21_mjx6p")
+index = 14
+render_mode = 1
+show_special_position = null
+
+[node name="BG" parent="Visuals" index="13" unique_id=2083309437 instance=ExtResource("20_v34q7")]
+position = Vector2(-1483, -102)
+bxcad = ExtResource("24_kqgu5")
+index = 29
+render_mode = 1
+show_special_position = null

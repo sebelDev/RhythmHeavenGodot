@@ -7,6 +7,8 @@ class_name GameEngine extends CanvasLayer
 
 var root: GameRoot
 
+var is_practice: bool = false
+
 ## Node that detects inputs
 @onready var controller: Controller = $Controller
 

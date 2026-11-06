@@ -1,0 +1,11 @@
+#define sort_bg_base	0	// レイヤー用オフセット
+#define sort_bg_bg	1	// 背景最奥
+#define sort_bg_partition_00	2	// 一番手前のパーティション
+#define sort_bg_partition_01	3	// 二番以降のパーティション
+#define sort_bg_pipe_back_00	4	// 一番手前のハコの後ろ
+#define sort_bg_pipe_front_00	5	// 一番手前のハコの手前
+#define sort_bg_pipe_back_01	6	// 二番以降のハコの後ろ
+#define sort_bg_pipe_front_01	7	// 二番以降のハコの手前
+#define sort_bg_light_00	8	// 一番手前のライト
+#define sort_bg_light_01	9	// 二番目以降のライト
+#define sort_bg_curtain	10	// チュートリアル用カーテン

@@ -11,10 +11,4 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine = engine as RvlDonkDonk
 	engine.next_step = current_tick
-	
-	await rest_b(2)
-	engine.c_switch(current_tick)
-	
-	await rest_b(4)
-	
-	engine.c_switch(current_tick)
+	engine.rhythm = 0

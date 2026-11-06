@@ -157,10 +157,16 @@ func on_jump_input(cue: InputTracker.Cue, result: int) -> void:
 func all_birds_beat() -> void:
 	
 	for b in auto_birds:
-		b.play_animation(6, 0.5)
+		if step_i % 2 == 0:
+			b.play_animation(6, 0.5)
+		else:
+			b.play_animation(0, 0.5)
 	
-	if not player_bird.playing_animation:
-		player_bird.play_animation(0, 0.5)
+	if not (player_bird.playing_animation and not (player_bird.index == 6 or player_bird.index == 0)):
+		if _player_step_i % 2 == 1:
+			player_bird.play_animation(6, 0.5)
+		else:
+			player_bird.play_animation(0, 0.5)
 
 
 ## All birds lift their legs in preparation to walk

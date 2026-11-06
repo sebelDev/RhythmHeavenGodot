@@ -49,6 +49,7 @@
 [ext_resource type="Texture2D" uid="uid://csl8uayxixgrl" path="res://assets/sprites/menu/icons/icn_xci_fruitflex.png" id="42_uyq7u"]
 [ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="44_uet6c"]
 [ext_resource type="Script" uid="uid://j7d2ntv77jrb" path="res://src/charts/rvl_donkdonk.gd" id="49_bqqw8"]
+[ext_resource type="AudioStream" uid="uid://puusi28ae7cv" path="res://assets/audio/practice/fever/ATTACK.wav" id="50_7uiih"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -296,11 +297,12 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_oliye"]
 script = ExtResource("10_8x5ib")
+bpm = 130.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_buqap"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("16_5sedd")
+song = ExtResource("50_7uiih")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_oliye")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 

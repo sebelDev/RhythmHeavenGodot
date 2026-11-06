@@ -82,10 +82,10 @@ func beat_animation() -> void:
 	
 	# If not kicking
 	if not ((boy.index == 3 and boy.frame < 34) or (boy.index == 4 and boy.frame <= 20)):
-		boy.play_animation(1, 0.15)
+		boy.play_animation(1, 0.3)
 	
 	if not his_crush.playing_animation:
-		his_crush.play_animation(5, 0.15)
+		his_crush.play_animation(5, 0.3)
 
 
 ## Soccer ball cue. Sound effect is one beat after the given tick, and the input is 2 beats after.

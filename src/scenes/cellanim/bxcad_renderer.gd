@@ -1,4 +1,5 @@
-## A node that renders a certain sprite from a BXCAD file
+## A node that renders a certain sprite from a BXCAD file.[br]
+## Uses custom drawing functions.
 @tool
 class_name BXCADRenderer extends Node2D
 
@@ -14,12 +15,13 @@ signal animation_complete
 		
 		if bxcad != null:
 			if render_mode == RenderMode.SPRITE:
-				index = min(val, bxcad.sprites.size())
+				index = clamp(val, 0, bxcad.sprites.size() - 1)
 			else:
-				index = min(val, bxcad.animations.size())
+				index = clamp(val, 0, bxcad.animations.size() - 1)
+				if Engine.is_editor_hint():
+					frame = 0.0
 		
-		if Engine.is_editor_hint():
-			render()
+		queue_redraw()
 
 ## Only applicable if rendering animation. See [enum BXCADRenderer.RenderMode]
 @export var frame: float:
@@ -27,16 +29,20 @@ signal animation_complete
 		
 		frame = max(val, 0)
 		
-		if Engine.is_editor_hint():
-			render()
+		var animation: CellAnimation = bxcad.animations.get(index)
+		if animation != null:
+			frame = min(frame, animation.get_length())
+		
+		queue_redraw()
 
 
 @export var render_mode := RenderMode.SPRITE
-
 @export var texture_override: Texture2D
 
-@export_tool_button("Render", "CanvasItem") var r = render
-@export_tool_button("Clear children", "Remove") var c = clear
+@export var show_special_position: bool = false
+
+@export_tool_button("Redraw", "CanvasItem") var r = queue_redraw
+#@export_tool_button("Clear children", "Remove") var c = clear
 
 var current_animation_tween: Tween = null
 var playing_animation := false
@@ -48,8 +54,20 @@ func clear() -> void:
 			child.queue_free()
 
 
+func cancel_animation() -> void:
+	
+	# Cancel the last tween
+	if current_animation_tween != null:
+		current_animation_tween.stop()
+		current_animation_tween = null
+		
+		playing_animation = false
+
+
 ## Plays an animation in this object's [class BXCAD] using a [class Tween]
 func play_animation(i: int, duration: float) -> void:
+	
+	cancel_animation()
 	
 	# Setup the necessary properties
 	playing_animation = true
@@ -62,11 +80,6 @@ func play_animation(i: int, duration: float) -> void:
 	if animation == null:
 		printerr("%s couldn't find animation %s" % [name, index])
 		return
-	
-	# Cancel the last tween
-	if current_animation_tween != null:
-		current_animation_tween.stop()
-		current_animation_tween = null
 	
 	# Setup the tween
 	var animation_length = animation.get_length() - 1
@@ -84,6 +97,28 @@ func play_animation(i: int, duration: float) -> void:
 	current_animation_tween.finished.connect(set.bind("playing_animation", false))
 
 
+## Returns the texture that will be used in rendering
+func get_texture() -> Texture2D:
+	
+	if texture_override != null:
+		return texture_override
+	
+	return bxcad.texture
+
+
+func get_current_animation_step() -> CellAnimationStep:
+	
+	if render_mode == RenderMode.SPRITE:
+		return
+	
+	# Find the first step that goes past the frame, and pick the previous one
+	var animation = bxcad.animations.get(index) as CellAnimation
+	var step: CellAnimationStep = animation.get_step_at_frame(frame)
+	
+	return step
+
+
+## Returns the sprite that is supposed to be rendered
 func get_current_sprite() -> CellSprite:
 	
 	if bxcad == null:
@@ -98,9 +133,7 @@ func get_current_sprite() -> CellSprite:
 		sprite = bxcad.sprites[index]
 	else:
 		
-		# Find the first step that goes past the frame, and pick the previous one
-		var animation = bxcad.animations.get(index) as CellAnimation
-		var step: CellAnimationStep = animation.get_step_at_frame(frame)
+		var step: CellAnimationStep = get_current_animation_step()
 		
 		if step == null:
 			return
@@ -110,63 +143,69 @@ func get_current_sprite() -> CellSprite:
 	return sprite
 
 
+## I have a theory that the unknown values for BRCAD sprites refers to the index of sprite parts.
+## Returns Vector2.ZERO if no sprite exists.
+func get_special_position_local() -> Vector2:
+	
+	var sprite = get_current_sprite()
+	
+	if sprite == null:
+		return Vector2.ZERO
+	
+	var part = sprite.parts.get(sprite.unk)
+	
+	if part == null:
+		return Vector2.ZERO
+	
+	return part.pos
+
+
 func _draw() -> void:
 	
 	var sprite = get_current_sprite()
-
-
-
-func render() -> void:
-
-	clear()
-	
-	if not (bxcad is BRCAD or bxcad is BCCAD):
-		return
-	
-	var sprite: CellSprite = get_current_sprite()
 	
 	if sprite == null:
 		return
 	
+	var sprite_modulate = Color.WHITE
+	
+	var step = get_current_animation_step()
+	if step != null:
+		sprite_modulate.a *= float(step.opacity) / 255.0
+	
 	for part: CellSpritePart in sprite.parts:
-		var spritepart = Sprite2D.new()
-		spritepart.add_to_group("Sprite")
 		
-		if texture_override != null:
-			spritepart.texture = texture_override
-		else:
-			spritepart.texture = bxcad.texture
+		var part_modulate = sprite_modulate
+		part_modulate.a *= float(part.opacity) / 255.0
 		
-		# Duuuuude
-		spritepart.centered = false
+		var region_size := Vector2(part.texture_pos.size)
 		
-		spritepart.region_rect = part.texture_pos
-		spritepart.region_enabled = true
+		var draw_rotation := deg_to_rad(part.rotation)
 		
-		spritepart.position = part.pos
-		spritepart.scale = part.scale
-		spritepart.rotation_degrees = part.rotation
+		var draw_position = Vector2(part.pos)
+		draw_position -= (region_size.rotated(draw_rotation) - region_size) / 2.0
 		
-		# move bck
-		var halfsize = Vector2(part.texture_pos.size / 2)
-		spritepart.position -= halfsize.rotated(deg_to_rad(part.rotation)) - halfsize
+		var draw_scale = part.scale
+		if part.flip_x:
+			draw_scale.x *= -1
+			draw_position += Vector2(region_size.x, 0.0).rotated(draw_rotation)
+		if part.flip_y:
+			draw_scale.y *= -1
+			draw_position += Vector2(0.0, region_size.y).rotated(draw_rotation)
 		
-		spritepart.flip_h = part.flip_x
-		spritepart.flip_v = part.flip_y
+		draw_set_transform(
+			draw_position, 
+			draw_rotation,
+			draw_scale
+		)
 		
-		spritepart.modulate = part.multiply_color
-		spritepart.modulate.a = part.opacity / 255.0
-		
-		#spritepart.name = "Part%s" % i
-		
-		add_child(spritepart)
+		draw_texture_rect_region(
+			get_texture(),
+			Rect2(Vector2.ZERO, region_size),
+			Rect2(part.texture_pos),
+			part_modulate,
+		)
 
 
 func _ready() -> void:
-	render()
-
-
-func _process(delta: float) -> void:
-	
-	if not Engine.is_editor_hint():
-		render()
+	queue_redraw()
