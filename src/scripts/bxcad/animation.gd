@@ -1,3 +1,5 @@
+@tool
+
 ## A cell animation for BXCAD, composed of different frames/[Sprite]s
 class_name CellAnimation extends Resource
 
@@ -27,6 +29,8 @@ pub struct Animation {
 }
 '''
 
+@export_tool_button("Print length", "float") var print_length_button = func():
+	print("Length is ", get_length())
 
 ## Returns length of frames by adding the length of each step
 func get_length() -> int:
@@ -37,3 +41,18 @@ func get_length() -> int:
 		length += s.duration
 	
 	return length
+
+
+func get_step_at_frame(frame: float) -> CellAnimationStep:
+	
+	var current_frame: int = 0
+	
+	for s in steps:
+		
+		current_frame += s.duration
+		
+		if current_frame >= frame:
+			return s
+		
+	
+	return

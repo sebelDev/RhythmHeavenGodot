@@ -82,7 +82,8 @@ render_mode = 1
 [node name="Boy" parent="Visuals/Couple" index="1" unique_id=184330418 instance=ExtResource("17_rcnr3")]
 position = Vector2(-73.22698, -271.22693)
 bxcad = ExtResource("18_833nj")
-index = 2
+index = 1
+frame = 20.0
 render_mode = 1
 
 [node name="HisCrush" parent="Visuals/Couple" index="2" unique_id=672368564 instance=ExtResource("17_rcnr3")]
