@@ -50,6 +50,9 @@
 [ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="44_uet6c"]
 [ext_resource type="Script" uid="uid://j7d2ntv77jrb" path="res://src/charts/rvl_donkdonk.gd" id="49_bqqw8"]
 [ext_resource type="AudioStream" uid="uid://puusi28ae7cv" path="res://assets/audio/practice/fever/ATTACK.wav" id="50_7uiih"]
+[ext_resource type="Texture2D" uid="uid://dtidsuhgxincd" path="res://assets/sprites/menu/icons/icn_rvl_donkdonk.png" id="50_buqap"]
+[ext_resource type="Script" uid="uid://ds6dc87hcr8nq" path="res://src/charts/mewmew.gd" id="52_m0wja"]
+[ext_resource type="AudioStream" uid="uid://5rl2bdkvgfsv" path="res://assets/audio/bgm/dt5_mewmew.mp3" id="52_oliye"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -308,11 +311,32 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_7uiih"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("50_buqap")
 name = "Donk Donk"
 description = "Uhh yeah."
 id = "rvl_donkdonk"
 wavmark = SubResource("Resource_buqap")
 chart = ExtResource("49_bqqw8")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_qbx4y"]
+script = ExtResource("10_8x5ib")
+bpm = 180.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_x4kt5"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("52_oliye")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_qbx4y")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_m0wja"]
+script = ExtResource("7_paxtu")
+name = "Cutie Mew Mew Magic"
+description = "lol"
+wavmark = SubResource("Resource_x4kt5")
+chart = ExtResource("52_m0wja")
+beats_before_song = 8.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -515,6 +539,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_7uiih")
+
+[node name="CutieMewMewMagic" parent="ScrollContainer/VBoxContainer" unique_id=443565032 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_m0wja")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

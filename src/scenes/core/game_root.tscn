@@ -15,6 +15,7 @@
 [ext_resource type="AudioStream" uid="uid://bk50q5mtuqibd" path="res://assets/audio/common/countin_4a.wav" id="13_ovoee"]
 [ext_resource type="AudioStream" uid="uid://57c4ljajsers" path="res://assets/audio/common/countin_4b.wav" id="14_b4a7j"]
 [ext_resource type="AudioStream" uid="uid://c73pdltqdirx" path="res://assets/audio/common/cowbell.wav" id="15_b4a7j"]
+[ext_resource type="AudioStream" uid="uid://dnknkj5i3sisg" path="res://assets/audio/common/groove/common_woodblock_00.fj.cwv.wav" id="16_pbkcv"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_brlus"]
 playback_mode = 1
@@ -47,6 +48,7 @@ metronome = NodePath("../Metronome")
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=2042389976]
 stream = ExtResource("4_weih2")
+volume_db = -80.0
 
 [node name="Song" type="AudioStreamPlayer" parent="." unique_id=1937351678]
 
@@ -103,6 +105,10 @@ bus = &"SFX"
 
 [node name="Cowbell" type="AudioStreamPlayer" parent="." unique_id=791732996]
 stream = ExtResource("15_b4a7j")
+bus = &"SFX"
+
+[node name="Woodblock" type="AudioStreamPlayer" parent="." unique_id=156631588]
+stream = ExtResource("16_pbkcv")
 bus = &"SFX"
 
 [connection signal="perfect_loss" from="InputTracker" to="." method="_on_input_tracker_perfect_loss" flags=6]

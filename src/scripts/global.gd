@@ -12,6 +12,8 @@ func cut_to_rhythm_game(meta: GameMetadata) -> void:
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	await fade_overlay(1.0, 0.2)
 	
+	get_tree().unload_current_scene()
+	
 	await get_tree().create_timer(0.5).timeout
 	
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -26,6 +28,8 @@ func cut_to_title() -> void:
 	
 	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	await fade_overlay(1.0, 0.2)
+	
+	get_tree().unload_current_scene()
 	
 	await get_tree().create_timer(0.5).timeout
 	

@@ -143,21 +143,16 @@ func get_current_sprite() -> CellSprite:
 	return sprite
 
 
-## I have a theory that the unknown values for BRCAD sprites refers to the index of sprite parts.
-## Returns Vector2.ZERO if no sprite exists.
-func get_special_position_local() -> Vector2:
+func get_chosen_part() -> CellSpritePart:
 	
 	var sprite = get_current_sprite()
 	
 	if sprite == null:
-		return Vector2.ZERO
+		return
 	
 	var part = sprite.parts.get(sprite.unk)
 	
-	if part == null:
-		return Vector2.ZERO
-	
-	return part.pos
+	return part
 
 
 func _draw() -> void:

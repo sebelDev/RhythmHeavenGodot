@@ -57,25 +57,23 @@ func c_spawn_frog(tick: int, starting_pad: int = 0) -> void:
 ## Spawns a tadpole. Automatically places itself 24 swung ticks after [param tick].
 func c_spawn_tadpole(tick: int, starting_pad: int = 0) -> void:
 	
-	tick = root.metronome.get_tick_swung(tick + 24)
-	
 	var cue = InputTracker.Cue.new(tick + 192, on_input, on_miss, self)
 	cue.metadata = {"type": 1}
 	root.input_tracker.cues.append(cue)
 	
 	if starting_pad <= 0:
-		root.metronome.schedule_callable(tick, $Sounds/Move00_fj.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 24), $Sounds/Move00_fj.play)
 	
 	if starting_pad <= 1:
-		root.metronome.schedule_callable(tick + 48, $Sounds/Move00_fj.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 72), $Sounds/Move00_fj.play)
 	
 	if starting_pad <= 2:
-		root.metronome.schedule_callable(tick + 96, $Sounds/Move00_fj.play)
-		root.metronome.schedule_callable(tick + 96, $Sounds/OtamaSign00_fj.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 72 + 48), $Sounds/Move00_fj.play)
+		root.metronome.schedule_callable(tick + 144, $Sounds/OtamaSign00_fj.play)
 	
 	if starting_pad <= 3:
-		root.metronome.schedule_callable(tick + 144, $Sounds/Move00_fj.play)
-		root.metronome.schedule_callable(tick + 144, $Sounds/OtamaSign01_fj.play)
+		root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 72+96), $Sounds/Move00_fj.play)
+		root.metronome.schedule_callable(tick + 192, $Sounds/OtamaSign01_fj.play)
 
 
 func engine_handle_inputs() -> void:

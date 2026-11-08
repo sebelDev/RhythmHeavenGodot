@@ -26,15 +26,18 @@
 [ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="23_fu8xg"]
 [ext_resource type="Resource" uid="uid://1h116vvjhj84" path="res://assets/sprites/games/rvl_donkdonk/concons_bg_00.tres" id="24_kqgu5"]
 [ext_resource type="Resource" uid="uid://c6udlv6sbend1" path="res://assets/sprites/games/rvl_donkdonk/concons_bg_01.tres" id="25_1cmgl"]
+[ext_resource type="Texture2D" uid="uid://b6maiw2npph6p" path="res://icon.svg" id="27_irc2f"]
 
 [node name="DonkDonk" unique_id=630922295 instance=ExtResource("1_q0laa")]
 script = ExtResource("2_5m3jn")
 screen_size = Vector2(834, 456)
 
 [node name="ScreenshotWiiDonkDonk" type="Sprite2D" parent="." index="1" unique_id=832859732]
+scale = Vector2(3.2957003, 3.2957003)
 texture = ExtResource("2_otcnc")
 
 [node name="ScreenshotWiiDonkDonkPractice" type="Sprite2D" parent="." index="2" unique_id=162814149]
+visible = false
 modulate = Color(1, 1, 1, 0.5019608)
 scale = Vector2(1.17, 1.17)
 texture = ExtResource("22_b1so2")
@@ -98,6 +101,7 @@ stream = ExtResource("19_svy2n")
 zoom = Vector2(0.855, 0.855)
 
 [node name="PracticeDoor" type="Node2D" parent="Visuals" index="1" unique_id=442822747]
+visible = false
 position = Vector2(-1, -1)
 
 [node name="DoorL" parent="Visuals/PracticeDoor" index="0" unique_id=956548066 instance=ExtResource("20_v34q7")]
@@ -105,7 +109,6 @@ position = Vector2(-587, -599.99994)
 scale = Vector2(1.17, 1.17)
 bxcad = ExtResource("25_1cmgl")
 render_mode = 1
-show_special_position = null
 
 [node name="DoorR" parent="Visuals/PracticeDoor" index="1" unique_id=1494253093 instance=ExtResource("20_v34q7")]
 position = Vector2(-587, -599.99994)
@@ -113,96 +116,95 @@ scale = Vector2(1.17, 1.17)
 bxcad = ExtResource("25_1cmgl")
 index = 1
 render_mode = 1
-show_special_position = null
 
-[node name="Effect1B" parent="Visuals" index="2" unique_id=2114558217 instance=ExtResource("20_v34q7")]
+[node name="TheseGuys" type="Node2D" parent="Visuals" index="2" unique_id=1161979965]
+rotation = -0.00056267943
+
+[node name="Pivot" type="Node2D" parent="Visuals/TheseGuys" index="0" unique_id=1741884589]
+position = Vector2(-56, 84)
+
+[node name="Icon" type="Sprite2D" parent="Visuals/TheseGuys/Pivot" index="0" unique_id=1419774352]
+visible = false
+position = Vector2(0, 1)
+texture = ExtResource("27_irc2f")
+
+[node name="Body1" parent="Visuals/TheseGuys/Pivot" index="1" unique_id=40326018 instance=ExtResource("20_v34q7")]
+position = Vector2(-513, -512)
+bxcad = ExtResource("21_mjx6p")
+index = 4
+frame = 32.66
+render_mode = 1
+
+[node name="Effect1B" parent="Visuals/TheseGuys" index="1" unique_id=2114558217 instance=ExtResource("20_v34q7")]
 position = Vector2(-569, -404)
 bxcad = ExtResource("21_mjx6p")
 index = 10
 frame = 37.0
 render_mode = 1
-show_special_position = null
 
-[node name="Effect2B" parent="Visuals" index="3" unique_id=1475177190 instance=ExtResource("20_v34q7")]
+[node name="Effect2B" parent="Visuals/TheseGuys" index="2" unique_id=1475177190 instance=ExtResource("20_v34q7")]
 position = Vector2(-394, -404)
 bxcad = ExtResource("21_mjx6p")
 index = 10
 frame = 37.0
 render_mode = 1
-show_special_position = null
 
-[node name="Body0" parent="Visuals" index="4" unique_id=1234650393 instance=ExtResource("20_v34q7")]
+[node name="Alien" parent="Visuals/TheseGuys" index="3" unique_id=1907094998 instance=ExtResource("20_v34q7")]
+position = Vector2(-286, -352)
+bxcad = ExtResource("21_mjx6p")
+index = 13
+frame = 10.0
+render_mode = 1
+
+[node name="Body0" parent="Visuals/TheseGuys" index="4" unique_id=1234650393 instance=ExtResource("20_v34q7")]
 position = Vector2(-744, -428)
 bxcad = ExtResource("21_mjx6p")
 index = 4
 frame = 37.0
 render_mode = 1
-show_special_position = null
 
-[node name="Pole0" parent="Visuals" index="5" unique_id=1125922432 instance=ExtResource("20_v34q7")]
+[node name="Pole0" parent="Visuals/TheseGuys" index="5" unique_id=1125922432 instance=ExtResource("20_v34q7")]
 position = Vector2(-728, -281)
 bxcad = ExtResource("21_mjx6p")
 index = 3
 frame = 59.0
 render_mode = 1
-show_special_position = null
 
-[node name="Body1" parent="Visuals" index="6" unique_id=40326018 instance=ExtResource("20_v34q7")]
-position = Vector2(-570, -428)
-bxcad = ExtResource("21_mjx6p")
-index = 4
-frame = 32.66
-render_mode = 1
-show_special_position = null
-
-[node name="Pole1" parent="Visuals" index="7" unique_id=1718598861 instance=ExtResource("20_v34q7")]
+[node name="Pole1" parent="Visuals/TheseGuys" index="6" unique_id=1718598861 instance=ExtResource("20_v34q7")]
 position = Vector2(-554, -281)
 bxcad = ExtResource("21_mjx6p")
 index = 3
 frame = 59.0
 render_mode = 1
-show_special_position = null
 
-[node name="Body2" parent="Visuals" index="8" unique_id=520855905 instance=ExtResource("20_v34q7")]
+[node name="Body2" parent="Visuals/TheseGuys" index="7" unique_id=520855905 instance=ExtResource("20_v34q7")]
 position = Vector2(-393, -428)
 bxcad = ExtResource("21_mjx6p")
 index = 4
 frame = 37.0
 render_mode = 1
-show_special_position = null
 
-[node name="Pole2" parent="Visuals" index="9" unique_id=1599120562 instance=ExtResource("20_v34q7")]
+[node name="Pole2" parent="Visuals/TheseGuys" index="8" unique_id=1599120562 instance=ExtResource("20_v34q7")]
 position = Vector2(-377, -281)
 bxcad = ExtResource("21_mjx6p")
 index = 3
 frame = 59.0
 render_mode = 1
-show_special_position = null
 
-[node name="Shuttle" parent="Visuals" index="10" unique_id=1553359997 instance=ExtResource("20_v34q7")]
+[node name="Shuttle" parent="Visuals/TheseGuys" index="9" unique_id=1553359997 instance=ExtResource("20_v34q7")]
 position = Vector2(-569, -172)
 bxcad = ExtResource("21_mjx6p")
 render_mode = 1
-show_special_position = null
 
-[node name="You" parent="Visuals" index="11" unique_id=157084 instance=ExtResource("20_v34q7")]
+[node name="You" parent="Visuals" index="3" unique_id=157084 instance=ExtResource("20_v34q7")]
 position = Vector2(-634, -379)
 scale = Vector2(1.17, 1.17)
 bxcad = ExtResource("23_fu8xg")
 index = 14
 render_mode = 1
-show_special_position = null
 
-[node name="Octopus" parent="Visuals" index="12" unique_id=1907094998 instance=ExtResource("20_v34q7")]
-position = Vector2(-286, -352)
-bxcad = ExtResource("21_mjx6p")
-index = 14
-render_mode = 1
-show_special_position = null
-
-[node name="BG" parent="Visuals" index="13" unique_id=2083309437 instance=ExtResource("20_v34q7")]
+[node name="BG" parent="Visuals" index="4" unique_id=2083309437 instance=ExtResource("20_v34q7")]
 position = Vector2(-1483, -102)
 bxcad = ExtResource("24_kqgu5")
 index = 29
 render_mode = 1
-show_special_position = null

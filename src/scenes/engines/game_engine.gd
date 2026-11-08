@@ -5,9 +5,9 @@ class_name GameEngine extends CanvasLayer
 ## What size the viewport containing this game engine should be set to
 @export var screen_size: Vector2 = Vector2(1920, 1080)
 
-var root: GameRoot
+@export var is_practice: bool = false
 
-var is_practice: bool = false
+var root: GameRoot
 
 ## Node that detects inputs
 @onready var controller: Controller = $Controller
