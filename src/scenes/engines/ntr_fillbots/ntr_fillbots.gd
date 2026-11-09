@@ -156,7 +156,7 @@ func engine_handle_inputs() -> void:
 		filler_down = true
 		$Sounds/Lower.play()
 		
-		var responses = root.input_tracker.process_button("a")
+		var responses = root.input_tracker.process_button("a", self)
 		
 		if responses.is_empty():
 			print("Unnecessary fill.")

@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://doxatb1qakx55"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_g6sxe"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_6qddv"]
+[ext_resource type="Script" uid="uid://b7sjuvvausbs2" path="res://src/scenes/engines/rvl_screwbotfactory/screwbot_factory.gd" id="2_mymma"]
+[ext_resource type="Resource" uid="uid://cjb06pedtravk" path="res://assets/sprites/games/rvl_screwbotfactory/robot.tres" id="3_2ae5g"]
+[ext_resource type="Texture2D" uid="uid://6jf80q0cgrf6" path="res://assets/sprites/games/rvl_screwbotfactory/robottt.png" id="4_2ae5g"]
+
+[node name="ScrewbotFactory" unique_id=630922295 instance=ExtResource("1_g6sxe")]
+script = ExtResource("2_mymma")
+screen_size = Vector2(834, 456)
+
+[node name="Visuals" type="Node2D" parent="." index="1" unique_id=76755858]
+
+[node name="Background" parent="Visuals" index="0" unique_id=1553359997 instance=ExtResource("2_6qddv")]
+position = Vector2(-96, -284)
+bxcad = ExtResource("3_2ae5g")
+render_mode = 1
+
+[node name="Belt" parent="Visuals" index="1" unique_id=2101881610 instance=ExtResource("2_6qddv")]
+position = Vector2(-96, -285)
+bxcad = ExtResource("3_2ae5g")
+index = 1
+render_mode = 1
+
+[node name="BeltScrew" parent="Visuals" index="2" unique_id=1384829616 instance=ExtResource("2_6qddv")]
+position = Vector2(26, -110)
+bxcad = ExtResource("3_2ae5g")
+index = 2
+render_mode = 1
+
+[node name="Crane" parent="Visuals" index="3" unique_id=865810512 instance=ExtResource("2_6qddv")]
+position = Vector2(-95, -285)
+bxcad = ExtResource("3_2ae5g")
+index = 58
+frame = 15.0
+render_mode = 1
+
+[node name="Claw" type="Node2D" parent="Visuals" index="4" unique_id=1965504330]
+
+[node name="Arm" parent="Visuals/Claw" index="0" unique_id=158524940 instance=ExtResource("2_6qddv")]
+position = Vector2(-195, -324)
+bxcad = ExtResource("3_2ae5g")
+index = 4
+frame = 90.0
+render_mode = 1
+
+[node name="Base" parent="Visuals/Claw" index="1" unique_id=724463894 instance=ExtResource("2_6qddv")]
+position = Vector2(-195, -324)
+bxcad = ExtResource("3_2ae5g")
+index = 3
+render_mode = 1
+
+[node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1311317714]
+self_modulate = Color(1, 1, 1, 0.44313726)
+texture = ExtResource("4_2ae5g")
+centered = false

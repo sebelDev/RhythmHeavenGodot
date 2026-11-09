@@ -6,7 +6,6 @@ func _ready() -> void:
 	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
 	var b = BreadFactory.new()
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_bg.brcad")
 	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_00.brcad")
 	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_02.brcad")
 	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_01.brcad")
