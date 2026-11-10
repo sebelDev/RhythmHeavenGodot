@@ -5,6 +5,48 @@
 [ext_resource type="Script" uid="uid://b7sjuvvausbs2" path="res://src/scenes/engines/rvl_screwbotfactory/screwbot_factory.gd" id="2_mymma"]
 [ext_resource type="Resource" uid="uid://cjb06pedtravk" path="res://assets/sprites/games/rvl_screwbotfactory/robot.tres" id="3_2ae5g"]
 [ext_resource type="Texture2D" uid="uid://6jf80q0cgrf6" path="res://assets/sprites/games/rvl_screwbotfactory/robottt.png" id="4_2ae5g"]
+[ext_resource type="AudioStream" uid="uid://bxcyuvd8din3e" path="res://assets/audio/sfx/rvl_screwbotfactory/blackCrane1.ogg" id="6_21l88"]
+[ext_resource type="AudioStream" uid="uid://nxfs41pg33i7" path="res://assets/audio/sfx/rvl_screwbotfactory/blackCrane2.ogg" id="7_0nv6i"]
+[ext_resource type="AudioStream" uid="uid://dwvqguvh1fxpk" path="res://assets/audio/sfx/rvl_screwbotfactory/clank.wav" id="8_ot3im"]
+[ext_resource type="AudioStream" uid="uid://bptbhkiauv5m7" path="res://assets/audio/sfx/rvl_screwbotfactory/claw.ogg" id="9_6bxmr"]
+[ext_resource type="AudioStream" uid="uid://ba2xxky2c5o87" path="res://assets/audio/sfx/rvl_screwbotfactory/complete.ogg" id="10_4mjtv"]
+[ext_resource type="AudioStream" uid="uid://bvs247c2bhrss" path="res://assets/audio/sfx/rvl_screwbotfactory/eek.wav" id="11_e07te"]
+[ext_resource type="AudioStream" uid="uid://dir88lgsqqsen" path="res://assets/audio/sfx/rvl_screwbotfactory/go.ogg" id="12_icii6"]
+[ext_resource type="AudioStream" uid="uid://ckjb8oquooycq" path="res://assets/audio/sfx/rvl_screwbotfactory/let.ogg" id="13_b01vp"]
+[ext_resource type="AudioStream" uid="uid://dhdspmicyngfa" path="res://assets/audio/sfx/rvl_screwbotfactory/letsgoPlace.ogg" id="14_eavs0"]
+[ext_resource type="AudioStream" uid="uid://bdtadamsw2wlm" path="res://assets/audio/sfx/rvl_screwbotfactory/oh.ogg" id="15_p52bf"]
+[ext_resource type="AudioStream" uid="uid://c1pimxpr68rol" path="res://assets/audio/sfx/rvl_screwbotfactory/ohyeahPlace.ogg" id="16_7rbvc"]
+[ext_resource type="AudioStream" uid="uid://bhu1tn7qtsrhk" path="res://assets/audio/sfx/rvl_screwbotfactory/overscrew.wav" id="17_456sd"]
+[ext_resource type="AudioStream" uid="uid://bh5wcwhmwo7nd" path="res://assets/audio/sfx/rvl_screwbotfactory/scream.wav" id="18_wq83e"]
+[ext_resource type="AudioStream" uid="uid://cvpqqpx1h58nk" path="res://assets/audio/sfx/rvl_screwbotfactory/slip.wav" id="19_uje6x"]
+[ext_resource type="AudioStream" uid="uid://bycm3hxju4ghr" path="res://assets/audio/sfx/rvl_screwbotfactory/tick1.ogg" id="20_eydhi"]
+[ext_resource type="AudioStream" uid="uid://cbk3xw31uoetx" path="res://assets/audio/sfx/rvl_screwbotfactory/tick2.ogg" id="21_klduh"]
+[ext_resource type="AudioStream" uid="uid://dgx61whgi4csc" path="res://assets/audio/sfx/rvl_screwbotfactory/tick3.ogg" id="22_fl0qi"]
+[ext_resource type="AudioStream" uid="uid://dnqv5wmicu7es" path="res://assets/audio/sfx/rvl_screwbotfactory/tick4.ogg" id="23_s37i8"]
+[ext_resource type="AudioStream" uid="uid://boierm8uapmve" path="res://assets/audio/sfx/rvl_screwbotfactory/tick5.ogg" id="24_nje52"]
+[ext_resource type="AudioStream" uid="uid://dfiyuk3imgspi" path="res://assets/audio/sfx/rvl_screwbotfactory/tick6.ogg" id="25_tuamd"]
+[ext_resource type="AudioStream" uid="uid://bv1xbngvplr7b" path="res://assets/audio/sfx/rvl_screwbotfactory/tick7.ogg" id="26_qi3le"]
+[ext_resource type="AudioStream" uid="uid://bjwa0whm2s3fq" path="res://assets/audio/sfx/rvl_screwbotfactory/tick8.ogg" id="27_rtuom"]
+[ext_resource type="AudioStream" uid="uid://dv6vk5ruo75l5" path="res://assets/audio/sfx/rvl_screwbotfactory/tick9.ogg" id="28_2h3bi"]
+[ext_resource type="AudioStream" uid="uid://6m7b6jabf4ma" path="res://assets/audio/sfx/rvl_screwbotfactory/tick10.ogg" id="29_vyc4v"]
+[ext_resource type="AudioStream" uid="uid://dqwre4c6wvhwn" path="res://assets/audio/sfx/rvl_screwbotfactory/tick11.ogg" id="30_wdjga"]
+[ext_resource type="AudioStream" uid="uid://d34twfm7krk5n" path="res://assets/audio/sfx/rvl_screwbotfactory/tick12.ogg" id="31_hkig0"]
+[ext_resource type="AudioStream" uid="uid://dsssoi5usuu5k" path="res://assets/audio/sfx/rvl_screwbotfactory/tick13.ogg" id="32_fwp0w"]
+[ext_resource type="AudioStream" uid="uid://6ocwovc2u5re" path="res://assets/audio/sfx/rvl_screwbotfactory/tick14.ogg" id="33_2v3nt"]
+[ext_resource type="AudioStream" uid="uid://donhvfo2cr43g" path="res://assets/audio/sfx/rvl_screwbotfactory/tick15.ogg" id="34_q73ti"]
+[ext_resource type="AudioStream" uid="uid://bbruxay70wkxv" path="res://assets/audio/sfx/rvl_screwbotfactory/tick16.ogg" id="35_sifgl"]
+[ext_resource type="AudioStream" uid="uid://bb1d74lvwuvp1" path="res://assets/audio/sfx/rvl_screwbotfactory/tick17.ogg" id="36_kxcce"]
+[ext_resource type="AudioStream" uid="uid://bswr5plwb0vk7" path="res://assets/audio/sfx/rvl_screwbotfactory/tick18.ogg" id="37_aucid"]
+[ext_resource type="AudioStream" uid="uid://btfin8vde8e00" path="res://assets/audio/sfx/rvl_screwbotfactory/tick19.ogg" id="38_hnroy"]
+[ext_resource type="AudioStream" uid="uid://h30lp0xwosgp" path="res://assets/audio/sfx/rvl_screwbotfactory/tick20.ogg" id="39_7qasx"]
+[ext_resource type="AudioStream" uid="uid://hjv1ncdasg8v" path="res://assets/audio/sfx/rvl_screwbotfactory/tick21.ogg" id="40_p30oo"]
+[ext_resource type="AudioStream" uid="uid://lmabtgv3owen" path="res://assets/audio/sfx/rvl_screwbotfactory/tick22.ogg" id="41_xmtl1"]
+[ext_resource type="AudioStream" uid="uid://c1td27cyjj24k" path="res://assets/audio/sfx/rvl_screwbotfactory/ts.ogg" id="42_n173e"]
+[ext_resource type="AudioStream" uid="uid://o1pchpq1gnbo" path="res://assets/audio/sfx/rvl_screwbotfactory/voice.wav" id="43_28r0f"]
+[ext_resource type="AudioStream" uid="uid://b570dbpr3qehe" path="res://assets/audio/sfx/rvl_screwbotfactory/whirLoop.ogg" id="44_lyv1m"]
+[ext_resource type="AudioStream" uid="uid://i2a7lxp6dcmn" path="res://assets/audio/sfx/rvl_screwbotfactory/whirRelease.ogg" id="45_1jyr3"]
+[ext_resource type="AudioStream" uid="uid://c502cg5xv88yn" path="res://assets/audio/sfx/rvl_screwbotfactory/whiteCrane.ogg" id="46_1hdgv"]
+[ext_resource type="AudioStream" uid="uid://cgm3g0skcs3xm" path="res://assets/audio/sfx/rvl_screwbotfactory/yeah.ogg" id="47_mhvfk"]
 
 [node name="ScrewbotFactory" unique_id=630922295 instance=ExtResource("1_g6sxe")]
 script = ExtResource("2_mymma")
@@ -16,18 +58,21 @@ screen_size = Vector2(834, 456)
 position = Vector2(-96, -284)
 bxcad = ExtResource("3_2ae5g")
 render_mode = 1
+show_outline = null
 
 [node name="Belt" parent="Visuals" index="1" unique_id=2101881610 instance=ExtResource("2_6qddv")]
 position = Vector2(-96, -285)
 bxcad = ExtResource("3_2ae5g")
 index = 1
 render_mode = 1
+show_outline = null
 
 [node name="BeltScrew" parent="Visuals" index="2" unique_id=1384829616 instance=ExtResource("2_6qddv")]
 position = Vector2(26, -110)
 bxcad = ExtResource("3_2ae5g")
 index = 2
 render_mode = 1
+show_outline = null
 
 [node name="Crane" parent="Visuals" index="3" unique_id=865810512 instance=ExtResource("2_6qddv")]
 position = Vector2(-95, -285)
@@ -35,6 +80,7 @@ bxcad = ExtResource("3_2ae5g")
 index = 58
 frame = 15.0
 render_mode = 1
+show_outline = null
 
 [node name="Claw" type="Node2D" parent="Visuals" index="4" unique_id=1965504330]
 
@@ -44,14 +90,152 @@ bxcad = ExtResource("3_2ae5g")
 index = 4
 frame = 90.0
 render_mode = 1
+show_outline = null
 
 [node name="Base" parent="Visuals/Claw" index="1" unique_id=724463894 instance=ExtResource("2_6qddv")]
 position = Vector2(-195, -324)
 bxcad = ExtResource("3_2ae5g")
 index = 3
 render_mode = 1
+show_outline = null
 
 [node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1311317714]
+visible = false
 self_modulate = Color(1, 1, 1, 0.44313726)
 texture = ExtResource("4_2ae5g")
 centered = false
+
+[node name="Sounds" type="Node" parent="." index="3" unique_id=1286794798]
+
+[node name="BlackCrane1" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1098154643]
+stream = ExtResource("6_21l88")
+
+[node name="BlackCrane2" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=580446591]
+stream = ExtResource("7_0nv6i")
+
+[node name="Clank" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=541397707]
+stream = ExtResource("8_ot3im")
+pitch_scale = 1.1
+
+[node name="Clonk" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1324490298]
+stream = ExtResource("8_ot3im")
+pitch_scale = 1.1
+
+[node name="Claw" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=504822823]
+stream = ExtResource("9_6bxmr")
+
+[node name="Complete" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=927018564]
+stream = ExtResource("10_4mjtv")
+
+[node name="Eek" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1625148207]
+stream = ExtResource("11_e07te")
+
+[node name="Go" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=978881670]
+stream = ExtResource("12_icii6")
+
+[node name="Icon" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1029755915]
+
+[node name="Let" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=808615529]
+stream = ExtResource("13_b01vp")
+
+[node name="LetsgoPlace" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=180876459]
+stream = ExtResource("14_eavs0")
+
+[node name="Oh" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=59842978]
+stream = ExtResource("15_p52bf")
+
+[node name="OhyeahPlace" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=244895610]
+stream = ExtResource("16_7rbvc")
+
+[node name="Overscrew" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=119693402]
+stream = ExtResource("17_456sd")
+
+[node name="Scream" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1684559242]
+stream = ExtResource("18_wq83e")
+
+[node name="Slip" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=697217840]
+stream = ExtResource("19_uje6x")
+
+[node name="Tick1" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1474061445]
+stream = ExtResource("20_eydhi")
+
+[node name="Tick2" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=2112480479]
+stream = ExtResource("21_klduh")
+
+[node name="Tick3" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=712855777]
+stream = ExtResource("22_fl0qi")
+
+[node name="Tick4" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=350959499]
+stream = ExtResource("23_s37i8")
+
+[node name="Tick5" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=1319824486]
+stream = ExtResource("24_nje52")
+
+[node name="Tick6" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=1991810175]
+stream = ExtResource("25_tuamd")
+
+[node name="Tick7" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=600477293]
+stream = ExtResource("26_qi3le")
+
+[node name="Tick8" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=2089345883]
+stream = ExtResource("27_rtuom")
+
+[node name="Tick9" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=1625012390]
+stream = ExtResource("28_2h3bi")
+
+[node name="Tick10" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=495786712]
+stream = ExtResource("29_vyc4v")
+
+[node name="Tick11" type="AudioStreamPlayer" parent="Sounds" index="26" unique_id=1338059670]
+stream = ExtResource("30_wdjga")
+
+[node name="Tick12" type="AudioStreamPlayer" parent="Sounds" index="27" unique_id=1092755563]
+stream = ExtResource("31_hkig0")
+
+[node name="Tick13" type="AudioStreamPlayer" parent="Sounds" index="28" unique_id=1927960085]
+stream = ExtResource("32_fwp0w")
+
+[node name="Tick14" type="AudioStreamPlayer" parent="Sounds" index="29" unique_id=1544483486]
+stream = ExtResource("33_2v3nt")
+
+[node name="Tick15" type="AudioStreamPlayer" parent="Sounds" index="30" unique_id=1206465598]
+stream = ExtResource("34_q73ti")
+
+[node name="Tick16" type="AudioStreamPlayer" parent="Sounds" index="31" unique_id=196048504]
+stream = ExtResource("35_sifgl")
+
+[node name="Tick17" type="AudioStreamPlayer" parent="Sounds" index="32" unique_id=242650953]
+stream = ExtResource("36_kxcce")
+
+[node name="Tick18" type="AudioStreamPlayer" parent="Sounds" index="33" unique_id=1240562192]
+stream = ExtResource("37_aucid")
+
+[node name="Tick19" type="AudioStreamPlayer" parent="Sounds" index="34" unique_id=532920427]
+stream = ExtResource("38_hnroy")
+
+[node name="Tick20" type="AudioStreamPlayer" parent="Sounds" index="35" unique_id=1730018008]
+stream = ExtResource("39_7qasx")
+
+[node name="Tick21" type="AudioStreamPlayer" parent="Sounds" index="36" unique_id=40476983]
+stream = ExtResource("40_p30oo")
+
+[node name="Tick22" type="AudioStreamPlayer" parent="Sounds" index="37" unique_id=662732374]
+stream = ExtResource("41_xmtl1")
+
+[node name="Ts" type="AudioStreamPlayer" parent="Sounds" index="38" unique_id=1902378788]
+stream = ExtResource("42_n173e")
+
+[node name="Voice" type="AudioStreamPlayer" parent="Sounds" index="39" unique_id=885496905]
+stream = ExtResource("43_28r0f")
+
+[node name="WhirLoop" type="AudioStreamPlayer" parent="Sounds" index="40" unique_id=1817565743]
+stream = ExtResource("44_lyv1m")
+
+[node name="WhirRelease" type="AudioStreamPlayer" parent="Sounds" index="41" unique_id=121735533]
+stream = ExtResource("45_1jyr3")
+
+[node name="WhiteCrane" type="AudioStreamPlayer" parent="Sounds" index="42" unique_id=2093307329]
+stream = ExtResource("46_1hdgv")
+
+[node name="Yeah" type="AudioStreamPlayer" parent="Sounds" index="43" unique_id=352730361]
+stream = ExtResource("47_mhvfk")

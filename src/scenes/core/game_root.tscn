@@ -16,6 +16,7 @@
 [ext_resource type="AudioStream" uid="uid://57c4ljajsers" path="res://assets/audio/common/countin_4b.wav" id="14_b4a7j"]
 [ext_resource type="AudioStream" uid="uid://c73pdltqdirx" path="res://assets/audio/common/cowbell.wav" id="15_b4a7j"]
 [ext_resource type="AudioStream" uid="uid://dnknkj5i3sisg" path="res://assets/audio/common/groove/common_woodblock_00.fj.cwv.wav" id="16_pbkcv"]
+[ext_resource type="PackedScene" uid="uid://dfsb4wvavuqbn" path="res://src/scenes/rhythm/cue_visualiser.tscn" id="17_ccc0v"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_brlus"]
 playback_mode = 1
@@ -110,6 +111,14 @@ bus = &"SFX"
 [node name="Woodblock" type="AudioStreamPlayer" parent="." unique_id=156631588]
 stream = ExtResource("16_pbkcv")
 bus = &"SFX"
+
+[node name="CueVisualiser" parent="." unique_id=110154270 node_paths=PackedStringArray("metronome", "input_tracker") instance=ExtResource("17_ccc0v")]
+offset_left = 499.0
+offset_top = 901.0
+offset_right = 1809.0
+offset_bottom = 1025.0
+metronome = NodePath("../Metronome")
+input_tracker = NodePath("../InputTracker")
 
 [connection signal="perfect_loss" from="InputTracker" to="." method="_on_input_tracker_perfect_loss" flags=6]
 [connection signal="finished" from="Song" to="." method="_on_song_finished"]

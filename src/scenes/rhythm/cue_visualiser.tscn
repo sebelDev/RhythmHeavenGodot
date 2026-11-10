@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://dfsb4wvavuqbn"]
+
+[ext_resource type="Script" uid="uid://4gyywwuwdndj" path="res://src/scenes/rhythm/cue_visualiser.gd" id="1_pkb4e"]
+
+[node name="CueVisualiser" type="ColorRect" unique_id=2106238809]
+offset_right = 30.0
+offset_bottom = 30.0
+color = Color(0, 0, 0, 1)
+script = ExtResource("1_pkb4e")
