@@ -9,4 +9,25 @@ func _init(r_root) -> void:
 
 func run(engine: GameEngine = null) -> void:
 	
-	pass
+	engine = engine as RvlScrewbotFactory
+	
+	await rest_b(1)
+	engine.c_crane_lower()
+	await rest_b(2)
+	engine.c_crane_grab_grey(current_tick)
+	await rest_b(2)
+	engine.c_crane_place(current_tick)
+	
+	await rest_b(1)
+	engine.c_crane_lower()
+	await rest_b(2)
+	engine.c_crane_grab_white(current_tick)
+	await rest_b(1)
+	engine.c_crane_place(current_tick)
+	
+	await rest_b(2)
+	engine.c_crane_lower()
+	await rest_b(3)
+	engine.c_crane_grab_white(current_tick)
+	await rest_b(1)
+	engine.c_crane_place(current_tick)

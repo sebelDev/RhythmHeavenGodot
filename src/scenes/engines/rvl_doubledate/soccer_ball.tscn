@@ -1,28 +1,12 @@
 [gd_scene format=3 uid="uid://diid6oripurs"]
 
-[ext_resource type="Script" uid="uid://cr88ptycp70oi" path="res://src/scenes/engines/rvl_doubledate/soccer_ball.gd" id="1_m4ckd"]
 [ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="1_mca25"]
 [ext_resource type="Resource" uid="uid://dhtj4jtr1j7fm" path="res://assets/sprites/games/rvl_doubledate/w_date.tres" id="2_kqj65"]
 
-[sub_resource type="Curve2D" id="Curve2D_1lgvc"]
-_data = {
-"points": PackedVector2Array(-84.08794, -91.63996, 84.08794, 91.63996, -35, 80, 0, 0, 0, 0, 94, 322, -74.85322, 16.963903, 74.85322, -16.963903, 220, 228, 0, 0, 0, 0, 375, 328, -86.36168, -1.7349443, 86.36168, 1.7349443, 509, 247, 0, 0, 0, 0, 638, 326, 0, 0, 0, 0, 757, 270, 0, 0, 0, 0, 845, 336, 0, 0, 0, 0, 1017, 263)
-}
-point_count = 9
+[node name="SoccerBall" type="PathFollow2D" unique_id=678093149]
 
-[node name="SoccerBall" type="Path2D" unique_id=1138411627]
-z_index = 1
-curve = SubResource("Curve2D_1lgvc")
-script = ExtResource("1_m4ckd")
-tick = null
-
-[node name="PathFollow" type="PathFollow2D" parent="." unique_id=508641661]
-position = Vector2(-35, 80)
-rotates = false
-loop = false
-
-[node name="Sprite" parent="PathFollow" unique_id=1553359997 instance=ExtResource("1_mca25")]
-position = Vector2(-512.5, -512.5)
+[node name="Sprite" parent="." unique_id=1553359997 instance=ExtResource("1_mca25")]
+position = Vector2(-513, -513)
 bxcad = ExtResource("2_kqj65")
 index = 9
 render_mode = 1

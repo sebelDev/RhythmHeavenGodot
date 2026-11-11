@@ -49,6 +49,13 @@ func _draw() -> void:
 		var colour: Color = Color.WHITE
 		
 		if cue.satisfied:
-			colour = Color(0.5, 0.5, 0.5)
+			var result = cue.results.get(0)
+			
+			if abs(result) < 3:
+				colour = Color.GREEN
+			elif abs(result) < 4:
+				colour = Color.ORANGE_RED
+			else:
+				colour = Color(0.5, 0.5, 0.5)
 		
 		draw_circle(Vector2(x - (radius/2), size.y / 2 - (radius/2)), radius, colour)

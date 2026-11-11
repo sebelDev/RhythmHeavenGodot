@@ -26,6 +26,30 @@
 [ext_resource type="AudioStream" uid="uid://6sxn6k34xv15" path="res://assets/audio/sfx/rvl_doubledate/weasels_hit.wav" id="23_gd1q0"]
 [ext_resource type="Texture2D" uid="uid://bkbkdwlecrio5" path="res://assets/sprites/games/rvl_doubledate/SOME01_2026-10-04_11-57-33.png" id="24_qxpj2"]
 
+[sub_resource type="Curve2D" id="Curve2D_1lgvc"]
+_data = {
+"points": PackedVector2Array(-40.784737, 28.676767, 40.784737, -28.676767, -24, 115, 0, 0, 0, 0, 95, 327)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_1tote"]
+_data = {
+"points": PackedVector2Array(-162.80716, -241.61823, 162.80716, 241.61823, 95, 329, 0, 0, 0, 0, 375, 326)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_bdp0f"]
+_data = {
+"points": PackedVector2Array(-126.7691, -190.16983, 126.7691, 190.16983, 375, 326, 0, 0, 0, 0, 639, 329)
+}
+point_count = 2
+
+[sub_resource type="Curve2D" id="Curve2D_ew2eo"]
+_data = {
+"points": PackedVector2Array(-143.22551, -140.11023, 143.22551, 140.11023, 639, 329, 0, 0, 0, 0, 857, 321)
+}
+point_count = 2
+
 [node name="DoubleDate" unique_id=630922295 instance=ExtResource("1_pnsuc")]
 script = ExtResource("2_43cc2")
 screen_size = Vector2(834, 456)
@@ -92,10 +116,8 @@ bxcad = ExtResource("18_833nj")
 index = 5
 render_mode = 1
 
-[node name="SoccerBall" parent="Visuals" index="4" unique_id=1138411627 instance_placeholder="res://src/scenes/engines/rvl_doubledate/soccer_ball.tscn"]
-tick = 0
-
-[node name="Weasels" parent="Visuals" index="5" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
+[node name="Weasels" parent="Visuals" index="4" unique_id=1158491043 instance=ExtResource("17_rcnr3")]
+visible = false
 z_index = 2
 position = Vector2(182, -34)
 scale = Vector2(0.81, 0.81)
@@ -103,30 +125,52 @@ bxcad = ExtResource("6_833nj")
 index = 1
 render_mode = 1
 
-[node name="GrassMask" parent="Visuals" index="6" unique_id=868088385 instance=ExtResource("17_rcnr3")]
+[node name="GrassMask" parent="Visuals" index="5" unique_id=868088385 instance=ExtResource("17_rcnr3")]
 z_index = 2
 position = Vector2(181.99998, -26.999998)
 scale = Vector2(0.81, 0.81)
 bxcad = ExtResource("6_833nj")
 index = 70
 
-[node name="Some0120260923172659" type="Sprite2D" parent="Visuals" index="7" unique_id=2008263759]
+[node name="Ref1" type="Sprite2D" parent="Visuals" index="6" unique_id=2008263759]
 visible = false
 modulate = Color(1, 1, 1, 0.7058824)
 texture = ExtResource("21_h4epn")
 centered = false
 
-[node name="Some0120261004115733" type="Sprite2D" parent="Visuals" index="8" unique_id=226945367]
+[node name="Ref2" type="Sprite2D" parent="Visuals" index="7" unique_id=226945367]
 visible = false
 modulate = Color(1, 1, 1, 0.43137255)
 texture = ExtResource("24_qxpj2")
 centered = false
 
-[node name="SoccerArc" type="Sprite2D" parent="Visuals" index="9" unique_id=1850650044]
+[node name="SoccerArc" type="Sprite2D" parent="Visuals" index="8" unique_id=1850650044]
 modulate = Color(1, 1, 1, 0.5411765)
 scale = Vector2(0.456, 0.456)
 texture = ExtResource("9_1lgvc")
 centered = false
+
+[node name="SoccerBounce0" type="Path2D" parent="Visuals" index="9" unique_id=314296509]
+curve = SubResource("Curve2D_1lgvc")
+
+[node name="SoccerBounce1" type="Path2D" parent="Visuals" index="10" unique_id=517495407]
+position = Vector2(0, 656)
+scale = Vector2(1, -1)
+curve = SubResource("Curve2D_1tote")
+
+[node name="SoccerBounce2" type="Path2D" parent="Visuals" index="11" unique_id=1962939360]
+position = Vector2(0, 656)
+scale = Vector2(1, -1)
+curve = SubResource("Curve2D_bdp0f")
+
+[node name="SoccerBounce3" type="Path2D" parent="Visuals" index="12" unique_id=546243921]
+position = Vector2(0, 656)
+scale = Vector2(1, -1)
+curve = SubResource("Curve2D_ew2eo")
+
+[node name="SoccerBall" parent="Visuals" index="13" unique_id=678093149 instance_placeholder="res://src/scenes/engines/rvl_doubledate/soccer_ball.tscn"]
+unique_name_in_owner = true
+visible = false
 
 [node name="Sounds" type="Node" parent="." index="3" unique_id=382892827]
 

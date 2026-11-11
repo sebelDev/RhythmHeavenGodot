@@ -7,6 +7,8 @@ enum RenderMode {SPRITE, ANIMATION}
 
 signal animation_complete
 
+const FONT = preload("uid://cjw864v5u1b4h")
+
 @export var bxcad: BXCAD
 @export var index: int:
 	set(val):
@@ -177,6 +179,7 @@ func _draw() -> void:
 		sprite_position = step.pos
 		sprite_rotation = step.rotation
 	
+	var i = 0
 	for part: CellSpritePart in sprite.parts:
 		
 		var part_modulate = sprite_modulate
@@ -227,6 +230,15 @@ func _draw() -> void:
 				false,
 				1.0
 			)
+			draw_set_transform(
+				draw_position, 
+				0.0,
+				Vector2(1.0, 1.0)
+			)
+			draw_string_outline(FONT, Vector2(-8, 0), str(i), HORIZONTAL_ALIGNMENT_CENTER, -10, 16, 1, Color.BLACK)
+			draw_string(FONT, Vector2(-8, 0), str(i), HORIZONTAL_ALIGNMENT_CENTER)
+		
+		i += 1
 
 
 func _ready() -> void:

@@ -29,7 +29,12 @@ var autobop := true
 @onready var boy: BXCADRenderer = $Visuals/Couple/Boy
 @onready var his_crush: BXCADRenderer = $Visuals/Couple/HisCrush
 
-@onready var soccer_ball: InstancePlaceholder = $Visuals/SoccerBall
+@onready var soccer_ball: InstancePlaceholder = %SoccerBall
+
+@onready var path_soccer_bounce_0: Path2D = $Visuals/SoccerBounce0
+@onready var path_soccer_bounce_1: Path2D = $Visuals/SoccerBounce1
+@onready var path_soccer_bounce_2: Path2D = $Visuals/SoccerBounce2
+@onready var path_soccer_bounce_3: Path2D = $Visuals/SoccerBounce3
 
 func response(cue: InputTracker.Cue, result: int) -> void:
 	
@@ -94,17 +99,14 @@ func c_soccerball(tick: int) -> int:
 	
 	print('Spawning soccer ball')
 	
-	
 	var cue = InputTracker.Cue.new(tick + 96, response, miss, self)
 	cue.metadata = {"type": "Soccerball"}
 	root.input_tracker.cues.append(cue)
 	
-	var ball = soccer_ball.create_instance()
-	ball.metronome = root.metronome
-	ball.tick = tick + 96
-	cue.metadata.set("ball", ball)
-	
 	root.metronome.schedule_callable(tick + 48, $Sounds/Ball0.play)
+	
+	soccer_ball.create_instance()
+	path_soccer_bounce_0.add_child(soccer_ball)
 	
 	return cue.tick
 

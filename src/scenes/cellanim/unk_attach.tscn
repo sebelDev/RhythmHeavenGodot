@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cttbmd0673r03"]
+
+[ext_resource type="Script" uid="uid://c4oap3e1a21xc" path="res://src/scenes/cellanim/unk_attach.gd" id="1_eu7tp"]
+
+[node name="UnkAttach" type="Marker2D" unique_id=94454230]
+script = ExtResource("1_eu7tp")

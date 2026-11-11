@@ -30,6 +30,7 @@
 [ext_resource type="AudioStream" uid="uid://vcssvukooyt7" path="res://assets/audio/sfx/rvl_flockstep/step3.ogg" id="23_64by1"]
 [ext_resource type="AudioStream" uid="uid://45hdn1122ca" path="res://assets/audio/sfx/rvl_flockstep/step2.ogg" id="23_gx4p8"]
 [ext_resource type="AudioStream" uid="uid://duvpr27prnork" path="res://assets/audio/sfx/rvl_flockstep/step4.ogg" id="24_gx4p8"]
+[ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="26_vjwuv"]
 [ext_resource type="Resource" uid="uid://c5k2aml8sufop" path="res://assets/sprites/games/rvl_flockstep/birds_stage_effect_00.tres" id="31_ye22i"]
 [ext_resource type="Resource" uid="uid://b2ngtymaise1p" path="res://assets/sprites/games/rvl_flockstep/birds_stage_effect_01.tres" id="32_o2ka3"]
 
@@ -218,6 +219,18 @@ index = 6
 frame = 8.0
 render_mode = 1
 
+[node name="Muka" parent="Visuals/Bird1" index="0" unique_id=94454230 node_paths=PackedStringArray("renderer") instance=ExtResource("26_vjwuv")]
+visible = false
+position = Vector2(472, 493)
+renderer = NodePath("..")
+offset_position = Vector2(15, 4)
+
+[node name="Sprite" parent="Visuals/Bird1/Muka" index="0" unique_id=136741661 instance=ExtResource("3_61cfa")]
+position = Vector2(-512, -513)
+bxcad = ExtResource("4_yeeol")
+index = 14
+render_mode = 1
+
 [node name="Bird2" parent="Visuals" index="4" unique_id=938407641 instance=ExtResource("3_61cfa")]
 z_as_relative = false
 position = Vector2(-454, -413)
@@ -232,6 +245,18 @@ position = Vector2(-375, -413)
 bxcad = ExtResource("4_yeeol")
 index = 6
 frame = 8.0
+render_mode = 1
+
+[node name="Muka" parent="Visuals/Bird3" index="0" unique_id=2046840919 node_paths=PackedStringArray("renderer") instance=ExtResource("26_vjwuv")]
+visible = false
+position = Vector2(514, 404)
+renderer = NodePath("..")
+offset_position = Vector2(15, 4)
+
+[node name="Sprite" parent="Visuals/Bird3/Muka" index="0" unique_id=243297324 instance=ExtResource("3_61cfa")]
+position = Vector2(-512, -513)
+bxcad = ExtResource("4_yeeol")
+index = 14
 render_mode = 1
 
 [node name="You" parent="Visuals" index="6" unique_id=423304839 instance=ExtResource("3_61cfa")]

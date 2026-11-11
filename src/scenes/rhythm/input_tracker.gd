@@ -86,6 +86,8 @@ class Cue extends RefCounted:
 	## to allow game engines to cancel their satisfaction afterwards. (mainly Wii games which have mutually exclusive A+B and A actions)
 	var satisfied := false
 	
+	var failed := false
+	
 	## Which actions are necessary to be inputted.
 	## This does not need to use real action names as game engines handle which inputs are sent to this node.
 	## Putting multiple will work like Groove games such as High Five Fever and Crab Snacks where 2 actions of 2 buttons must be done at the same time, instead of 1 action controlled by 2 buttons like Packing Pests.
@@ -156,14 +158,6 @@ class Cue extends RefCounted:
 		return GHOST_INPUT
 
 
-## Performs relevant operations for treating a cue as satisfied.
-func treat_cue_as_satisfied(cue: Cue, result: int) -> void:
-	
-	cue.satisfied = true
-	input_results.get_or_add(current_criteria, []).append(result)
-	cue.callback_response.call(cue, result)
-
-
 ## Performs relevant operations for undoing effects after treating a cue as satisfied.[br]
 ## The cue this is called on should have a [member Cue.callback_response_cancel] set.
 func undo_cue_satisfy(cue: Cue) -> void:
@@ -192,6 +186,7 @@ func cleanup_cues(current_tick: int) -> void:
 		# Met
 		if cue.type == Cue.InputType.RELEASE and cue.auto_release and current_tick >= cue.tick:
 			print("YESSS!!")
+			cue.satisfied = true
 			cue.callback_response.call(cue, 0)
 			cues.erase(cue)
 			return
@@ -216,6 +211,8 @@ func cleanup_cues(current_tick: int) -> void:
 				print(cue.actions.size(), cue.actions_left.size())
 				print("Multibutton input %s failed" % cue.label)
 				if cue.callback_fail != null:
+					cue.failed = true
+					cue.satisfied = true
 					cue.callback_fail.call(cue)
 					continue
 			
@@ -266,13 +263,14 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 				#print(cue.results)
 				#result = min(cue.results)
 			
-			cue.results.append(result)
-			treat_cue_as_satisfied(cue, result)
+			cue.satisfied = true
+			cue.callback_response.call(cue, result)
+			
 			responses.append(cue)
+			input_results.get_or_add(current_criteria, []).append(result)
 			
 		else:
 			print('Input partially met, result ', result)
-			cue.results.append(result)
 	
 	return responses
 
