@@ -2,6 +2,7 @@ class_name RvlScrewbotFactory extends GameEngine
 
 @onready var claw_arm: BXCADRenderer = $Visuals/Claw/Arm
 @onready var crane: BXCADRenderer = $Visuals/Crane
+@onready var robot_template: InstancePlaceholder = %RobotTemplate
 
 ## -1 means none. 0 means grey. 1 means white.
 var _crane_robot: int = -1
@@ -17,10 +18,14 @@ var _b_release_expiry: int = -1
 
 var _cooldown: int = -1
 
+var _robots_on_conveyor: Array[BXCADRenderer] = []
+
 var screwing: bool = false
 var current_release_input: InputTracker.Cue
 
 var conveyor_moving := false
+
+var _next_step: int = -1
 
 func engine_handle_inputs() -> void:
 	
@@ -99,14 +104,34 @@ func engine_handle_inputs() -> void:
 
 func engine_process() -> void:
 	
+	if root.metronome.tick >= _next_step:
+		_next_step += 48
+		for r in _robots_on_conveyor:
+			if abs(r.get_meta("result")) < 3:
+				r.play_animation(r.index, root.metronome.get_spb())
+	
 	if conveyor_moving:
 		$Visuals/Belt.frame = fmod(root.metronome.tick, 8)
+		
+		for r in _robots_on_conveyor:
+			r.position.x -= 5.0
+
+
+func play_sound_if_screwing(sound: AudioStreamPlayer) -> void:
+	
+	if screwing:
+		sound.play()
 
 
 func on_hold_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	current_release_input = cue.metadata.get("release")
 	conveyor_moving = false
+	
+	if cue.metadata.get("robot") == 0:
+		claw_arm.play_animation(5, root.metronome.get_spb())
+	else:
+		claw_arm.play_animation(6, root.metronome.get_spb())
 	
 	if abs(result) > 2:
 		root.input_tracker.perfect_loss.emit()
@@ -115,6 +140,10 @@ func on_hold_input(cue: InputTracker.Cue, result: int) -> void:
 	screwing = true
 	$Sounds/Claw.play()
 	$Sounds/WhirLoop.play()
+	
+	for i in 22:
+		var tick = cue.tick + (i * 4) + 2
+		root.metronome.schedule_callable(tick, play_sound_if_screwing, [get_node("Sounds/Tick" + str(i + 1))])
 
 
 func on_hold_miss(cue: InputTracker.Cue) -> void:
@@ -128,18 +157,27 @@ func on_hold_miss(cue: InputTracker.Cue) -> void:
 
 func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 	
+	claw_arm.play_animation(16, root.metronome.get_spb())
+	
 	current_release_input = null
 	screwing = false
 	$Sounds/WhirLoop.stop()
+	
+	var new_robot = robot_template.create_instance() as BXCADRenderer
+	new_robot.visible = true
+	new_robot.set_meta("result", result)
+	_robots_on_conveyor.append(new_robot)
 	
 	if abs(result) < 3:
 		$Sounds/WhirRelease.play()
 		$Sounds/Complete.play()
 		
 		if cue.metadata.get("robot") == 0:
+			new_robot.play_animation(56, root.metronome.get_spb())
 			root.metronome.schedule_callable(cue.tick + 24, $Sounds/Oh.play)
 			root.metronome.schedule_callable(cue.tick + 44, $Sounds/Yeah.play)
 		else:
+			new_robot.play_animation(55, root.metronome.get_spb())
 			root.metronome.schedule_callable(cue.tick + 24, $Sounds/Let.play)
 			root.metronome.schedule_callable(cue.tick + 36, $Sounds/Ts.play)
 			root.metronome.schedule_callable(cue.tick + 48, $Sounds/Go.play)
@@ -149,9 +187,19 @@ func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 		# Late
 		if result > 0:
 			$Sounds/Eek.play()
+			$Sounds/Scream.play()
+			if cue.metadata.get("robot") == 0:
+				new_robot.play_animation(44, root.metronome.get_spb())
+			else:
+				new_robot.play_animation(43, root.metronome.get_spb())
 		else:
 			$Sounds/Boing.play()
-			$Sounds/Slip.play()
+			#$Sounds/Slip.play()
+			
+			if cue.metadata.get("robot") == 0:
+				new_robot.play_animation(42, root.metronome.get_spb())
+			else:
+				new_robot.play_animation(41, root.metronome.get_spb())
 
 
 func on_release_miss(cue: InputTracker.Cue) -> void:
@@ -230,7 +278,7 @@ func c_crane_place(current_tick: int) -> void:
 	hold.label = "ScrewStart"
 	release.label = "ScrewEnd"
 	
-	hold.metadata = {"release": release}
+	hold.metadata = {"release": release, "robot": _crane_robot}
 	release.metadata = {"robot": _crane_robot}
 	
 	_crane_robot = -1

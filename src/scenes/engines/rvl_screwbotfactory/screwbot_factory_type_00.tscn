@@ -84,14 +84,23 @@ render_mode = 1
 [node name="Arm" parent="Visuals/Claw" index="0" unique_id=158524940 instance=ExtResource("2_6qddv")]
 position = Vector2(-195, -324)
 bxcad = ExtResource("3_2ae5g")
-index = 12
-frame = 66.0
+index = 16
+frame = 20.0
 render_mode = 1
 
 [node name="Base" parent="Visuals/Claw" index="1" unique_id=724463894 instance=ExtResource("2_6qddv")]
 position = Vector2(-195, -324)
 bxcad = ExtResource("3_2ae5g")
 index = 3
+render_mode = 1
+
+[node name="ConveyorRobots" type="Node2D" parent="Visuals" index="5" unique_id=1833376265]
+
+[node name="RobotTemplate" parent="Visuals/ConveyorRobots" index="0" unique_id=765554901 instance_placeholder="res://src/scenes/cellanim/bxcad_renderer.tscn"]
+unique_name_in_owner = true
+position = Vector2(-200, -147)
+bxcad = ExtResource("3_2ae5g")
+index = 21
 render_mode = 1
 
 [node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1311317714]
