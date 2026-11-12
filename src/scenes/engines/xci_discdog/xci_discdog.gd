@@ -102,7 +102,7 @@ func engine_handle_inputs() -> void:
 		# Next jump is >>AFTER<< 4 beats
 		next_jump = root.metronome.tick + 48 * 4
 		
-		var responses = root.input_tracker.process_button("a")
+		var responses = root.input_tracker.process_button("a", self)
 		
 		if responses.is_empty():
 			root.input_tracker.mash += 1

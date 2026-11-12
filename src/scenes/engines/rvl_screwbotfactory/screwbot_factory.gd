@@ -35,12 +35,14 @@ func engine_handle_inputs() -> void:
 	if controller.is_action_just_pressed("a"):
 		$Sounds/FreeA.play()
 		claw_arm.play_animation(12, root.metronome.get_spb() * 4.0)
+		claw_arm.position.y = -323.0
 		
 		_last_a_press = root.metronome.tick
 	
 	if controller.is_action_just_pressed("b"):
 		$Sounds/FreeB.play()
 		claw_arm.play_animation(13, root.metronome.get_spb() * 4.0)
+		claw_arm.position.y = -323.0
 		
 		_last_b_press = root.metronome.tick
 	
@@ -65,6 +67,7 @@ func engine_handle_inputs() -> void:
 			
 			if responses.is_empty():
 				$Sounds/FreeClaw.play()
+				claw_arm.position.y = -287.0
 				claw_arm.play_animation(11, root.metronome.get_spb() * 3.0)
 			
 			return
@@ -95,11 +98,13 @@ func engine_handle_inputs() -> void:
 			var responses = root.input_tracker.process_button("a", self, InputTracker.Cue.InputType.RELEASE)
 			
 			if responses.is_empty():
-				$Sounds/WhirLoop.stop()
-				screwing = false
-				current_release_input = null
-				root.input_tracker.perfect_loss.emit()
 				print("WAY too early")
+				
+				if current_release_input != null:
+					root.input_tracker.cues.erase(current_release_input)
+				
+				end_screw()
+				root.input_tracker.perfect_loss.emit()
 
 
 func engine_process() -> void:
@@ -108,13 +113,22 @@ func engine_process() -> void:
 		_next_step += 48
 		for r in _robots_on_conveyor:
 			if abs(r.get_meta("result")) < 3:
-				r.play_animation(r.index, root.metronome.get_spb())
+				if r.frame > 3.0:
+					if r.index == 40:
+						r.play_animation(56, root.metronome.get_spb())
+					elif r.index == 39:
+						r.play_animation(55, root.metronome.get_spb())
+					else:
+						r.play_animation(r.index, root.metronome.get_spb())
 	
 	if conveyor_moving:
 		$Visuals/Belt.frame = fmod(root.metronome.tick, 8)
 		
 		for r in _robots_on_conveyor:
-			r.position.x -= 5.0
+			r.position.x -= 5.0 * (root.metronome.get_bpm() / 105.0)
+			if r.position.x <= -568.0:
+				_robots_on_conveyor.erase(r)
+				r.queue_free()
 
 
 func play_sound_if_screwing(sound: AudioStreamPlayer) -> void:
@@ -130,8 +144,10 @@ func on_hold_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if cue.metadata.get("robot") == 0:
 		claw_arm.play_animation(5, root.metronome.get_spb())
+		claw_arm.position.y = -323.0
 	else:
 		claw_arm.play_animation(6, root.metronome.get_spb())
+		claw_arm.position.y = -323.0
 	
 	if abs(result) > 2:
 		root.input_tracker.perfect_loss.emit()
@@ -158,10 +174,9 @@ func on_hold_miss(cue: InputTracker.Cue) -> void:
 func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	claw_arm.play_animation(16, root.metronome.get_spb())
+	claw_arm.position.y = -323.0
 	
-	current_release_input = null
-	screwing = false
-	$Sounds/WhirLoop.stop()
+	end_screw()
 	
 	var new_robot = robot_template.create_instance() as BXCADRenderer
 	new_robot.visible = true
@@ -173,11 +188,11 @@ func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/Complete.play()
 		
 		if cue.metadata.get("robot") == 0:
-			new_robot.play_animation(56, root.metronome.get_spb())
+			new_robot.play_animation(40, root.metronome.get_spb())
 			root.metronome.schedule_callable(cue.tick + 24, $Sounds/Oh.play)
 			root.metronome.schedule_callable(cue.tick + 44, $Sounds/Yeah.play)
 		else:
-			new_robot.play_animation(55, root.metronome.get_spb())
+			new_robot.play_animation(39, root.metronome.get_spb())
 			root.metronome.schedule_callable(cue.tick + 24, $Sounds/Let.play)
 			root.metronome.schedule_callable(cue.tick + 36, $Sounds/Ts.play)
 			root.metronome.schedule_callable(cue.tick + 48, $Sounds/Go.play)
@@ -194,7 +209,6 @@ func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 				new_robot.play_animation(43, root.metronome.get_spb())
 		else:
 			$Sounds/Boing.play()
-			#$Sounds/Slip.play()
 			
 			if cue.metadata.get("robot") == 0:
 				new_robot.play_animation(42, root.metronome.get_spb())
@@ -217,21 +231,25 @@ func on_release_fail(cue: InputTracker.Cue) -> void:
 	cue.satisfied = true
 	
 	$Sounds/Slap.play()
-	$Sounds/WhirLoop.stop()
 	_last_a_release = -1
 	_last_b_release = -1
 	_a_release_expiry = -1
 	_b_release_expiry = -1
-	screwing = false
 	
 	root.input_tracker.perfect_loss.emit()
 	root.input_tracker.cues.erase(current_release_input)
+	end_screw()
+
+
+func end_screw() -> void:
+	
+	$Sounds/WhirLoop.stop()
+	screwing = false
 	current_release_input = null
 
 
 ## Crane goes offscreen. Purely for visuals and doesn't affect gameplay.
 func c_crane_lower() -> void:
-	
 	crane.play_animation(60, root.metronome.get_spb())
 
 
@@ -257,8 +275,9 @@ func c_crane_grab_white(current_tick: int) -> void:
 
 func c_crane_place(current_tick: int) -> void:
 	
-	if not claw_arm.playing_animation:
-		claw_arm.play_animation(4, root.metronome.get_spb())
+	if not (claw_arm.playing_animation and claw_arm.index != 16):
+		claw_arm.play_animation(4, root.metronome.get_spb() * 3.0)
+		claw_arm.position.y = -323.0
 	
 	conveyor_moving = true
 	var release_tick = current_tick

@@ -3,6 +3,10 @@
 @tool
 class_name BXCADRenderer extends Node2D
 
+## NOTE:
+## For animation drawing, the additional transform properties from animation steps are (mostly) not accounted for.
+## This means some animations don't render the exact way they do ingame.
+
 enum RenderMode {SPRITE, ANIMATION}
 
 signal animation_complete
@@ -137,7 +141,6 @@ func get_current_sprite() -> CellSprite:
 	if render_mode == RenderMode.SPRITE:
 		sprite = bxcad.sprites[index]
 	else:
-		
 		var step: CellAnimationStep = get_current_animation_step()
 		
 		if step == null:
@@ -191,12 +194,10 @@ func _draw() -> void:
 		
 		var draw_position = Vector2(part.pos)
 		draw_position -= (region_size.rotated(draw_rotation) - region_size) / 2.0# * sprite_scale
-		draw_position *= sprite_scale
-		#draw_position = draw_position.rotated(deg_to_rad(sprite_rotation))
-		#draw_position += sprite_position * sprite_scale
+		draw_position += sprite_position
 		
 		var draw_scale = part.scale
-		draw_scale *= sprite_scale
+		#draw_scale *= sprite_scale
 		if part.flip_x:
 			draw_scale.x *= -1
 			draw_position += Vector2(region_size.x, 0.0).rotated(draw_rotation) * sprite_scale

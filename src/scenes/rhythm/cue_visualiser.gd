@@ -34,6 +34,10 @@ func _draw() -> void:
 	var beat_width = size.x / beats_visible
 	for i in beats_visible + 1:
 		var x = (i * beat_width) - (fmod(metronome.beat, 1) * beat_width) + x_offset
+		
+		if x < 0.0 or x > size.x:
+			continue
+		
 		draw_rect(Rect2(x-1, 0, 2, size.y), Color.DARK_GRAY)
 		
 		var beat = floori(metronome.beat) + i

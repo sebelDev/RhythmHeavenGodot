@@ -219,7 +219,8 @@ func cleanup_cues(current_tick: int) -> void:
 			continue
 
 
-## Returns cues that were responded to.
+## Returns cues that were responded to.[br]
+## If [param engine] is not provided, games can respond to cues from other ones. Watch out.
 func process_button(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
 	
 	if inputs_disabled:

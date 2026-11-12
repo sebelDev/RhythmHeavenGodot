@@ -18,7 +18,8 @@ func setup():
 		"lockstep": load("res://src/scenes/engines/ntr_lockstep/lockstep.tscn"),
 		"hooptrundling": load("res://src/scenes/engines/xci_hooptrundling/xci_hooptrundling.tscn"),
 		"fillbots": load("res://src/scenes/engines/ntr_fillbots/ntr_fillbots.tscn"),
-		"taptroupe": load("res://src/scenes/engines/rvl_taptroupe/tap_troupe.tscn")
+		"taptroupe": load("res://src/scenes/engines/rvl_taptroupe/tap_troupe.tscn"),
+		"flockstep": load("res://src/scenes/engines/rvl_flockstep/flockstep.tscn")
 	}
 
 
@@ -66,10 +67,13 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_spawn_frog(current_tick, 1)
 	await rest_b(4)
 	engine.c_spawn_tadpole(current_tick, 1)
-	await rest_b(6)
+	await rest_b(4)
+	engine.c_spawn_frog(current_tick, 2)
+	await rest_b(2)
 	engine.c_spawn_frog(current_tick, 1)
+	await rest_b(1)
 	engine.c_spawn_tadpole(current_tick, 1)
-	await rest_b(6)
+	await rest_b(5)
 	
 	engine.queue_free()
 	engine = preloads.get("lightningbolting").instantiate()
@@ -105,7 +109,7 @@ func run(engine: GameEngine = null) -> void:
 	await rest_b(8)
 	
 	engine.visible = false
-	engine.controller.enabled = true
+	engine.controller.enabled = false
 	
 	var alt_engine: NtrLockstep = preloads.get("lockstep").instantiate()
 	alt_engine.root = root
@@ -114,7 +118,9 @@ func run(engine: GameEngine = null) -> void:
 	alt_engine.c_switch_to_onbeat(current_tick)
 	await rest_b(14)
 	alt_engine.c_switch_to_offbeat(current_tick)
-	await rest_b(20)
+	await rest_b(18)
+	alt_engine.c_switch_to_onbeat(current_tick)
+	await rest_b(2)
 	
 	alt_engine.queue_free()
 	
@@ -125,9 +131,9 @@ func run(engine: GameEngine = null) -> void:
 	root.main_viewport_container.resize_to_engine(engine)
 	
 	await rest_b(3)
-	engine.c_spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick, [false, true, false, true])
 	await rest_b(4)
-	engine.c_spawn_hoop(current_tick)
+	engine.c_spawn_hoop(current_tick, [false, false, false, false])
 	await rest_b(4)
 	engine.c_spawn_hoop(current_tick, [true, true, false, false])
 	await rest_b(2)
@@ -154,7 +160,7 @@ func run(engine: GameEngine = null) -> void:
 	root.input_tracker.set_skill_star(current_tick, 48*8)
 	engine.c_spawn_robot(current_tick)
 	
-	await rest_b(8)
+	await rest_b(11)
 	
 	engine.queue_free()
 	engine = preloads.get("taptroupe").instantiate()
@@ -175,6 +181,30 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine.switch_rhythm(current_tick, 3)
 	
+	await rest_b(12)
+	
+	engine.switch_rhythm(current_tick, 9)
+	
+	await rest_b(10)
+	await rest(24)
+	
+	engine.queue_free()
+	engine = preloads.get("flockstep").instantiate()
+	engine = engine as RvlFlockStep
+	engine.root = root
+	engine.next_step = current_tick - 24
+	root.main_viewport_container.viewport.add_child(engine)
+	engine.all_birds_lift_leg()
+	
+	await rest(24)
+	
+	engine.c_jump(current_tick)
+	await rest_b(4)
+	engine.c_jump(current_tick)
+	engine.next_step = -1
+	await rest_b(3)
+	await rest_b(36)
+	engine.controller.enabled = false
 	await rest_b(12)
 	
 	print("Chart ended")
