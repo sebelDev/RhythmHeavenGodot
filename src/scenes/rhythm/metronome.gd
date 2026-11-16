@@ -40,6 +40,9 @@ var swing: int = 24
 
 func get_bpm() -> float:
 	
+	if wavmark == null:
+		return 0.0
+	
 	return wavmark.get_last_tempo_change(beat).bpm
 
 
@@ -172,7 +175,7 @@ func _process(delta: float) -> void:
 		if tick >= t:
 			for c: Callable in schedule[t]:
 				
-				if c.is_valid():
+				if c.is_valid() and not c.is_null():
 					c.call()
 			
 			schedule.erase(t)

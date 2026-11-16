@@ -1,0 +1,80 @@
+{
+  "id": "tambourine",
+  "name": "Tambourine",
+  "series": "fever",
+  "objects": [
+    {
+      "type": "cue",
+      "id": "*/monkeyShake",
+      "name": "monkey - shake",
+      "deprecatedIDs": [
+        "tambourine_monkeyShake",
+        "tambourine/monkeyA",
+        "tambourine/monkeyA2"
+      ],
+      "subtext": "",
+      "duration": 0.25,
+      "responseIDs": [
+        "*/playerShake"
+      ]
+    },
+    {
+      "type": "cue",
+      "id": "*/monkeyHit",
+      "name": "monkey - hit",
+      "deprecatedIDs": [
+        "tambourine/monkeyB"
+      ],
+      "subtext": "",
+      "duration": 0.25,
+      "responseIDs": [
+        "*/playerHit"
+      ]
+    },
+    {
+      "type": "cue",
+      "id": "*/monkeyDone",
+      "name": "monkey - end turn",
+      "deprecatedIDs": [
+        "tambourine/monkeyEnd"
+      ],
+      "subtext": "",
+      "duration": 1.0,
+      "responseIDs": [
+        "*/playerDone"
+      ]
+    },
+    {
+      "type": "cue",
+      "id": "*/playerShake",
+      "name": "player - shake",
+      "deprecatedIDs": [
+        "tambourine_playerShake",
+        "tambourine/playerA",
+        "tambourine/playerA2"
+      ],
+      "subtext": "",
+      "duration": 0.25
+    },
+    {
+      "type": "cue",
+      "id": "*/playerHit",
+      "name": "player - hit",
+      "deprecatedIDs": [
+        "tambourine/playerB"
+      ],
+      "subtext": "",
+      "duration": 0.25
+    },
+    {
+      "type": "cue",
+      "id": "*/playerDone",
+      "name": "player - end turn",
+      "deprecatedIDs": [
+        "tambourine/playerEnd"
+      ],
+      "subtext": "",
+      "duration": 1.0
+    }
+  ]
+}

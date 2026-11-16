@@ -165,7 +165,7 @@ func undo_cue_satisfy(cue: Cue) -> void:
 	cue.satisfied = false
 	input_results.get_or_add(current_criteria, []).erase(cue.results.get(0))
 	
-	if cue.callback_response_cancel != null:
+	if not cue.callback_response_cancel.is_null():
 		cue.callback_response_cancel.call(cue)
 
 
@@ -219,14 +219,9 @@ func cleanup_cues(current_tick: int) -> void:
 			continue
 
 
-## Returns cues that were responded to.[br]
-## If [param engine] is not provided, games can respond to cues from other ones. Watch out.
-func process_button(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
+func get_valid_cues(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
 	
-	if inputs_disabled:
-		return []
-	
-	var responses: Array[Cue] = []
+	var valid: Array[Cue] = []
 	
 	for cue in cues:
 		
@@ -249,6 +244,22 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 		
 		if action not in cue.actions_left:
 			continue
+		
+		valid.append(cue)
+	
+	return valid
+
+
+## Returns cues that were responded to.[br]
+## If [param engine] is not provided, games can respond to cues from other ones. Watch out.
+func process_button(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
+	
+	if inputs_disabled:
+		return []
+	
+	var responses: Array[Cue]
+	
+	for cue in get_valid_cues(action, engine, type):
 		
 		var result = cue.get_result(metronome.tick, self)
 		

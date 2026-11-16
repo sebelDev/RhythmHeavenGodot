@@ -190,26 +190,29 @@ func _draw() -> void:
 		
 		var region_size := Vector2(part.texture_pos.size)
 		
-		var draw_rotation := deg_to_rad(part.rotation + sprite_rotation)
+		var draw_rotation := deg_to_rad(part.rotation)
 		
 		var draw_position = Vector2(part.pos)
 		draw_position -= (region_size.rotated(draw_rotation) - region_size) / 2.0# * sprite_scale
+		draw_position = draw_position.rotated(deg_to_rad(sprite_rotation))
+		draw_position *= sprite_scale
+		draw_position = draw_position
 		draw_position += sprite_position
 		
 		var draw_scale = part.scale
-		#draw_scale *= sprite_scale
+		draw_scale *= sprite_scale
 		if part.flip_x:
 			draw_scale.x *= -1
-			draw_position += Vector2(region_size.x, 0.0).rotated(draw_rotation) * sprite_scale
+			draw_position += Vector2(region_size.x, 0.0).rotated(draw_rotation).rotated(deg_to_rad(sprite_rotation)) * sprite_scale
 		if part.flip_y:
 			draw_scale.y *= -1
-			draw_position += Vector2(0.0, region_size.y).rotated(draw_rotation) * sprite_scale
+			draw_position += Vector2(0.0, region_size.y).rotated(draw_rotation).rotated(deg_to_rad(sprite_rotation)) * sprite_scale
 		
 		#var old_scale = draw_scale
 		
 		draw_set_transform(
 			draw_position, 
-			draw_rotation,
+			draw_rotation + deg_to_rad(sprite_rotation),
 			draw_scale
 		)
 		

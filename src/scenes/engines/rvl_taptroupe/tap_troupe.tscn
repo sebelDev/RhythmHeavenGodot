@@ -6,7 +6,7 @@
 [ext_resource type="Resource" uid="uid://b0uex8d4r23na" path="res://assets/sprites/games/rvl_taptroupe/tap.tres" id="3_2gppw"]
 [ext_resource type="Texture2D" uid="uid://c8q042aw5c7b3" path="res://assets/sprites/games/rvl_taptroupe/SOME01_2026-10-21_17-20-22.png" id="5_6ebdy"]
 [ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="5_tx4ay"]
-[ext_resource type="PackedScene" uid="uid://lxy32x2pevte" path="res://src/scenes/engines/rvl_taptroupe/tapper_body.tscn" id="6_y33ge"]
+[ext_resource type="Resource" uid="uid://va8f1x78ernr" path="res://assets/sprites/games/rvl_taptroupe/tapman.tres" id="6_y5s42"]
 [ext_resource type="AudioStream" uid="uid://o86jur11uo4c" path="res://assets/audio/sfx/rvl_taptroupe/boing.wav" id="8_y5s42"]
 [ext_resource type="AudioStream" uid="uid://cywntuxc38sqy" path="res://assets/audio/sfx/rvl_taptroupe/laughter.wav" id="9_vgdi6"]
 [ext_resource type="AudioStream" uid="uid://dcwo1cu1ibyyo" path="res://assets/audio/sfx/rvl_taptroupe/mock.wav" id="10_p0ewb"]
@@ -98,13 +98,99 @@ bxcad = ExtResource("5_tx4ay")
 index = 14
 render_mode = 1
 
-[node name="TapperBody0" parent="Visuals" index="9" unique_id=1419626412 instance=ExtResource("6_y33ge")]
+[node name="TapperBody3" type="Node2D" parent="Visuals" index="9" unique_id=617072554]
+position = Vector2(313.00003, 459)
+scale = Vector2(0.63, 0.63)
 
-[node name="TapperBody3" parent="Visuals" index="10" unique_id=866966131 instance=ExtResource("6_y33ge")]
-position = Vector2(213, 177.99997)
-scale = Vector2(0.6, 0.6)
+[node name="Body" parent="Visuals/TapperBody3" index="0" unique_id=162964133 instance=ExtResource("2_sipsv")]
+position = Vector2(-521, -557)
+bxcad = ExtResource("6_y5s42")
+index = 3
+render_mode = 1
 
-[node name="Some0120261021172022" type="Sprite2D" parent="." index="2" unique_id=1106406356]
+[node name="Bow" parent="Visuals/TapperBody3" index="1" unique_id=542361832 instance=ExtResource("2_sipsv")]
+position = Vector2(-509, -607)
+bxcad = ExtResource("6_y5s42")
+index = 11
+render_mode = 1
+
+[node name="Head" parent="Visuals/TapperBody3" index="2" unique_id=1637630177 instance=ExtResource("2_sipsv")]
+position = Vector2(-518, -621)
+bxcad = ExtResource("6_y5s42")
+index = 1
+frame = 5.0
+render_mode = 1
+
+[node name="TapperBody2" type="Node2D" parent="Visuals" index="10" unique_id=1596035760]
+position = Vector2(270, 459)
+scale = Vector2(0.74, 0.74)
+
+[node name="Body" parent="Visuals/TapperBody2" index="0" unique_id=178174996 instance=ExtResource("2_sipsv")]
+position = Vector2(-521, -557)
+bxcad = ExtResource("6_y5s42")
+index = 3
+render_mode = 1
+
+[node name="Bow" parent="Visuals/TapperBody2" index="1" unique_id=2010320597 instance=ExtResource("2_sipsv")]
+position = Vector2(-509, -607)
+bxcad = ExtResource("6_y5s42")
+index = 11
+render_mode = 1
+
+[node name="Head" parent="Visuals/TapperBody2" index="2" unique_id=931969948 instance=ExtResource("2_sipsv")]
+position = Vector2(-518, -621)
+bxcad = ExtResource("6_y5s42")
+index = 1
+frame = 5.0
+render_mode = 1
+
+[node name="TapperBody1" type="Node2D" parent="Visuals" index="11" unique_id=1047361991]
+position = Vector2(222, 459)
+scale = Vector2(0.85, 0.85)
+
+[node name="Body" parent="Visuals/TapperBody1" index="0" unique_id=117518661 instance=ExtResource("2_sipsv")]
+position = Vector2(-521, -557)
+bxcad = ExtResource("6_y5s42")
+index = 3
+render_mode = 1
+
+[node name="Bow" parent="Visuals/TapperBody1" index="1" unique_id=702602597 instance=ExtResource("2_sipsv")]
+position = Vector2(-509, -607)
+bxcad = ExtResource("6_y5s42")
+index = 11
+render_mode = 1
+
+[node name="Head" parent="Visuals/TapperBody1" index="2" unique_id=65053226 instance=ExtResource("2_sipsv")]
+position = Vector2(-518, -621)
+bxcad = ExtResource("6_y5s42")
+index = 1
+frame = 5.0
+render_mode = 1
+
+[node name="TapperBody0" type="Node2D" parent="Visuals" index="12" unique_id=1140307589]
+position = Vector2(164, 459)
+
+[node name="Body" parent="Visuals/TapperBody0" index="0" unique_id=1373961056 instance=ExtResource("2_sipsv")]
+position = Vector2(-521, -557)
+bxcad = ExtResource("6_y5s42")
+index = 3
+render_mode = 1
+
+[node name="Bow" parent="Visuals/TapperBody0" index="1" unique_id=141848887 instance=ExtResource("2_sipsv")]
+position = Vector2(-509, -607)
+bxcad = ExtResource("6_y5s42")
+index = 11
+render_mode = 1
+
+[node name="Head" parent="Visuals/TapperBody0" index="2" unique_id=915200537 instance=ExtResource("2_sipsv")]
+position = Vector2(-518, -621)
+bxcad = ExtResource("6_y5s42")
+index = 1
+frame = 5.0
+render_mode = 1
+
+[node name="Reference" type="Sprite2D" parent="." index="2" unique_id=1106406356]
+visible = false
 modulate = Color(1, 1, 1, 0.28627452)
 texture = ExtResource("5_6ebdy")
 centered = false
@@ -113,79 +199,110 @@ centered = false
 
 [node name="Boing" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=918086239]
 stream = ExtResource("8_y5s42")
+bus = &"Game0"
 
 [node name="Laughter" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=610071610]
 stream = ExtResource("9_vgdi6")
+bus = &"Game0"
 
 [node name="Mock" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=156084725]
 stream = ExtResource("10_p0ewb")
+bus = &"Game0"
 
 [node name="OkayA0" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=433381230]
 stream = ExtResource("11_25mji")
+bus = &"Game0"
 
 [node name="OkayA1" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=2077160121]
 stream = ExtResource("12_lvtqw")
+bus = &"Game0"
 
 [node name="OkayB0" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=159768839]
 stream = ExtResource("13_m7v2u")
+bus = &"Game0"
 
 [node name="OkayB1" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1206422318]
 stream = ExtResource("14_4w40m")
+bus = &"Game0"
 
 [node name="OkayC0" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=630395596]
 stream = ExtResource("15_k407v")
+bus = &"Game0"
 
 [node name="OkayC1" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1870970974]
 stream = ExtResource("16_cem74")
+bus = &"Game0"
 
 [node name="Outofsync" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1158894499]
 stream = ExtResource("17_20per")
 pitch_scale = 9.0
+bus = &"Game0"
 
 [node name="Popper" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1752774620]
 stream = ExtResource("18_fjw7e")
+bus = &"Game0"
 
 [node name="Sigh1" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1588110288]
 stream = ExtResource("19_k18on")
+bus = &"Game0"
 
 [node name="Sigh" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1857790191]
 stream = ExtResource("20_88bob")
+bus = &"Game0"
 
 [node name="Step0" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=265403405]
 stream = ExtResource("21_sh3rj")
+bus = &"Game0"
 
 [node name="Step1" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=546850357]
 stream = ExtResource("22_e8iqq")
+bus = &"Game0"
 
 [node name="Vilalger" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=937391889]
 stream = ExtResource("23_0iw0b")
+bus = &"Game0"
 
 [node name="VoiceAnd" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=830830016]
 stream = SubResource("AudioStreamRandomizer_y5s42")
+bus = &"Game0"
 
 [node name="VoiceBom0" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=103016229]
 stream = ExtResource("26_00cmw")
+bus = &"Game0"
 
 [node name="VoiceBom1" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=1553964542]
 stream = ExtResource("27_52jf3")
+bus = &"Game0"
 
 [node name="VoiceReady0" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=419220324]
 stream = ExtResource("28_qomhb")
+bus = &"Game0"
 
 [node name="VoiceReady1" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=600777125]
 stream = ExtResource("29_qpqio")
+bus = &"Game0"
 
 [node name="VoiceTap0" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=1979892472]
 stream = ExtResource("30_6x6bf")
+bus = &"Game0"
 
 [node name="VoiceTap1" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=464652798]
 stream = ExtResource("31_47uqf")
+bus = &"Game0"
 
 [node name="VoiceTap2" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=779374706]
 stream = ExtResource("32_4nplb")
+bus = &"Game0"
 
 [node name="Whip" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=1267987407]
 stream = ExtResource("33_kllpc")
+bus = &"Game0"
 
 [node name="Whoo" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=1693061950]
 stream = ExtResource("34_fmiri")
+bus = &"Game0"
+
+[node name="SideEyeTimer" type="Timer" parent="." index="4" unique_id=166160893]
+one_shot = true
+
+[connection signal="timeout" from="SideEyeTimer" to="." method="_on_side_eye_timeout"]

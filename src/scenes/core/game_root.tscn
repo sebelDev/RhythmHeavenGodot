@@ -14,7 +14,9 @@
 [ext_resource type="AudioStream" uid="uid://bi7eeemmc86g4" path="res://assets/audio/common/countin_3b.wav" id="12_ct0y1"]
 [ext_resource type="AudioStream" uid="uid://bk50q5mtuqibd" path="res://assets/audio/common/countin_4a.wav" id="13_ovoee"]
 [ext_resource type="AudioStream" uid="uid://57c4ljajsers" path="res://assets/audio/common/countin_4b.wav" id="14_b4a7j"]
+[ext_resource type="AudioStream" uid="uid://cn35vul1p4ljb" path="res://assets/audio/common/countin_goa.wav" id="15_6xftm"]
 [ext_resource type="AudioStream" uid="uid://c73pdltqdirx" path="res://assets/audio/common/cowbell.wav" id="15_b4a7j"]
+[ext_resource type="AudioStream" uid="uid://b8yijv154tjun" path="res://assets/audio/common/countin_gob.wav" id="16_nn872"]
 [ext_resource type="AudioStream" uid="uid://dnknkj5i3sisg" path="res://assets/audio/common/groove/common_woodblock_00.fj.cwv.wav" id="16_pbkcv"]
 [ext_resource type="PackedScene" uid="uid://dfsb4wvavuqbn" path="res://src/scenes/rhythm/cue_visualiser.tscn" id="17_ccc0v"]
 
@@ -31,6 +33,7 @@ stream_0/stream = ExtResource("9_pqwxl")
 stream_1/stream = ExtResource("10_weih2")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u5t2e"]
+playback_mode = 1
 streams_count = 2
 stream_0/stream = ExtResource("11_t4qr3")
 stream_1/stream = ExtResource("12_ct0y1")
@@ -40,6 +43,12 @@ playback_mode = 1
 streams_count = 2
 stream_0/stream = ExtResource("13_ovoee")
 stream_1/stream = ExtResource("14_b4a7j")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_0cpei"]
+playback_mode = 1
+streams_count = 2
+stream_0/stream = ExtResource("15_6xftm")
+stream_1/stream = ExtResource("16_nn872")
 
 [node name="GameRoot" type="Node" unique_id=1518333772]
 script = ExtResource("1_53u4w")
@@ -84,10 +93,6 @@ theme_override_font_sizes/font_size = 34
 text = "Debug"
 vertical_alignment = 2
 
-[node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("7_ct0y1")]
-process_mode = 4
-song = NodePath("../Song")
-
 [node name="Countin1" type="AudioStreamPlayer" parent="." unique_id=160996209]
 stream = SubResource("AudioStreamRandomizer_brlus")
 bus = &"SFX"
@@ -104,6 +109,10 @@ bus = &"SFX"
 stream = SubResource("AudioStreamRandomizer_ovoee")
 bus = &"SFX"
 
+[node name="CountinGo" type="AudioStreamPlayer" parent="." unique_id=1607415431]
+stream = SubResource("AudioStreamRandomizer_0cpei")
+bus = &"SFX"
+
 [node name="Cowbell" type="AudioStreamPlayer" parent="." unique_id=791732996]
 stream = ExtResource("15_b4a7j")
 bus = &"SFX"
@@ -111,6 +120,11 @@ bus = &"SFX"
 [node name="Woodblock" type="AudioStreamPlayer" parent="." unique_id=156631588]
 stream = ExtResource("16_pbkcv")
 bus = &"SFX"
+
+[node name="Metronome" parent="." unique_id=1555292321 node_paths=PackedStringArray("song") instance=ExtResource("7_ct0y1")]
+process_mode = 4
+editor_description = "Most Keep the Beat game engines are set up in a way where having this node process BEFORE them breaks things (mainly flock step). I will look into this later"
+song = NodePath("../Song")
 
 [node name="CueVisualiser" parent="." unique_id=110154270 node_paths=PackedStringArray("metronome", "input_tracker") instance=ExtResource("17_ccc0v")]
 offset_left = 499.0

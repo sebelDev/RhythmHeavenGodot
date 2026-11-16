@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://bg0y1t3dxtyu7"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_aqbx4"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_3o5eq"]
+[ext_resource type="Script" uid="uid://cwtjn3b5hnxj2" path="res://src/scenes/engines/rvl_tambourine/tambourine.gd" id="2_dsb6f"]
+[ext_resource type="Resource" uid="uid://b6ar6p6u0t1yh" path="res://assets/sprites/games/rvl_tambourine/tambourine.tres" id="3_gvlm5"]
+[ext_resource type="Texture2D" uid="uid://c20s1gy48ci65" path="res://assets/sprites/games/rvl_tambourine/Screenshot_Wii_Tambourine.png" id="4_gvlm5"]
+[ext_resource type="Resource" uid="uid://dlicmlscgcomh" path="res://assets/sprites/games/rvl_tambourine/tambourine_frog.tres" id="6_0cpei"]
+[ext_resource type="AudioStream" uid="uid://dlux1wunwgdt8" path="res://assets/audio/sfx/rvl_tambourine/monkeyDone.ogg" id="6_cdgut"]
+[ext_resource type="AudioStream" uid="uid://cs1odm505umw2" path="res://assets/audio/sfx/rvl_tambourine/monkeyHit.ogg" id="7_0cpei"]
+[ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="7_pxpru"]
+[ext_resource type="AudioStream" uid="uid://des7kdtojl8xx" path="res://assets/audio/sfx/rvl_tambourine/monkeyShake.ogg" id="8_pxpru"]
+[ext_resource type="AudioStream" uid="uid://ccfirrdv66mgm" path="res://assets/audio/sfx/rvl_tambourine/playerDone.ogg" id="9_7a4vv"]
+[ext_resource type="AudioStream" uid="uid://chcvl5hs10wkf" path="res://assets/audio/sfx/rvl_tambourine/playerHit.ogg" id="10_fkgmf"]
+[ext_resource type="AudioStream" uid="uid://f0qjdbprotj1" path="res://assets/audio/sfx/rvl_tambourine/playerShake.ogg" id="11_2mf63"]
+[ext_resource type="AudioStream" uid="uid://edxaugj7fli4" path="res://assets/audio/sfx/rvl_tambourine/frog.wav" id="12_cdgut"]
+
+[node name="Tambourine" unique_id=630922295 instance=ExtResource("1_aqbx4")]
+script = ExtResource("2_dsb6f")
+screen_size = Vector2(834, 456)
+metadata/_edit_horizontal_guides_ = [-177.0]
+
+[node name="Visuals" type="Node2D" parent="." index="1" unique_id=397822142]
+
+[node name="HeadMarker0" type="Marker2D" parent="Visuals" index="0" unique_id=531502390]
+position = Vector2(-261, -39)
+rotation = -0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="HeadMarker1" type="Marker2D" parent="Visuals" index="1" unique_id=1383474745]
+position = Vector2(-207.00003, -129.00002)
+rotation = -0.17453294
+scale = Vector2(0.99999994, 0.99999994)
+
+[node name="Background" parent="Visuals" index="2" unique_id=1989828212 instance=ExtResource("2_3o5eq")]
+position = Vector2(-80, -272)
+bxcad = ExtResource("3_gvlm5")
+index = 19
+render_mode = 1
+
+[node name="Reference" type="Sprite2D" parent="Visuals" index="3" unique_id=1118856892]
+visible = false
+modulate = Color(1, 1, 1, 0.39607844)
+texture = ExtResource("4_gvlm5")
+centered = false
+
+[node name="MonkeyBody" parent="Visuals" index="4" unique_id=1553359997 instance=ExtResource("2_3o5eq")]
+position = Vector2(-198, -95)
+bxcad = ExtResource("3_gvlm5")
+index = 1
+frame = 30.0
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals" index="5" unique_id=94454230 node_paths=PackedStringArray("renderer") instance=ExtResource("7_pxpru")]
+position = Vector2(277, 229)
+renderer = NodePath("../MonkeyBody")
+offset_position = Vector2(-232, -253)
+
+[node name="MonkeyHead" parent="Visuals/HeadPivot" index="0" unique_id=1761608523 instance=ExtResource("2_3o5eq")]
+position = Vector2(-538, -255.00003)
+rotation = -0.17453292
+scale = Vector2(0.85, 0.85)
+bxcad = ExtResource("3_gvlm5")
+index = 6
+render_mode = 1
+
+[node name="Frog" parent="Visuals/HeadPivot" index="1" unique_id=1112291983 instance=ExtResource("2_3o5eq")]
+visible = false
+position = Vector2(-660, -485)
+rotation = -0.2418203
+bxcad = ExtResource("6_0cpei")
+frame = 26.0
+render_mode = 1
+
+[node name="PlayerHands" parent="Visuals" index="6" unique_id=410787329 instance=ExtResource("2_3o5eq")]
+position = Vector2(-36, -244)
+bxcad = ExtResource("3_gvlm5")
+index = 16
+render_mode = 1
+
+[node name="Flower" parent="Visuals" index="7" unique_id=1456633500 instance=ExtResource("2_3o5eq")]
+position = Vector2(-679, -407)
+bxcad = ExtResource("3_gvlm5")
+index = 18
+render_mode = 1
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=538189891]
+
+[node name="MonkeyDone" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1117646415]
+stream = ExtResource("6_cdgut")
+bus = &"Game0"
+
+[node name="MonkeyHit" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1474129614]
+stream = ExtResource("7_0cpei")
+bus = &"Game0"
+
+[node name="MonkeyShake" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=2121829956]
+stream = ExtResource("8_pxpru")
+bus = &"Game0"
+
+[node name="PlayerDone" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=465755800]
+stream = ExtResource("9_7a4vv")
+bus = &"Game0"
+
+[node name="PlayerHit" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1605559744]
+stream = ExtResource("10_fkgmf")
+bus = &"Game0"
+
+[node name="PlayerShake" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=35022381]
+stream = ExtResource("11_2mf63")
+bus = &"Game0"
+
+[node name="Frog" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1736882929]
+stream = ExtResource("12_cdgut")
+bus = &"Game0"

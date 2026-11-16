@@ -267,6 +267,8 @@ func single_bird_step(bird: BXCADRenderer, tick: int, i: int) -> void:
 	bird.play_animation(anim_0, time)
 	root.metronome.schedule_callable(tick + 24, bird.play_animation, [anim_0 - 1, time])
 	root.metronome.schedule_callable(tick + 24, func():
+		if bird == null:
+			return
 		bird.position.x -= _STEP_LENGTH
 	)
 
@@ -283,6 +285,8 @@ func single_bird_jump(bird: BXCADRenderer, tick: int, i: int) -> void:
 	
 	root.metronome.schedule_callable(tick + 48, bird.play_animation, [anim_0 + 1, 0.45])
 	root.metronome.schedule_callable(tick + 48, func():
+		if bird == null:
+			return
 		bird.position.x -= _STEP_LENGTH * 2
 	)
 

@@ -11,21 +11,23 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine = engine as RvlTapTroupe
 	
-	engine.next_step = 96
+	root.countin_3.play()
+	engine.tappers_beat()
+	await rest_b(1)
 	
-	for i in 2:
-		engine.other_tappers_play_animation(3, root.metronome.get_spb())
-		engine.get_node("Visuals/Tapper3").play_animation(3, root.metronome.get_spb())
-		await rest_b(1)
+	engine.next_step = current_tick
+	root.countin_4.play()
+	engine.tappers_beat()
+	await rest_b(1)
 	
 	await rest_b(2)
-	engine.switch_rhythm(current_tick, 3)
+	engine.c_switch_rhythm(current_tick, 3)
 	
 	await rest_b(8)
-	engine.switch_rhythm(current_tick, 6)
+	engine.c_switch_rhythm(current_tick, 5)
 	
 	await rest_b(12)
-	engine.switch_rhythm(current_tick, 12)
+	engine.c_switch_rhythm(current_tick, 7)
 	
 	await rest_b(12)
-	engine.switch_rhythm(current_tick, 18)
+	engine.c_switch_rhythm(current_tick, 17)

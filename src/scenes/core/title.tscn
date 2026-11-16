@@ -55,6 +55,8 @@
 [ext_resource type="AudioStream" uid="uid://5rl2bdkvgfsv" path="res://assets/audio/bgm/dt5_mewmew.mp3" id="52_oliye"]
 [ext_resource type="AudioStream" uid="uid://bl7oufw7phi33" path="res://assets/audio/practice/fever/ROBOT.wav" id="52_qbx4y"]
 [ext_resource type="Script" uid="uid://bistr1fwssdfq" path="res://src/charts/rvl_screwbotfactory.gd" id="52_x4kt5"]
+[ext_resource type="AudioStream" uid="uid://c1v68hk2040jx" path="res://assets/audio/practice/fever/tutorial old 118.wav" id="54_4h10g"]
+[ext_resource type="Script" uid="uid://clx78mi4a4kfb" path="res://src/charts/tambourine.gd" id="54_las5k"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -72,6 +74,7 @@ script = ExtResource("7_paxtu")
 name = "Test remix"
 description = "A wild jumble of previous games. (No practice.)"
 id = "ntr_remix5"
+has_skill_star = true
 wavmark = SubResource("Resource_fsdx5")
 chart = ExtResource("7_epmwi")
 features = PackedStringArray("remix")
@@ -341,22 +344,43 @@ wavmark = SubResource("Resource_m0wja")
 chart = ExtResource("52_x4kt5")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_las5k"]
+script = ExtResource("10_8x5ib")
+bpm = 118.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_x4kt5"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("54_4h10g")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_las5k")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_845wn"]
+script = ExtResource("7_paxtu")
+name = "Tambourine"
+description = "Tambourine"
+id = "rvl_tambourine"
+wavmark = SubResource("Resource_x4kt5")
+chart = ExtResource("54_las5k")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [sub_resource type="Resource" id="Resource_qbx4y"]
 script = ExtResource("10_8x5ib")
 bpm = 180.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
-[sub_resource type="Resource" id="Resource_x4kt5"]
+[sub_resource type="Resource" id="Resource_3vuhf"]
 script = ExtResource("8_y1gsc")
 song = ExtResource("52_oliye")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_qbx4y")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
-[sub_resource type="Resource" id="Resource_las5k"]
+[sub_resource type="Resource" id="Resource_kq52o"]
 script = ExtResource("7_paxtu")
 name = "DELTARUNE: Cutie Mew Mew Magic"
 description = "lol"
-wavmark = SubResource("Resource_x4kt5")
+has_skill_star = true
+wavmark = SubResource("Resource_3vuhf")
 chart = ExtResource("52_m0wja")
 beats_before_song = 8.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
@@ -569,12 +593,19 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_4h10g")
 
+[node name="Tambourine" parent="ScrollContainer/VBoxContainer" unique_id=138694502 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_845wn")
+
 [node name="CutieMewMewMagic" parent="ScrollContainer/VBoxContainer" unique_id=443565032 instance=ExtResource("2_5lblj")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_las5k")
+game = SubResource("Resource_kq52o")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

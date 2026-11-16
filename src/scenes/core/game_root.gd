@@ -1,5 +1,5 @@
 ## The scene that runs a rhythm game.
-## Loads a game, plays its song and runs its chart. And more.
+## Loads a game, plays its song and runs its chart. And more.[br]
 class_name GameRoot extends Node
 
 ## Emitted when the song is finished
@@ -24,7 +24,10 @@ signal complete
 @onready var countin_2: AudioStreamPlayer = $Countin2
 @onready var countin_3: AudioStreamPlayer = $Countin3
 @onready var countin_4: AudioStreamPlayer = $Countin4
+@onready var countin_go: AudioStreamPlayer = $CountinGo
+
 @onready var cowbell: AudioStreamPlayer = $Cowbell
+
 @onready var woodblock: AudioStreamPlayer = $Woodblock
 
 var chart: Chart
