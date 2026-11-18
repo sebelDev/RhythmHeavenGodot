@@ -3,7 +3,10 @@ extends Marker2D
 
 @export var renderer: BXCADRenderer
 
+## Uses global coordinates.
 @export var offset_position: Vector2
+
+@export var index_override: int = -1
 
 @export var update_in_editor: bool = false
 
@@ -20,7 +23,7 @@ func update() -> void:
 	if part == null:
 		return
 	
-	position = Vector2(part.pos) + offset_position
+	global_position = renderer.to_global(Vector2(part.pos)) + offset_position
 	rotation_degrees = part.rotation
 	scale = part.scale
 
@@ -30,13 +33,13 @@ func set_offset() -> void:
 	if renderer == null:
 		return
 	
-	var part = renderer.get_chosen_part()
+	var part = renderer.get_chosen_part(index_override)
 	
 	if part == null:
 		print("Couldn't set offset")
 		return
 	
-	offset_position = position - Vector2(part.pos)
+	offset_position = global_position - renderer.to_global(Vector2(part.pos))
 
 
 func _ready() -> void:

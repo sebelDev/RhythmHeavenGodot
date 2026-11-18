@@ -6,9 +6,20 @@ func _ready() -> void:
 	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
 	var b = BreadFactory.new()
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_00.brcad")
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_02.brcad")
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_01.brcad")
+	'''
+	var list = [
+		"res://assets/sprites/games/rvl_monkeywatch/watch.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_00.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_01.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_02.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_eighth.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_eighth_fog.brcad",
+		"res://assets/sprites/games/rvl_monkeywatch/watch_fog.brcad"
+	]
+	
+	for x in list:
+		b.bxcad_to_resource(x)
+	'''
 
 
 func _on_quit_pressed() -> void:

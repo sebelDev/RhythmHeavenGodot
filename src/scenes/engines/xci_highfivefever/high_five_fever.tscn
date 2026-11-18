@@ -1,0 +1,98 @@
+[gd_scene format=3 uid="uid://fupjdlwf7t0s"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_gsnkw"]
+[ext_resource type="Script" uid="uid://ckvw2cxgay6u1" path="res://src/scenes/engines/xci_highfivefever/high_five_fever.gd" id="2_3skpi"]
+[ext_resource type="AudioStream" uid="uid://cxyr77m32sur5" path="res://assets/audio/sfx/xci_highfivefever/clapping.ogg" id="2_5ls1v"]
+[ext_resource type="AudioStream" uid="uid://c7mwrkpbbeq35" path="res://assets/audio/sfx/xci_highfivefever/doubleclap1.ogg" id="3_lslsf"]
+[ext_resource type="AudioStream" uid="uid://dr01m1vjgixdg" path="res://assets/audio/sfx/xci_highfivefever/doubleclap2.ogg" id="4_3skpi"]
+[ext_resource type="AudioStream" uid="uid://bl1lkvbmwx6i1" path="res://assets/audio/sfx/xci_highfivefever/doublevoice1.ogg" id="5_4ib87"]
+[ext_resource type="AudioStream" uid="uid://6vqq3aj24o2p" path="res://assets/audio/sfx/xci_highfivefever/doublevoice2.ogg" id="6_mkv10"]
+[ext_resource type="AudioStream" uid="uid://0mb5r04ic60u" path="res://assets/audio/sfx/xci_highfivefever/doublevoice3.ogg" id="7_i4uxi"]
+[ext_resource type="AudioStream" uid="uid://dsctlgxbwsj2j" path="res://assets/audio/sfx/xci_highfivefever/one.ogg" id="8_evldv"]
+[ext_resource type="AudioStream" uid="uid://cbodnr6cn6v5p" path="res://assets/audio/sfx/xci_highfivefever/two (1).ogg" id="9_4w066"]
+[ext_resource type="AudioStream" uid="uid://b148nk8en5jpj" path="res://assets/audio/sfx/xci_highfivefever/three.ogg" id="10_y1ekq"]
+[ext_resource type="AudioStream" uid="uid://cpw4o1mu6gcia" path="res://assets/audio/sfx/xci_highfivefever/stop.ogg" id="11_wdnet"]
+[ext_resource type="AudioStream" uid="uid://bbjycyx6ofq2w" path="res://assets/audio/sfx/xci_highfivefever/tripleclap1.ogg" id="12_o1yg6"]
+[ext_resource type="AudioStream" uid="uid://cllpq5mabbive" path="res://assets/audio/sfx/xci_highfivefever/tripleclap2.ogg" id="13_yit46"]
+[ext_resource type="AudioStream" uid="uid://j2g2454yykbw" path="res://assets/audio/sfx/xci_highfivefever/tripleclap3.ogg" id="14_2lhs4"]
+[ext_resource type="AudioStream" uid="uid://c7y2p7288xtpc" path="res://assets/audio/sfx/xci_highfivefever/triplevoice1.ogg" id="15_c7v4v"]
+[ext_resource type="AudioStream" uid="uid://bi67k7vgflu1p" path="res://assets/audio/sfx/xci_highfivefever/triplevoice2.ogg" id="16_7t4me"]
+[ext_resource type="AudioStream" uid="uid://db102dvmpp1uf" path="res://assets/audio/sfx/xci_highfivefever/triplevoice3.ogg" id="17_r5xur"]
+[ext_resource type="Texture2D" uid="uid://djwqavtbdrshp" path="res://assets/sprites/games/xci_highfivefever/Screenshot_Switch_High-Five_Fever.png" id="18_lslsf"]
+
+[node name="HighFiveFever" unique_id=630922295 instance=ExtResource("1_gsnkw")]
+script = ExtResource("2_3skpi")
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=2068388538]
+
+[node name="Clapping" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=458881179]
+stream = ExtResource("2_5ls1v")
+bus = &"Game0"
+
+[node name="DoubleClap1" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=458827732]
+stream = ExtResource("3_lslsf")
+bus = &"Game0"
+
+[node name="DoubleClap2" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1877714243]
+stream = ExtResource("4_3skpi")
+bus = &"Game0"
+
+[node name="DoubleVoice1" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1785435259]
+stream = ExtResource("5_4ib87")
+bus = &"Game0"
+
+[node name="DoubleVoice2" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1260229804]
+stream = ExtResource("6_mkv10")
+bus = &"Game0"
+
+[node name="DoubleVoice3" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1788096953]
+stream = ExtResource("7_i4uxi")
+bus = &"Game0"
+
+[node name="One" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1646674679]
+stream = ExtResource("8_evldv")
+bus = &"Game0"
+
+[node name="Two" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=473139159]
+stream = ExtResource("9_4w066")
+bus = &"Game0"
+
+[node name="Three" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1130848818]
+stream = ExtResource("10_y1ekq")
+bus = &"Game0"
+
+[node name="Stop" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=361284172]
+stream = ExtResource("11_wdnet")
+bus = &"Game0"
+
+[node name="TripleClap1" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=163971698]
+stream = ExtResource("12_o1yg6")
+bus = &"Game0"
+
+[node name="TripleClap2" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1921685209]
+stream = ExtResource("13_yit46")
+bus = &"Game0"
+
+[node name="TripleClap3" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1657135696]
+stream = ExtResource("14_2lhs4")
+bus = &"Game0"
+
+[node name="TripleVoice1" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=250406253]
+stream = ExtResource("15_c7v4v")
+bus = &"Game0"
+
+[node name="TripleVoice2" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=272004202]
+stream = ExtResource("16_7t4me")
+bus = &"Game0"
+
+[node name="TripleVoice3" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1165295812]
+stream = ExtResource("17_r5xur")
+bus = &"Game0"
+
+[node name="Unnecessary" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1322582879]
+stream = ExtResource("14_2lhs4")
+bus = &"Game0"
+
+[node name="ScreenshotSwitchHighFiveFever" type="Sprite2D" parent="." index="2" unique_id=445735868]
+texture = ExtResource("18_lslsf")
+centered = false

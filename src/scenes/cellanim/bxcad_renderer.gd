@@ -151,14 +151,18 @@ func get_current_sprite() -> CellSprite:
 	return sprite
 
 
-func get_chosen_part() -> CellSpritePart:
+## If [param i] == -1, custom will be used
+func get_chosen_part(i: int = -1) -> CellSpritePart:
 	
 	var sprite = get_current_sprite()
 	
 	if sprite == null:
 		return
 	
-	var part = sprite.parts.get(sprite.unk)
+	if i < 0:
+		i = sprite.unk
+	
+	var part = sprite.parts.get(i)
 	
 	return part
 
@@ -208,7 +212,11 @@ func _draw() -> void:
 			draw_scale.y *= -1
 			draw_position += Vector2(0.0, region_size.y).rotated(draw_rotation).rotated(deg_to_rad(sprite_rotation)) * sprite_scale
 		
-		#var old_scale = draw_scale
+		# 180 degrees
+		if sprite_scale.x < 0:
+			draw_rotation += PI
+		if sprite_scale.y < 0:
+			draw_rotation += PI
 		
 		draw_set_transform(
 			draw_position, 
@@ -224,12 +232,17 @@ func _draw() -> void:
 		)
 		
 		if show_outline:
+			draw_set_transform(
+				draw_position, 
+				draw_rotation + deg_to_rad(sprite_rotation),
+				Vector2(1.0, 1.0)
+			)
 			draw_rect(
 				Rect2(Vector2(-2, -2), Vector2(4, 4)),
 				Color(1.0, 0.0, 0.0),
 			)
 			draw_rect(
-				Rect2(Vector2.ZERO, region_size),
+				Rect2(Vector2.ZERO, region_size * draw_scale),
 				Color(1.0, 0.0, 0.0),
 				false,
 				1.0

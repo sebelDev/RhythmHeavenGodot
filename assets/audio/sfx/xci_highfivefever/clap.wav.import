@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dm1djrdeofh8l"
-path="res://.godot/imported/clap.wav-ca0808e8d3a408fab6360888c25da48d.sample"
+path="res://.godot/imported/clap.wav-afd37ddcbc67a0c6181500932394e80f.sample"
 
 [deps]
 
-source_file="res://assets/audio/common/clap.wav"
-dest_files=["res://.godot/imported/clap.wav-ca0808e8d3a408fab6360888c25da48d.sample"]
+source_file="res://assets/audio/sfx/xci_highfivefever/clap.wav"
+dest_files=["res://.godot/imported/clap.wav-afd37ddcbc67a0c6181500932394e80f.sample"]
 
 [params]
 

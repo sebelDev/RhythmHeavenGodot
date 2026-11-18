@@ -55,8 +55,10 @@
 [ext_resource type="AudioStream" uid="uid://5rl2bdkvgfsv" path="res://assets/audio/bgm/dt5_mewmew.mp3" id="52_oliye"]
 [ext_resource type="AudioStream" uid="uid://bl7oufw7phi33" path="res://assets/audio/practice/fever/ROBOT.wav" id="52_qbx4y"]
 [ext_resource type="Script" uid="uid://bistr1fwssdfq" path="res://src/charts/rvl_screwbotfactory.gd" id="52_x4kt5"]
+[ext_resource type="Texture2D" uid="uid://co3kueoktwgp2" path="res://assets/sprites/menu/icons/icn_rvl_screwbotfactory.png" id="53_845wn"]
 [ext_resource type="AudioStream" uid="uid://c1v68hk2040jx" path="res://assets/audio/practice/fever/tutorial old 118.wav" id="54_4h10g"]
 [ext_resource type="Script" uid="uid://clx78mi4a4kfb" path="res://src/charts/tambourine.gd" id="54_las5k"]
+[ext_resource type="Texture2D" uid="uid://cl5365dlesg28" path="res://assets/sprites/menu/icons/icn_rvl_tambourine.png" id="55_u0klp"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -337,6 +339,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_4h10g"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("53_845wn")
 name = "Screwbot Factory"
 description = "Robot assembly is a precise task. You'll need to tighten the final screw just the right amount."
 id = "rvl_screwbotfactory"
@@ -357,6 +360,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_845wn"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("55_u0klp")
 name = "Tambourine"
 description = "Tambourine"
 id = "rvl_tambourine"

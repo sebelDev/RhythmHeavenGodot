@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="BRCAD" format=3 uid="uid://bfya2p16vvtm2"]
+
+[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_mbymt"]
+[ext_resource type="Script" uid="uid://dlofjgp4xcn2e" path="res://src/scripts/bxcad/animation_step.gd" id="2_ng4h4"]
+[ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://src/scripts/bxcad/brcad.gd" id="3_mytxg"]
+[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="4_3ydjv"]
+[ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="5_ca3m8"]
+[ext_resource type="Texture2D" uid="uid://cbk1mpuwrxb0o" path="res://assets/sprites/games/rvl_monkeywatch/cellanim.tpl-6.png" id="6_ng4h4"]
+
+[sub_resource type="Resource" id="Resource_muri7"]
+script = ExtResource("2_ng4h4")
+duration = 4
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_p4meg"]
+script = ExtResource("1_mbymt")
+steps = Array[ExtResource("2_ng4h4")]([SubResource("Resource_muri7")])
+
+[sub_resource type="Resource" id="Resource_acp35"]
+script = ExtResource("5_ca3m8")
+texture_pos = Rect2i(8, 8, 8, 8)
+pos = Vector2i(508, 508)
+scale = Vector2(1, 1)
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_bg8ms"]
+script = ExtResource("4_3ydjv")
+parts = Array[ExtResource("5_ca3m8")]([SubResource("Resource_acp35")])
+parts_count = 1
+
+[resource]
+script = ExtResource("3_mytxg")
+spritesheet_num = 6
+sprite_count = 1
+sprites = Array[ExtResource("4_3ydjv")]([SubResource("Resource_bg8ms")])
+animations = Array[ExtResource("1_mbymt")]([SubResource("Resource_p4meg")])
+timestamp = 20100312
+texture_width = 64
+texture_height = 64
+texture = ExtResource("6_ng4h4")

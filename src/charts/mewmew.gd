@@ -23,6 +23,8 @@ func setup():
 		"tambourine": load("res://src/scenes/engines/rvl_tambourine/tambourine_type_00.tscn"),
 		"screwbots": load("res://src/scenes/engines/rvl_screwbotfactory/screwbot_factory_type_00.tscn"),
 		"germaerobics": load("res://src/scenes/engines/xci_germaerobics/germ_aerobics.tscn"),
+		"doubledate": load("res://src/scenes/engines/rvl_doubledate/double_date.tscn"),
+		"fruitflex": load("res://src/scenes/engines/xci_fruitflex/fruit_flex.tscn")
 	}
 
 
@@ -165,7 +167,9 @@ func run(engine: GameEngine = null) -> void:
 	root.input_tracker.set_skill_star(current_tick, 48*8)
 	engine.c_spawn_robot(current_tick)
 	
-	await rest_b(11)
+	await rest_b(10)
+	root.countin_2.play()
+	await rest_b(1)
 	
 	engine.queue_free()
 	engine = preloads.get("taptroupe").instantiate()
@@ -180,7 +184,7 @@ func run(engine: GameEngine = null) -> void:
 	engine.next_step = current_tick
 	await rest_b(12)
 	
-	engine.c_switch_rhythm(current_tick, 12)
+	engine.c_switch_rhythm(current_tick, 13)
 	
 	await rest_b(12)
 	
@@ -188,7 +192,7 @@ func run(engine: GameEngine = null) -> void:
 	
 	await rest_b(12)
 	
-	engine.c_switch_rhythm(current_tick, 9)
+	engine.c_switch_rhythm(current_tick, 8)
 	
 	await rest_b(8)
 	await rest(24)
@@ -348,9 +352,40 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_fast(current_tick)
 	await rest_b(4)
 	engine.c_fast(current_tick)
-	await rest_b(2)
+	await rest_b(4)
 	engine.c_fast(current_tick)
-	await rest_b(3)
+	await rest_b(6)
 	engine.c_stop_aerobics(current_tick)
+	
+	await rest_b(4)
+	
+	engine.queue_free()
+	engine = preloads.get("fruitflex").instantiate() as XciFruitFlex
+	engine.root = root
+	root.main_viewport_container.resize_to_engine(engine)
+	root.main_viewport_container.viewport.add_child(engine)
+	
+	engine.c_lemon(current_tick)
+	
+	await rest_b(4)
+	
+	engine.c_lemon(current_tick)
+	
+	await rest_b(4)
+	
+	engine.queue_free()
+	engine = preloads.get("doubledate").instantiate() as RvlDoubleDate
+	engine.root = root
+	root.main_viewport_container.resize_to_engine(engine)
+	root.main_viewport_container.viewport.add_child(engine)
+	
+	engine.c_basketball(current_tick, 96)
+	await rest_b(3)
+	engine.c_basketball(current_tick, 96)
+	
+	await rest_b(3)
+	engine.c_football(current_tick, 72)
+	await rest_b(6)
+	engine.c_football(current_tick, 72)
 	
 	print("Chart ended")

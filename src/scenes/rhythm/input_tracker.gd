@@ -287,6 +287,17 @@ func process_button(action: String, engine: GameEngine = null, type: Cue.InputTy
 	return responses
 
 
+func get_cues_of_engine(engine: GameEngine) -> Array[Cue]:
+	
+	var result: Array[Cue] = []
+	
+	for c in cues:
+		if c.engine == engine:
+			result.append(c)
+	
+	return result
+
+
 ## Returns a list of [Cue]s at [param tick].[br]
 ## If [param engine] is specified, only cues of that engine will be returned.
 func get_cues_at(tick: int, engine: GameEngine = null) -> Array[Cue]:

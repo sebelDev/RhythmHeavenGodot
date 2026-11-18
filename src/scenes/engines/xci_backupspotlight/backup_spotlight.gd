@@ -6,22 +6,30 @@ var _player_side: int = 0
 var _player_posing := false
 
 ## Side the other dancers are on.
-var _others_side: int = 0:
-	set(value):
-		_others_side = value
-		$Label.text = str(value)
+var _others_side: int = 0
 
 var next_step: int = -1
 var stop_step: int = -1
 var step_i: int = 0
 
 var step_side: int = 0
-var side_changed: bool = false
 
 var _voice_volume: float = 1.0
 
 ## -1 means none. 0 means posing. 1 means dancing.
 var rhythm = -1
+
+
+func get_side_at_tick(tick: int) -> int:
+	
+	var side: int = _others_side
+	
+	for c in root.input_tracker.get_cues_of_engine(self):
+		if c.metadata.get("type") == "Turn":
+			side = c.metadata.get("side")
+	
+	return side * -1
+
 
 ## Starts posing. [param tick] must be the current tick for this to work properly.[br]
 ## The first rest is 2 beats after this is called[br]. The first input is 3 beats after this is called.
@@ -58,8 +66,7 @@ func c_start_dance(tick: int) -> void:
 		for i in (tick + 48 - next_step)/48:
 			single_step()
 	
-	#step_side *= -1
-	_voice_volume = 1.0
+	step_side = get_side_at_tick(tick + 96)
 	
 	$Sounds/Dan00.play()
 	play_directional_sign()
@@ -78,7 +85,7 @@ func c_countout(tick: int) -> void:
 	root.metronome.schedule_callable(tick+24, func():
 		_voice_volume = 0.0
 	)
-	root.metronome.schedule_callable(tick+48, $Sounds/VoiceStopThree.play)
+	root.metronome.schedule_callable(tick+44, $Sounds/VoiceStopThree.play)
 	root.metronome.schedule_callable(tick+96, $Sounds/VoiceStopTwo.play)
 	root.metronome.schedule_callable(tick+144, $Sounds/VoiceStopOne.play)
 	root.metronome.schedule_callable(tick+192, $Sounds/VoiceStopBrake.play)
@@ -87,6 +94,14 @@ func c_countout(tick: int) -> void:
 
 ## The first sound is 24 (unswung) ticks after this is called.
 func c_flashy_move(tick: int) -> void:
+	
+	# Step until reaching tick before changing step related values.
+	if rhythm == 0:
+		for i in (tick + 48 - next_step)/48:
+			single_step()
+	if rhythm == 1:
+		for i in (tick + 48 - next_step)/48:
+			single_step()
 	
 	_voice_volume = 0.0
 	
@@ -101,9 +116,7 @@ func c_flashy_move(tick: int) -> void:
 		_voice_volume = 1.0
 	)
 	
-	step_side *= -1
-	side_changed = true
-	
+	step_side = get_side_at_tick(tick+96+24)
 	create_turn_input(tick+96+24, step_side)
 	create_pose_input(tick+144)
 	
@@ -136,9 +149,9 @@ func play_hai_voice(volume_linear: float) -> void:
 
 func play_directional_sign() -> void:
 	
-	if step_side == 1:
+	if get_side_at_tick(root.metronome.tick) == -1:
 		$Sounds/SignRight.play()
-	elif step_side == -1:
+	else:
 		$Sounds/SignLeft.play()
 
 
@@ -181,6 +194,7 @@ func create_pose_input(tick: int) -> void:
 	
 	var cue = InputTracker.Cue.new(tick, on_pose_input, on_miss, self)
 	cue.label = "Pose"
+	cue.metadata = {"type": "Pose"}
 	root.input_tracker.cues.append(cue)
 
 
@@ -196,6 +210,7 @@ func create_turn_input(tick: int, side: int) -> void:
 	
 	var cue = InputTracker.Cue.new(tick, on_turn_input, on_turn_miss, self, InputTracker.Cue.InputType.PRESS, [action])
 	cue.label = "Turn" + action
+	cue.metadata = {"type": "Turn", "side": side}
 	root.input_tracker.cues.append(cue)
 	
 	root.metronome.schedule_callable(tick, func():
@@ -210,9 +225,6 @@ func single_step() -> void:
 	if _voice_volume > 0.0:
 		_voice_volume -= 0.125
 	
-	if rhythm == 0 and step_side == 0:
-		step_side = 1
-	
 	# Second beat.
 	if step_i % 2 == 0:
 		
@@ -220,14 +232,10 @@ func single_step() -> void:
 			_player_posing = false
 			
 		root.metronome.schedule_callable(next_step, play_hai_voice, [_voice_volume])
-		side_changed = false
 		create_pose_input(next_step)
 	elif rhythm == 1:
+		step_side = get_side_at_tick(next_step)
 		create_turn_input(next_step, step_side)
-	
-	if !side_changed:
-		step_side = -_others_side
-		side_changed = true
 	
 	step_i += 1
 	
@@ -235,10 +243,11 @@ func single_step() -> void:
 		rhythm = -1
 		step_i = 0
 		next_step = -1
-		if rhythm == 1: step_side *= -1
 
 
 func engine_process() -> void:
+	
+	$Label.text = str(_others_side) + ", next: " + str(step_side)
 	
 	if next_step < 0:
 		return

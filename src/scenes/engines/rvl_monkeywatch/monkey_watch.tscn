@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cb1262ayq18ri"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_7rk8m"]
+[ext_resource type="Script" uid="uid://cbty8ohb1yatb" path="res://src/scenes/engines/rvl_monkeywatch/monkey_watch.gd" id="2_3tlta"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="3_egax4"]
+[ext_resource type="Resource" uid="uid://dpra6hatptkv1" path="res://assets/sprites/games/rvl_monkeywatch/watch.tres" id="4_35t5s"]
+[ext_resource type="Resource" uid="uid://dcxfqlkh57po" path="res://assets/sprites/games/rvl_monkeywatch/watch_bg_00.tres" id="5_35t5s"]
+[ext_resource type="Resource" uid="uid://bfya2p16vvtm2" path="res://assets/sprites/games/rvl_monkeywatch/watch_bg_02.tres" id="7_7j04w"]
+[ext_resource type="Resource" uid="uid://c2jqfq4xeo361" path="res://assets/sprites/games/rvl_monkeywatch/watch_bg_01.tres" id="7_7v40g"]
+[ext_resource type="Resource" uid="uid://lqb7khtlw8jd" path="res://assets/sprites/games/rvl_monkeywatch/watch_eighth.tres" id="8_7j04w"]
+[ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="8_iur7w"]
+
+[node name="MonkeyWatch" unique_id=630922295 instance=ExtResource("1_7rk8m")]
+script = ExtResource("2_3tlta")
+
+[node name="Visuals" type="Node2D" parent="." index="1" unique_id=2008124241]
+
+[node name="Camera" type="Camera2D" parent="Visuals" index="0" unique_id=149484540]
+unique_name_in_owner = true
+
+[node name="WatchBG00" parent="Visuals" index="1" unique_id=497868927 instance=ExtResource("3_egax4")]
+position = Vector2(-2243, -139)
+bxcad = ExtResource("5_35t5s")
+render_mode = 1
+
+[node name="WatchBG01" parent="Visuals" index="2" unique_id=1409850679 instance=ExtResource("3_egax4")]
+position = Vector2(-96, -284)
+bxcad = ExtResource("7_7v40g")
+index = 1
+render_mode = 1
+
+[node name="WatchBG02" parent="Visuals" index="3" unique_id=2101970422 instance=ExtResource("3_egax4")]
+position = Vector2(1373, -146)
+bxcad = ExtResource("7_7j04w")
+
+[node name="Hand" parent="Visuals" index="4" unique_id=1553359997 instance=ExtResource("3_egax4")]
+position = Vector2(-451, -309)
+bxcad = ExtResource("4_35t5s")
+index = 2
+frame = 40.0
+render_mode = 1
+show_outline = true
+
+[node name="Shadow" parent="Visuals/Hand" index="0" unique_id=734731533 instance=ExtResource("3_egax4")]
+show_behind_parent = true
+position = Vector2(16, 16)
+bxcad = ExtResource("4_35t5s")
+index = 3
+frame = 40.0
+render_mode = 1
+
+[node name="UnkAttach" parent="Visuals/Hand" index="1" unique_id=94454230 node_paths=PackedStringArray("renderer") instance=ExtResource("8_iur7w")]
+position = Vector2(937, 520)
+rotation = 1.5707964
+renderer = NodePath("..")
+offset_position = Vector2(1211, 1064)
+index_override = 1
+
+[node name="Monkey" parent="Visuals/Hand/UnkAttach" index="0" unique_id=548667547 instance=ExtResource("3_egax4")]
+show_behind_parent = true
+position = Vector2(-509, -515)
+bxcad = ExtResource("4_35t5s")
+index = 8
+frame = 28.0
+render_mode = 1
+
+[node name="WatchEighth" parent="Visuals" index="5" unique_id=1642644876 instance=ExtResource("3_egax4")]
+position = Vector2(-1129, -390)
+bxcad = ExtResource("8_7j04w")
+index = 38
+render_mode = 1

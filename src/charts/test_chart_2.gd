@@ -89,4 +89,7 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_flashy_move(current_tick)
 	await rest_b(3)
 	engine.c_start_posing(current_tick)
-	await rest_b(8)
+	await rest_b(7)
+	engine.c_flashy_move(current_tick)
+	await rest_b(3)
+	engine.c_countout(current_tick)
