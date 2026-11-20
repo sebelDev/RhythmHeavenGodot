@@ -60,6 +60,9 @@
 [ext_resource type="Script" uid="uid://clx78mi4a4kfb" path="res://src/charts/tambourine.gd" id="54_las5k"]
 [ext_resource type="Texture2D" uid="uid://cl5365dlesg28" path="res://assets/sprites/menu/icons/icn_rvl_tambourine.png" id="55_u0klp"]
 [ext_resource type="Script" uid="uid://dgxi8oi720e7q" path="res://src/charts/board_meeting.gd" id="60_3vuhf"]
+[ext_resource type="AudioStream" uid="uid://bfohhjdisrdq0" path="res://assets/audio/practice/groove/tutorial_common_D_13_bpm118.cwv.wav" id="61_kq52o"]
+[ext_resource type="Script" uid="uid://d1ri23sr6j2xx" path="res://src/charts/flutterspeed.gd" id="61_sqgfv"]
+[ext_resource type="AudioStream" uid="uid://cvb3fq26sl3vf" path="res://assets/audio/practice/fever/KURUKURU.wav" id="61_uw7b7"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -390,12 +393,42 @@ chart = ExtResource("52_m0wja")
 beats_before_song = 8.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_7ifmg"]
+script = ExtResource("10_8x5ib")
+bpm = 170.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_b6ncg"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("61_uw7b7")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_7ifmg")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
 [sub_resource type="Resource" id="Resource_6xftm"]
 script = ExtResource("7_paxtu")
 name = "Board Meeting"
 id = "rvl_boardmeeting"
-wavmark = SubResource("Resource_x4kt5")
+wavmark = SubResource("Resource_b6ncg")
 chart = ExtResource("60_3vuhf")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_f40y7"]
+script = ExtResource("10_8x5ib")
+bpm = 118.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_wbu5h"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("61_kq52o")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_f40y7")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_4ofpq"]
+script = ExtResource("7_paxtu")
+name = "Flutter Speed"
+id = "xci_flutterspeed"
+wavmark = SubResource("Resource_wbu5h")
+chart = ExtResource("61_sqgfv")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -626,6 +659,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_6xftm")
+
+[node name="FlutterSpeed" parent="ScrollContainer/VBoxContainer" unique_id=90588622 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_4ofpq")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

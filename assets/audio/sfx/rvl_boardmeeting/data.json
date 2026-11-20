@@ -1,0 +1,233 @@
+{
+  "id": "boardMeetingEn",
+  "name": "Board Meeting",
+  "series": "fever",
+  "language": "en",
+  "group": "Board Meeting",
+  "groupDefault": true,
+  "objects": [
+	{
+	  "type": "cue",
+	  "id": "*/startPrepare",
+	  "name": "start - prepare",
+	  "deprecatedIDs": [
+        "boardMeeting/startPrepare"
+	  ],
+	  "subtext": "",
+	  "duration": 1.0
+	},
+	{
+	  "type": "cue",
+	  "id": "*/spin1",
+	  "name": "spin - 1",
+	  "deprecatedIDs": [
+		"boardMeeting/spin1Loop",
+        "boardMeetingEn/spin1Loop"
+	  ],
+	  "subtext": "",
+	  "duration": 1.0,
+	  "stretchable": true,
+	  "loops": true,
+	  "loopStart": 1.264,
+	  "loopEnd": 2.308
+	},
+	{
+	  "type": "cue",
+	  "id": "*/spin2",
+	  "name": "spin - 2",
+	  "deprecatedIDs": [
+		"boardMeeting/spin2Loop",
+        "boardMeetingEn/spin2Loop"
+	  ],
+	  "subtext": "",
+	  "duration": 1.0,
+	  "stretchable": true,
+	  "loops": true,
+	  "loopStart": 1.322,
+	  "loopEnd": 2.656
+	},
+	{
+	  "type": "cue",
+	  "id": "*/spin3",
+	  "name": "spin - 3",
+	  "deprecatedIDs": [
+		"boardMeetingEn/spin3Loop",
+        "boardMeeting/spin3Loop"
+	  ],
+	  "subtext": "",
+	  "duration": 1.0,
+	  "stretchable": true,
+	  "loops": true,
+	  "loopStart": 1.168,
+	  "loopEnd": 2.588
+	},
+	{
+	  "type": "cue",
+	  "id": "*/spin4",
+	  "name": "spin - 4",
+	  "deprecatedIDs": [
+		"boardMeetingEn/spin4Loop",
+        "boardMeeting/spin4Loop"
+	  ],
+	  "subtext": "",
+	  "duration": 1.0,
+	  "stretchable": true,
+	  "loops": true,
+	  "loopStart": 1.754,
+	  "loopEnd": 2.788
+	},
+	{
+	  "type": "cue",
+	  "id": "*/stop1",
+	  "name": "stop - 1",
+	  "deprecatedIDs": [],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "cue",
+	  "id": "*/stop2",
+	  "name": "stop - 2",
+	  "deprecatedIDs": [],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "cue",
+	  "id": "*/stop3",
+	  "name": "stop - 3",
+	  "deprecatedIDs": [],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "cue",
+	  "id": "*/stop4",
+	  "name": "stop - 4",
+	  "deprecatedIDs": [
+		"boardMeeting/stopPlayer",
+        "boardMeetingEn/stopPlayer"
+	  ],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "cue",
+	  "id": "*/chair",
+	  "name": "chairs - spinning",
+	  "deprecatedIDs": [],
+	  "subtext": "",
+	  "duration": 1.0,
+	  "stretchable": true,
+	  "loops": true,
+	  "loopStart": 1.543,
+	  "loopEnd": 3.073
+	},
+	{
+	  "type": "cue",
+	  "id": "*/one",
+	  "name": "assistant - 1",
+	  "deprecatedIDs": [
+		"boardMeetingEn/abStop1",
+        "boardMeeting/abStop1"
+	  ],
+	  "subtext": "",
+	  "duration": 0.66667
+	},
+	{
+	  "type": "cue",
+	  "id": "*/two",
+	  "name": "assistant - 2",
+	  "deprecatedIDs": [
+		"boardMeetingEn/abStop2",
+        "boardMeeting/abStop2"
+	  ],
+	  "subtext": "",
+	  "duration": 0.33333
+	},
+	{
+	  "type": "cue",
+	  "id": "*/three",
+	  "name": "assistant - 3",
+	  "deprecatedIDs": [
+		"boardMeetingEn/abStop3",
+        "boardMeeting/abStop3"
+	  ],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "cue",
+	  "id": "*/stopAll",
+	  "name": "stop - all",
+	  "deprecatedIDs": [
+		"boardMeeting/abStop4",
+        "boardMeetingEn/abStop4"
+	  ],
+	  "subtext": "",
+	  "duration": 0.5
+	},
+	{
+	  "type": "pattern",
+	  "id": "*_assistantStop",
+	  "name": "assistant - stop",
+	  "deprecatedIDs": [
+		"boardMeeting_assistant",
+        "boardMeetingEn_assistant"
+	  ],
+	  "cues": [
+		{
+		  "id": "*/one",
+		  "beat": 0.0
+		},
+		{
+		  "id": "*/two",
+		  "beat": 0.66667
+		},
+		{
+		  "id": "*/three",
+		  "beat": 1.0
+		},
+		{
+		  "id": "*/stopAll",
+		  "beat": 2.0
+		}
+	  ],
+	  "subtext": ""
+	},
+	{
+	  "type": "pattern",
+	  "id": "*_spinAll",
+	  "name": "spin - all",
+	  "deprecatedIDs": [],
+	  "stretchable": true,
+	  "cues": [
+		{
+		  "id": "*/spin1",
+		  "beat": 0.0
+		},
+		{
+		  "id": "*/spin2",
+		  "beat": 0.0,
+		  "track": 1
+		},
+		{
+		  "id": "*/spin3",
+		  "beat": 0.0,
+		  "track": 2
+		},
+		{
+		  "id": "*/spin4",
+		  "beat": 0.0,
+		  "track": 3
+		},
+		{
+		  "id": "*/chair",
+		  "beat": 0.0,
+		  "track": 4
+		}
+	  ],
+	  "subtext": ""
+	}
+  ]
+}

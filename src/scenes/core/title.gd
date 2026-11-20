@@ -5,16 +5,12 @@ func _ready() -> void:
 	$HSlider.value = AudioServer.get_bus_volume_linear(0)
 	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
-	var b = BreadFactory.new()
 	'''
+	var b = BreadFactory.new()
 	var list = [
-		"res://assets/sprites/games/rvl_monkeywatch/watch.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_00.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_01.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_bg_02.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_eighth.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_eighth_fog.brcad",
-		"res://assets/sprites/games/rvl_monkeywatch/watch_fog.brcad"
+		"res://assets/sprites/games/rvl_boardmeeting/rotation.brcad",
+		"res://assets/sprites/games/rvl_boardmeeting/rotation_bg.brcad",
+		"res://assets/sprites/games/rvl_boardmeeting/secretary_00.brcad",
 	]
 	
 	for x in list:
