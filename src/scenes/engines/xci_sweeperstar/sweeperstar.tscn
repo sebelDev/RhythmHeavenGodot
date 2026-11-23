@@ -1,0 +1,125 @@
+[gd_scene format=3 uid="uid://vjs4bpttbad2"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_sjvc6"]
+[ext_resource type="Script" uid="uid://wwenw275c84q" path="res://src/scenes/engines/xci_sweeperstar/sweeperstar.gd" id="2_wemx4"]
+[ext_resource type="AudioStream" uid="uid://cq4cblmdr16te" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_brush_cool_00.fj.cwv.wav" id="3_hxumr"]
+[ext_resource type="AudioStream" uid="uid://bl7y6sjpa1ui0" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_brush_cool_01.fj.cwv.wav" id="4_hoh5h"]
+[ext_resource type="AudioStream" uid="uid://cjy86ijil0sjy" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_brush_cool_02.fj.cwv.wav" id="5_q427r"]
+[ext_resource type="AudioStream" uid="uid://bswj061dy6fvd" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_brush_not_cool_00.fj.cwv.wav" id="6_hv1ib"]
+[ext_resource type="AudioStream" uid="uid://d4jxlsq357tu1" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_finish_cool_00.fj.cwv.wav" id="7_ix20v"]
+[ext_resource type="AudioStream" uid="uid://b3wgpkaxafph6" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_finish_not_cool_00.fj.cwv.wav" id="8_grf43"]
+[ext_resource type="AudioStream" uid="uid://csv4vwrxpws7c" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_hit_hard_00.fj.cwv.wav" id="9_jxba2"]
+[ext_resource type="AudioStream" uid="uid://dlhvlil0j24hi" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_hit_hard_01.fj.cwv.wav" id="10_bv1i0"]
+[ext_resource type="AudioStream" uid="uid://d35iqy7ye4hli" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_hit_hard_02.fj.cwv.wav" id="11_wyo78"]
+[ext_resource type="AudioStream" uid="uid://bgfqrfdbqitf7" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_hit_soft_00.fj.cwv.wav" id="12_3y0hs"]
+[ext_resource type="AudioStream" uid="uid://gcuyg1vpy8k0" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_3_time_00.fj.cwv.wav" id="13_xk0ut"]
+[ext_resource type="AudioStream" uid="uid://whi8idev3jjp" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_3_time_01.fj.cwv.wav" id="14_mmoq5"]
+[ext_resource type="AudioStream" uid="uid://bpvhi7ogyxbgs" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_break_00.fj.cwv.wav" id="15_2y676"]
+[ext_resource type="AudioStream" uid="uid://bmpog28ss75y0" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_break_01.fj.cwv.wav" id="16_chv1m"]
+[ext_resource type="AudioStream" uid="uid://b5wqernd721lj" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_break_02.fj.cwv.wav" id="17_wbs0n"]
+[ext_resource type="AudioStream" uid="uid://7rad75idjds1" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_start_00.fj.cwv.wav" id="18_6smca"]
+[ext_resource type="AudioStream" uid="uid://brtukbwg6fuvf" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_start_01.fj.cwv.wav" id="19_umtot"]
+[ext_resource type="AudioStream" uid="uid://dfthin0yd4kr5" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_turn_00.fj.cwv.wav" id="20_j4n1b"]
+[ext_resource type="AudioStream" uid="uid://dkt65h7arcq1o" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_sign_turn_01.fj.cwv.wav" id="21_giwg5"]
+[ext_resource type="AudioStream" uid="uid://cljov507fa4v3" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_turn_cool_00.fj.cwv.wav" id="22_7iavk"]
+[ext_resource type="AudioStream" uid="uid://bc0kk5c3hp1dm" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_turn_not_cool_00.fj.cwv.wav" id="23_0bxbx"]
+[ext_resource type="AudioStream" uid="uid://chn024dmsv4fc" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_00.fj.cwv.wav" id="24_uqu4m"]
+[ext_resource type="AudioStream" uid="uid://gu7va38k6for" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_01.fj.cwv.wav" id="25_vbash"]
+
+[node name="SweeperStar" unique_id=630922295 instance=ExtResource("1_sjvc6")]
+script = ExtResource("2_wemx4")
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1157549790]
+
+[node name="BrushCool00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1554591583]
+stream = ExtResource("3_hxumr")
+bus = &"Game0"
+
+[node name="BrushCool01" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=1759919212]
+stream = ExtResource("4_hoh5h")
+bus = &"Game0"
+
+[node name="BrushCool02" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=572554849]
+stream = ExtResource("5_q427r")
+bus = &"Game0"
+
+[node name="BrushNotCool00" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=2117647766]
+stream = ExtResource("6_hv1ib")
+bus = &"Game0"
+
+[node name="FinishCool" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=518887480]
+stream = ExtResource("7_ix20v")
+bus = &"Game0"
+
+[node name="FinishNotCool" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=366230076]
+stream = ExtResource("8_grf43")
+bus = &"Game0"
+
+[node name="HitHard00" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1531214165]
+stream = ExtResource("9_jxba2")
+bus = &"Game0"
+
+[node name="HitHard01" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=118744024]
+stream = ExtResource("10_bv1i0")
+bus = &"Game0"
+
+[node name="HitHard02" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=1318356080]
+stream = ExtResource("11_wyo78")
+bus = &"Game0"
+
+[node name="HitSoft" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1207982049]
+stream = ExtResource("12_3y0hs")
+max_polyphony = 4
+bus = &"Game0"
+
+[node name="Sign3Time00" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1611060659]
+stream = ExtResource("13_xk0ut")
+bus = &"Game0"
+
+[node name="Sign3Time01" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=285925191]
+stream = ExtResource("14_mmoq5")
+bus = &"Game0"
+
+[node name="SignBreak00" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=280835782]
+stream = ExtResource("15_2y676")
+bus = &"Game0"
+
+[node name="SignBreak01" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1226916522]
+stream = ExtResource("16_chv1m")
+bus = &"Game0"
+
+[node name="SignBreak02" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1860044061]
+stream = ExtResource("17_wbs0n")
+bus = &"Game0"
+
+[node name="SignStart00" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1007103772]
+stream = ExtResource("18_6smca")
+bus = &"Game0"
+
+[node name="SignStart01" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=731912877]
+stream = ExtResource("19_umtot")
+bus = &"Game0"
+
+[node name="SignTurn00" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=1646602329]
+stream = ExtResource("20_j4n1b")
+bus = &"Game0"
+
+[node name="SignTurn01" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=1436997548]
+stream = ExtResource("21_giwg5")
+bus = &"Game0"
+
+[node name="TurnCool" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=1520540519]
+stream = ExtResource("22_7iavk")
+bus = &"Game0"
+
+[node name="TurnNotCool" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=593327368]
+stream = ExtResource("23_0bxbx")
+bus = &"Game0"
+
+[node name="VoiceBrush00" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=678173982]
+stream = ExtResource("24_uqu4m")
+bus = &"Game0"
+
+[node name="VoiceBrush01" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=149596845]
+stream = ExtResource("25_vbash")
+bus = &"Game0"

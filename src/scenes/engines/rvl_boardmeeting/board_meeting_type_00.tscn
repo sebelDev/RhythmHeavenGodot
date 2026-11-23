@@ -49,6 +49,7 @@ frame = 30.0
 render_mode = 1
 
 [node name="Shadow" parent="Visuals/Secretary" index="0" unique_id=2088087914 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
 position = Vector2(1, 59)
 bxcad = ExtResource("19_n3kjd")
 index = 15

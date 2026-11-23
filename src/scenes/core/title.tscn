@@ -63,6 +63,7 @@
 [ext_resource type="AudioStream" uid="uid://bfohhjdisrdq0" path="res://assets/audio/practice/groove/tutorial_common_D_13_bpm118.cwv.wav" id="61_kq52o"]
 [ext_resource type="Script" uid="uid://d1ri23sr6j2xx" path="res://src/charts/flutterspeed.gd" id="61_sqgfv"]
 [ext_resource type="AudioStream" uid="uid://cvb3fq26sl3vf" path="res://assets/audio/practice/fever/KURUKURU.wav" id="61_uw7b7"]
+[ext_resource type="Script" uid="uid://dlxnmgl4nnf0t" path="res://src/charts/sweeperstar.gd" id="64_7ifmg"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -414,7 +415,7 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_f40y7"]
 script = ExtResource("10_8x5ib")
-bpm = 118.0
+bpm = 126.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_wbu5h"]
@@ -429,6 +430,20 @@ name = "Flutter Speed"
 id = "xci_flutterspeed"
 wavmark = SubResource("Resource_wbu5h")
 chart = ExtResource("61_sqgfv")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_uxjnq"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("44_uet6c")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_f40y7")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_uw7b7"]
+script = ExtResource("7_paxtu")
+name = "Sweeper Star"
+id = "xci_sweeperstar"
+wavmark = SubResource("Resource_uxjnq")
+chart = ExtResource("64_7ifmg")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -666,6 +681,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_4ofpq")
+
+[node name="SweeperStar" parent="ScrollContainer/VBoxContainer" unique_id=715921092 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_uw7b7")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

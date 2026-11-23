@@ -46,6 +46,9 @@ func on_miss(cue) -> void:
 	if spin_state[player_i] == false:
 		return
 	
+	if cue != null:
+		secretary_face.play_animation(4, root.metronome.get_spb() * 2.0)
+	
 	spin_state[player_i] = false
 	get_node("Sounds/Spin" + str(player_i)).stop()
 	
