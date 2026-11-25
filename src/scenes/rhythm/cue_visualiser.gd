@@ -33,7 +33,7 @@ func _draw() -> void:
 	
 	var beat_width = size.x / beats_visible
 	for i in beats_visible + 1:
-		var x = (i * beat_width) - (fmod(metronome.beat, 1) * beat_width) + x_offset
+		var x = (i * beat_width) - (fmod(metronome.beat, 1) * beat_width) + x_offset - 6.0
 		
 		if x < 0.0 or x > size.x:
 			continue
@@ -41,13 +41,26 @@ func _draw() -> void:
 		draw_rect(Rect2(x-1, 0, 2, size.y), Color.DARK_GRAY)
 		
 		var beat = floori(metronome.beat) + i
-		draw_string(font, Vector2(x, -size.y), str(beat), HORIZONTAL_ALIGNMENT_CENTER)
+		draw_string(font, Vector2(x, 16.0), str(beat), HORIZONTAL_ALIGNMENT_LEFT)
+	
+	# Draw callables as triangles
+	for tick in metronome.schedule:
+		var x = (float(tick)/48.0*beat_width) - (metronome.beat * beat_width) + x_offset
+		if x < 0.0 or x > size.x:
+			continue
+		
+		var y = 0.0
+		for c in metronome.schedule.get(tick):
+			var size = 12.0
+			draw_rect(Rect2(x-(size), y-(size/2.0), size, size), Color(1.0, 1.0, 0.0))
+			y -= size + 2.0
 	
 	if input_tracker == null:
 		return
 	
+	# Draw cues as dots
 	for cue in input_tracker.cues:
-		var radius = 20.0
+		var radius = 15.0
 		var x = (float(cue.tick)/48.0*beat_width) - (metronome.beat * beat_width) + x_offset
 		
 		var colour: Color = Color.WHITE
@@ -62,4 +75,4 @@ func _draw() -> void:
 			else:
 				colour = Color(0.5, 0.5, 0.5)
 		
-		draw_circle(Vector2(x - (radius/2), size.y / 2 - (radius/2)), radius, colour)
+		draw_circle(Vector2(x - (radius/2.0), (size.y/2.0) - (radius/2.0)), radius, colour)

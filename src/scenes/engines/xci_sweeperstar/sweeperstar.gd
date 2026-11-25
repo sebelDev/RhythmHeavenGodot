@@ -1,5 +1,7 @@
 class_name XciSweeperStar extends GameEngine
 
+@export var sweep_voice_offset: int = -6
+
 var _next_hit: int = -1
 var _spinning := false
 var _spin_is_valid := false
@@ -8,6 +10,10 @@ var _last_step: int = -1
 var _next_step: int = -1
 var _step_count: int = 0
 var _stop_step: int = -1
+
+var _voice_volume: float = 1.0
+
+var _others_spinning := false
 
 ## And go!
 func c_start_sweeping(current_tick: int) -> void:
@@ -20,7 +26,6 @@ func c_start_sweeping(current_tick: int) -> void:
 
 ## 3, 2, 1!
 func c_stop_sweeping(current_tick: int) -> void:
-	
 	$Sounds/SignBreak00.play()
 	root.metronome.schedule_callable(current_tick+48, $Sounds/SignBreak01.play)
 	root.metronome.schedule_callable(current_tick+96, $Sounds/SignBreak02.play)
@@ -32,8 +37,15 @@ func c_spin(current_tick: int) -> void:
 	
 	# KTB stuff
 	if _next_step > 0 and not _stop_step > 0:
+		
+		_voice_volume = 0.0
 		step_until(current_tick+96)
+		
 		_next_step = current_tick + 240
+		
+		root.metronome.schedule_callable(current_tick + 239, func():
+			_voice_volume = 1.0
+		)
 	
 	root.metronome.schedule_callable(current_tick+80, $Sounds/SignTurn00.play)
 	root.metronome.schedule_callable(current_tick+132, $Sounds/SignTurn01.play)
@@ -41,17 +53,30 @@ func c_spin(current_tick: int) -> void:
 	var twirl = InputTracker.Cue.new(current_tick + 192, on_spin, on_spin_miss, self, InputTracker.Cue.InputType.PRESS, ["left"])
 	twirl.label = "Twirl"
 	root.input_tracker.cues.append(twirl)
-	var pose = InputTracker.Cue.new(current_tick + 240, on_pose, on_spin_miss, self, InputTracker.Cue.InputType.PRESS, ["b"])
+	var pose = InputTracker.Cue.new(current_tick + 240, on_pose, on_pose_miss, self, InputTracker.Cue.InputType.PRESS, ["b"])
 	pose.label = "Pose"
 	root.input_tracker.cues.append(pose)
+	
+	root.metronome.schedule_callable(current_tick + 192, func():
+		_others_spinning = true
+	)
+	root.metronome.schedule_callable(current_tick + 240, func():
+		_others_spinning = false
+	)
 
 
 ## Gogo! First cue sound is 24 swung ticks after the command
 func c_triple_sweep(tick: int) -> void:
 	
+	_voice_volume = 0.0
+	
 	if _next_step > 0 and not _stop_step > 0:
 		#step_until(root.metronome.get_tick_swung(tick + 240))
 		_next_step = root.metronome.get_tick_swung(tick + 192)
+		
+	root.metronome.schedule_callable(tick + 72, func():
+		_voice_volume = 1.0
+	)
 	
 	root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 24), $Sounds/Sign3Time00.play)
 	root.metronome.schedule_callable(root.metronome.get_tick_swung(tick + 48), $Sounds/Sign3Time01.play)
@@ -63,7 +88,7 @@ func c_triple_sweep(tick: int) -> void:
 
 func create_sweep_input(tick: int) -> void:
 	
-	root.metronome.schedule_callable(tick - 6, $Sounds/VoiceBrush01.play)
+	root.metronome.schedule_callable(tick + sweep_voice_offset, $Sounds/VoiceBrush01.play)
 	
 	var cue = InputTracker.Cue.new(tick, on_sweep, on_sweep_miss, self)
 	cue.label = "Sweep"
@@ -76,7 +101,7 @@ func on_sweep(cue: InputTracker.Cue, result: int) -> void:
 		$Sounds/BrushCool02.play()
 	else:
 		print("Bad")
-		$Sounds/HitSoft.play()
+		$Sounds/HitHard02.play()
 		root.input_tracker.perfect_loss.emit()
 
 
@@ -98,6 +123,7 @@ func on_spin(cue: InputTracker.Cue, result: int) -> void:
 
 
 func on_spin_miss(cue) -> void:
+	$Sounds/HitSoft.play()
 	root.input_tracker.perfect_loss.emit()
 
 
@@ -108,6 +134,10 @@ func on_pose(cue: InputTracker.Cue, result: int) -> void:
 	else:
 		root.input_tracker.perfect_loss.emit()
 		$Sounds/FinishNotCool.play()
+
+
+func on_pose_miss(cue) -> void:
+	root.input_tracker.perfect_loss.emit()
 
 
 func single_step() -> void:
@@ -125,6 +155,8 @@ func single_step() -> void:
 	if _step_count % 2 == 1:
 		root.metronome.schedule_callable(_next_step-48, $Sounds/VoiceBrush00.play)
 		create_sweep_input(_next_step)
+	
+	_voice_volume -= 0.125
 
 
 ## Calls [member _next_step] is equal to [param tick].
@@ -138,6 +170,9 @@ func step_until(tick: int) -> void:
 
 
 func engine_process() -> void:
+	
+	$Sounds/VoiceBrush00.volume_linear = _voice_volume
+	$Sounds/VoiceBrush01.volume_linear = _voice_volume
 	
 	if not (_next_step > 0 and root.metronome.tick >= _next_step):
 		return
@@ -163,7 +198,7 @@ func engine_handle_inputs() -> void:
 		_spinning = false
 		_next_hit = -1
 	
-	if _spinning:
+	if _spinning != _others_spinning:
 		if root.metronome.tick >= _next_hit and _next_hit > 0:
 			_next_hit = root.metronome.tick + 12
 			$Sounds/HitSoft.play()
@@ -184,4 +219,4 @@ func engine_handle_inputs() -> void:
 			if responses.is_empty():
 				print("Unnecessary sweep.")
 				root.input_tracker.perfect_loss.emit()
-				$Sounds/HitSoft.play()
+				$Sounds/HitHard01.play()

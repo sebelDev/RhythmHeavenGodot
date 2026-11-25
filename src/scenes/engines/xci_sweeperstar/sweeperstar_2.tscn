@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cfsy6qon3qe1d"]
+
+[ext_resource type="PackedScene" uid="uid://vjs4bpttbad2" path="res://src/scenes/engines/xci_sweeperstar/sweeperstar.tscn" id="1_ditjl"]
+[ext_resource type="Texture2D" uid="uid://cgfmjsjxs8bkc" path="res://assets/sprites/games/xci_sweeperstar/Screenshot_Switch_Sweeper_Star_2.png" id="2_okv8h"]
+[ext_resource type="AudioStream" uid="uid://l105av7kwsdx" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_finish_cool_girl_00.fj.cwv.wav" id="3_apoxy"]
+[ext_resource type="AudioStream" uid="uid://dmbi1it1th5hn" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_girl_00.fj.cwv.wav" id="3_i6suy"]
+[ext_resource type="AudioStream" uid="uid://j30moem6iwg0" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_hit_hard_girl_00.fj.cwv.wav" id="4_56v3o"]
+[ext_resource type="AudioStream" uid="uid://dmw5gb50cm3sd" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_girl_01.fj.cwv.wav" id="4_ywqkb"]
+
+[node name="SweeperStar" unique_id=630922295 instance=ExtResource("1_ditjl")]
+sweep_voice_offset = -8
+
+[node name="ScreenshotSwitchSweeperStar" parent="." index="1" unique_id=1498129387]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_okv8h")
+
+[node name="FinishCool" parent="Sounds" parent_id_path=PackedInt32Array(1157549790) index="4" unique_id=518887480]
+stream = ExtResource("3_apoxy")
+
+[node name="HitHard00" parent="Sounds" parent_id_path=PackedInt32Array(1157549790) index="6" unique_id=1531214165]
+stream = ExtResource("4_56v3o")
+
+[node name="VoiceBrush00" parent="Sounds" parent_id_path=PackedInt32Array(1157549790) index="21" unique_id=678173982]
+stream = ExtResource("3_i6suy")
+
+[node name="VoiceBrush01" parent="Sounds" parent_id_path=PackedInt32Array(1157549790) index="22" unique_id=149596845]
+stream = ExtResource("4_ywqkb")

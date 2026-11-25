@@ -25,11 +25,17 @@
 [ext_resource type="AudioStream" uid="uid://bc0kk5c3hp1dm" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_turn_not_cool_00.fj.cwv.wav" id="23_0bxbx"]
 [ext_resource type="AudioStream" uid="uid://chn024dmsv4fc" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_00.fj.cwv.wav" id="24_uqu4m"]
 [ext_resource type="AudioStream" uid="uid://gu7va38k6for" path="res://assets/audio/sfx/xci_sweeperstar/brush_00_voice_brush_01.fj.cwv.wav" id="25_vbash"]
+[ext_resource type="Texture2D" uid="uid://bgjcfvil0kgal" path="res://assets/sprites/games/xci_sweeperstar/Screenshot_Switch_Sweeper_Star.png" id="26_hoh5h"]
 
 [node name="SweeperStar" unique_id=630922295 instance=ExtResource("1_sjvc6")]
 script = ExtResource("2_wemx4")
+sweep_voice_offset = -6
 
-[node name="Sounds" type="Node" parent="." index="1" unique_id=1157549790]
+[node name="ScreenshotSwitchSweeperStar" type="Sprite2D" parent="." index="1" unique_id=1498129387]
+texture = ExtResource("26_hoh5h")
+centered = false
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=1157549790]
 
 [node name="BrushCool00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1554591583]
 stream = ExtResource("3_hxumr")
