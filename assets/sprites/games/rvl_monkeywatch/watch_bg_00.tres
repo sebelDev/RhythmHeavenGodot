@@ -1,0 +1,261 @@
+[gd_resource type="Resource" script_class="BRCAD" format=3 uid="uid://dcxfqlkh57po"]
+
+[ext_resource type="Script" uid="uid://d0if5v4rid04p" path="res://src/scripts/bxcad/animation.gd" id="1_tyd1p"]
+[ext_resource type="Script" uid="uid://dlofjgp4xcn2e" path="res://src/scripts/bxcad/animation_step.gd" id="2_wpppt"]
+[ext_resource type="Script" uid="uid://c6aglgtjc6ti" path="res://src/scripts/bxcad/brcad.gd" id="3_1e0t5"]
+[ext_resource type="Script" uid="uid://bv101iluub5yt" path="res://src/scripts/bxcad/sprite.gd" id="4_x1b4i"]
+[ext_resource type="Script" uid="uid://c1dsjll0xap3x" path="res://src/scripts/bxcad/spritepart.gd" id="5_a1n4y"]
+[ext_resource type="Texture2D" uid="uid://cbk1mpuwrxb0o" path="res://assets/sprites/games/rvl_monkeywatch/cellanim.tpl-6.png" id="6_wpppt"]
+
+[sub_resource type="Resource" id="Resource_gar53"]
+script = ExtResource("2_wpppt")
+sprite = 1
+duration = 300
+unk0 = 27328284
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_innb5"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_gar53")])
+
+[sub_resource type="Resource" id="Resource_6wf3r"]
+script = ExtResource("2_wpppt")
+sprite = 2
+duration = 300
+unk0 = 27328284
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_6kdv5"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_6wf3r")])
+
+[sub_resource type="Resource" id="Resource_f5buo"]
+script = ExtResource("2_wpppt")
+sprite = 3
+duration = 300
+unk0 = 27328284
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_deph1"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_f5buo")])
+
+[sub_resource type="Resource" id="Resource_apx0m"]
+script = ExtResource("2_wpppt")
+sprite = 5
+duration = 4
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_rj3ru"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_apx0m")])
+
+[sub_resource type="Resource" id="Resource_1w0gm"]
+script = ExtResource("2_wpppt")
+sprite = 6
+duration = 4
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_h4byd"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_1w0gm")])
+
+[sub_resource type="Resource" id="Resource_8epbg"]
+script = ExtResource("2_wpppt")
+sprite = 7
+duration = 4
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = PackedInt32Array(0, 0, 0)
+unk = null
+
+[sub_resource type="Resource" id="Resource_82d2h"]
+script = ExtResource("1_tyd1p")
+steps = Array[ExtResource("2_wpppt")]([SubResource("Resource_8epbg")])
+
+[sub_resource type="Resource" id="Resource_mdxqv"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(312, 8, 240, 600)
+pos = Vector2i(813, 207)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_6ok7k"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(568, 8, 232, 600)
+pos = Vector2i(899, 189)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_us0q7"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 8, 288, 600)
+pos = Vector2i(825, 195)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_qxb38"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_mdxqv"), SubResource("Resource_6ok7k"), SubResource("Resource_us0q7")])
+parts_count = 3
+
+[sub_resource type="Resource" id="Resource_rj7ew"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(568, 8, 232, 600)
+pos = Vector2i(899, 189)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_aades"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_rj7ew")])
+parts_count = 1
+
+[sub_resource type="Resource" id="Resource_aolu1"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(312, 8, 240, 600)
+pos = Vector2i(813, 207)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_1mpdb"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_aolu1")])
+parts_count = 1
+
+[sub_resource type="Resource" id="Resource_0hxny"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 8, 288, 600)
+pos = Vector2i(827, 195)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_5vqr2"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_0hxny")])
+parts_count = 1
+
+[sub_resource type="Resource" id="Resource_smxgc"]
+script = ExtResource("4_x1b4i")
+
+[sub_resource type="Resource" id="Resource_8r2n3"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 624, 544, 392)
+pos = Vector2i(505, 222)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_x70v0"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 624, 544, 392)
+pos = Vector2i(65511, 222)
+scale = Vector2(1, 1)
+flip_x = true
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_d7gyj"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_8r2n3"), SubResource("Resource_x70v0")])
+parts_count = 2
+
+[sub_resource type="Resource" id="Resource_mxagb"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 624, 544, 392)
+pos = Vector2i(65511, 410)
+scale = Vector2(1, 1)
+flip_x = true
+flip_y = true
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_x42a3"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 624, 544, 392)
+pos = Vector2i(505, 410)
+scale = Vector2(1, 1)
+flip_y = true
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_l78px"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_mxagb"), SubResource("Resource_x42a3")])
+parts_count = 2
+
+[sub_resource type="Resource" id="Resource_rce1y"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(568, 624, 144, 224)
+pos = Vector2i(502, 390)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_n5bl6"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_rce1y")])
+parts_count = 1
+
+[sub_resource type="Resource" id="Resource_jdip1"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 8, 288, 600)
+pos = Vector2i(512, 512)
+scale = Vector2(1, 1)
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_noltl"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 8, 288, 600)
+pos = Vector2i(264, 92)
+scale = Vector2(1, 1)
+rotation = -30.0
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_gydkk"]
+script = ExtResource("5_a1n4y")
+texture_pos = Rect2i(8, 8, 288, 600)
+pos = Vector2i(65376, 65388)
+scale = Vector2(1, 1)
+rotation = -60.0
+opacity = 255
+unk1 = null
+
+[sub_resource type="Resource" id="Resource_2xj6u"]
+script = ExtResource("4_x1b4i")
+parts = Array[ExtResource("5_a1n4y")]([SubResource("Resource_jdip1"), SubResource("Resource_noltl"), SubResource("Resource_gydkk")])
+parts_count = 3
+
+[resource]
+script = ExtResource("3_1e0t5")
+spritesheet_num = 4
+sprite_count = 9
+sprites = Array[ExtResource("4_x1b4i")]([SubResource("Resource_qxb38"), SubResource("Resource_aades"), SubResource("Resource_1mpdb"), SubResource("Resource_5vqr2"), SubResource("Resource_smxgc"), SubResource("Resource_d7gyj"), SubResource("Resource_l78px"), SubResource("Resource_n5bl6"), SubResource("Resource_2xj6u")])
+animations = Array[ExtResource("1_tyd1p")]([SubResource("Resource_innb5"), SubResource("Resource_6kdv5"), SubResource("Resource_deph1"), SubResource("Resource_rj3ru"), SubResource("Resource_h4byd"), SubResource("Resource_82d2h")])
+timestamp = 20100312
+texture_width = 1024
+texture_height = 1024
+texture = ExtResource("6_wpppt")

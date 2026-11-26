@@ -1,0 +1,149 @@
+[gd_scene format=3 uid="uid://dopojb7q7c5kr"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_vs5vu"]
+[ext_resource type="Script" uid="uid://3ad856clc550" path="res://src/scenes/engines/xci_flutterspeed/flutterspeed.gd" id="2_jjtcp"]
+[ext_resource type="AudioStream" uid="uid://dobii5wteyydk" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_butterfly_catched_00.fj.cwv.wav" id="3_g35a6"]
+[ext_resource type="AudioStream" uid="uid://bf0br5pc6mjq" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_butterfly_sign_00.fj.cwv.wav" id="4_upxoe"]
+[ext_resource type="AudioStream" uid="uid://bp1fnrsfj218a" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_butterfly_sign_01.fj.cwv.wav" id="5_12oy3"]
+[ext_resource type="AudioStream" uid="uid://w311idmma4wn" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_butterfly_touched_00.fj.cwv.wav" id="6_nrojn"]
+[ext_resource type="AudioStream" uid="uid://tm0a88yxegtx" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_catch_00.fj.cwv.wav" id="7_flesj"]
+[ext_resource type="AudioStream" uid="uid://bguuh84je1f1" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_dragonfly_catched_00.fj.cwv.wav" id="8_d7m8x"]
+[ext_resource type="AudioStream" uid="uid://cwtjcarpmp1un" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_dragonfly_sign_00.fj.cwv.wav" id="9_ka0nw"]
+[ext_resource type="AudioStream" uid="uid://dy2w0pvmlix2i" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_dragonfly_sign_01.fj.cwv.wav" id="10_t5ste"]
+[ext_resource type="AudioStream" uid="uid://fh6snjd6wo8e" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_dragonfly_touched_00.fj.cwv.wav" id="11_dqam5"]
+[ext_resource type="AudioStream" uid="uid://rjkomitxvyfm" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_guide_00.fj.cwv.wav" id="12_8j8yp"]
+[ext_resource type="AudioStream" uid="uid://d3u5jwkr6xfwp" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_hopper_catched_00.fj.cwv.wav" id="13_wwrq8"]
+[ext_resource type="AudioStream" uid="uid://bfoytxfrjay74" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_hopper_sign_00.fj.cwv.wav" id="14_6eua8"]
+[ext_resource type="AudioStream" uid="uid://cummtdhldwtqm" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_hopper_sign_01.fj.cwv.wav" id="15_arcrl"]
+[ext_resource type="AudioStream" uid="uid://cua6luv8ofa2v" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_hopper_touched_00.fj.cwv.wav" id="16_t5yl4"]
+[ext_resource type="AudioStream" uid="uid://b6qfkoea3818f" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_swing_00.fj.cwv.wav" id="17_84nhs"]
+[ext_resource type="AudioStream" uid="uid://cg06mw4srk2sm" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_aim_00.fj.cwv.wav" id="18_1amlm"]
+[ext_resource type="AudioStream" uid="uid://dnx6kdjbvi1nl" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_just_00.fj.cwv.wav" id="19_vox25"]
+[ext_resource type="AudioStream" uid="uid://bnynt7i7ktxxu" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_just_01.fj.cwv.wav" id="20_ucvpc"]
+[ext_resource type="AudioStream" uid="uid://ke60cu8x4e4g" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_just_02.fj.cwv.wav" id="21_sede5"]
+[ext_resource type="AudioStream" uid="uid://c3lehjkiqo1jb" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_lost_00.fj.cwv.wav" id="22_t0akw"]
+[ext_resource type="AudioStream" uid="uid://dj8qb2uac38pm" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_child_slip_00.fj.cwv.wav" id="23_l6g0n"]
+[ext_resource type="AudioStream" uid="uid://byf6e6uunydgo" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_aim_00.fj.cwv.wav" id="24_7tgji"]
+[ext_resource type="AudioStream" uid="uid://d336rjf4a2kwy" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_just_00.fj.cwv.wav" id="25_frwe5"]
+[ext_resource type="AudioStream" uid="uid://dnbslv6g40m68" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_just_01.fj.cwv.wav" id="26_akm7s"]
+[ext_resource type="AudioStream" uid="uid://b25gbh6gris7n" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_just_02.fj.cwv.wav" id="27_humoq"]
+[ext_resource type="AudioStream" uid="uid://do438woe4wdn6" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_lost_00.fj.cwv.wav" id="28_yooni"]
+[ext_resource type="AudioStream" uid="uid://cr1uc72lxf621" path="res://assets/audio/sfx/xci_flutterspeed/insect_00_voice_papa_slip_00.fj.cwv.wav" id="29_mr7ta"]
+[ext_resource type="Texture2D" uid="uid://381d4eubugcd" path="res://assets/sprites/games/xci_flutterspeed/Screenshot_Switch_Flutter_Speed.png" id="30_upxoe"]
+
+[node name="FlutterSpeed" unique_id=630922295 instance=ExtResource("1_vs5vu")]
+script = ExtResource("2_jjtcp")
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1952465383]
+
+[node name="ButterflyCatched00" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1012517296]
+stream = ExtResource("3_g35a6")
+bus = &"Game0"
+
+[node name="ButterflySign00" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=881888680]
+stream = ExtResource("4_upxoe")
+bus = &"Game0"
+
+[node name="ButterflySign01" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=1837631286]
+stream = ExtResource("5_12oy3")
+bus = &"Game0"
+
+[node name="ButterflyTouched00" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=112719823]
+stream = ExtResource("6_nrojn")
+bus = &"Game0"
+
+[node name="Catch00" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=246548201]
+stream = ExtResource("7_flesj")
+bus = &"Game0"
+
+[node name="DragonflyCatched00" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=439207099]
+stream = ExtResource("8_d7m8x")
+bus = &"Game0"
+
+[node name="DragonflySign00" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1610042456]
+stream = ExtResource("9_ka0nw")
+bus = &"Game0"
+
+[node name="DragonflySign01" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=33049596]
+stream = ExtResource("10_t5ste")
+bus = &"Game0"
+
+[node name="DragonflyTouched00" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=848055056]
+stream = ExtResource("11_dqam5")
+bus = &"Game0"
+
+[node name="Guide" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1044223306]
+stream = ExtResource("12_8j8yp")
+bus = &"Game0"
+
+[node name="HopperCatched00" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1840256175]
+stream = ExtResource("13_wwrq8")
+bus = &"Game0"
+
+[node name="HopperSign00" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1718754687]
+stream = ExtResource("14_6eua8")
+bus = &"Game0"
+
+[node name="HopperSign01" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1312498540]
+stream = ExtResource("15_arcrl")
+bus = &"Game0"
+
+[node name="HopperTouched00" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1880386765]
+stream = ExtResource("16_t5yl4")
+bus = &"Game0"
+
+[node name="Swing00" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=2117225021]
+stream = ExtResource("17_84nhs")
+bus = &"Game0"
+
+[node name="VoiceChildAim00" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=265877453]
+stream = ExtResource("18_1amlm")
+bus = &"Game0"
+
+[node name="VoiceChildJust00" type="AudioStreamPlayer" parent="Sounds" index="16" unique_id=1196091482]
+stream = ExtResource("19_vox25")
+bus = &"Game0"
+
+[node name="VoiceChildJust01" type="AudioStreamPlayer" parent="Sounds" index="17" unique_id=346633972]
+stream = ExtResource("20_ucvpc")
+bus = &"Game0"
+
+[node name="VoiceChildJust02" type="AudioStreamPlayer" parent="Sounds" index="18" unique_id=1741866394]
+stream = ExtResource("21_sede5")
+bus = &"Game0"
+
+[node name="VoiceChildLost00" type="AudioStreamPlayer" parent="Sounds" index="19" unique_id=110232748]
+stream = ExtResource("22_t0akw")
+bus = &"Game0"
+
+[node name="VoiceChildSlip" type="AudioStreamPlayer" parent="Sounds" index="20" unique_id=335643487]
+stream = ExtResource("23_l6g0n")
+bus = &"Game0"
+
+[node name="VoicePapaAim00" type="AudioStreamPlayer" parent="Sounds" index="21" unique_id=1263246508]
+stream = ExtResource("24_7tgji")
+bus = &"Game0"
+
+[node name="VoicePapaJust00" type="AudioStreamPlayer" parent="Sounds" index="22" unique_id=400289974]
+stream = ExtResource("25_frwe5")
+bus = &"Game0"
+
+[node name="VoicePapaJust01" type="AudioStreamPlayer" parent="Sounds" index="23" unique_id=1615239068]
+stream = ExtResource("26_akm7s")
+bus = &"Game0"
+
+[node name="VoicePapaJust02" type="AudioStreamPlayer" parent="Sounds" index="24" unique_id=1411128029]
+stream = ExtResource("27_humoq")
+bus = &"Game0"
+
+[node name="VoicePapaLost00" type="AudioStreamPlayer" parent="Sounds" index="25" unique_id=1850064414]
+stream = ExtResource("28_yooni")
+bus = &"Game0"
+
+[node name="VoicePapaSlip00" type="AudioStreamPlayer" parent="Sounds" index="26" unique_id=1119327383]
+stream = ExtResource("29_mr7ta")
+bus = &"Game0"
+
+[node name="ScreenshotSwitchFlutterSpeed" type="Sprite2D" parent="." index="2" unique_id=242915844]
+texture = ExtResource("30_upxoe")
+centered = false

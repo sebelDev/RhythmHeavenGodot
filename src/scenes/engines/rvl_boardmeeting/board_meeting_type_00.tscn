@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://balesc3vq3lph"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_jcstt"]
+[ext_resource type="Script" uid="uid://cxb7uux8hu7qn" path="res://src/scenes/engines/rvl_boardmeeting/board_meeting.gd" id="2_7uucg"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_h50bt"]
+[ext_resource type="AudioStream" uid="uid://2iugk3y5cbvy" path="res://assets/audio/sfx/rvl_boardmeeting/chair.ogg" id="2_ira0o"]
+[ext_resource type="AudioStream" uid="uid://2hw2u5cs8yac" path="res://assets/audio/sfx/rvl_boardmeeting/one.ogg" id="3_6i542"]
+[ext_resource type="Resource" uid="uid://ccni4yqglfqao" path="res://assets/sprites/games/rvl_boardmeeting/rotation.tres" id="3_7fbkt"]
+[ext_resource type="AudioStream" uid="uid://cqm34xvj8dlot" path="res://assets/audio/sfx/rvl_boardmeeting/spin1.ogg" id="4_n3kjd"]
+[ext_resource type="AudioStream" uid="uid://k43ix4i6jpq2" path="res://assets/audio/sfx/rvl_boardmeeting/spin2.ogg" id="5_puubu"]
+[ext_resource type="AudioStream" uid="uid://pkua6qr8g7lg" path="res://assets/audio/sfx/rvl_boardmeeting/spin3.ogg" id="6_7uucg"]
+[ext_resource type="AudioStream" uid="uid://dlwputkr2xqxa" path="res://assets/audio/sfx/rvl_boardmeeting/spin4.ogg" id="7_5yg2r"]
+[ext_resource type="AudioStream" uid="uid://bbo3f4ht7djc0" path="res://assets/audio/sfx/rvl_boardmeeting/startPrepare.ogg" id="8_soafo"]
+[ext_resource type="AudioStream" uid="uid://bv8kntiixu5q7" path="res://assets/audio/sfx/rvl_boardmeeting/stop1.ogg" id="9_lsraq"]
+[ext_resource type="AudioStream" uid="uid://dmnj2506ibrq0" path="res://assets/audio/sfx/rvl_boardmeeting/stop2.ogg" id="10_f3tjs"]
+[ext_resource type="AudioStream" uid="uid://cesg07vqtojx1" path="res://assets/audio/sfx/rvl_boardmeeting/stop3.ogg" id="11_nlses"]
+[ext_resource type="AudioStream" uid="uid://b2cytph3xe1he" path="res://assets/audio/sfx/rvl_boardmeeting/stop4.ogg" id="12_tdj7y"]
+[ext_resource type="AudioStream" uid="uid://b2cln5nprgxjr" path="res://assets/audio/sfx/rvl_boardmeeting/stopAll.ogg" id="13_o405v"]
+[ext_resource type="AudioStream" uid="uid://ddqxxctkvgf8u" path="res://assets/audio/sfx/rvl_boardmeeting/three.ogg" id="14_hciaw"]
+[ext_resource type="AudioStream" uid="uid://1tatrsr85drm" path="res://assets/audio/sfx/rvl_boardmeeting/two.ogg" id="15_vhs0r"]
+[ext_resource type="Texture2D" uid="uid://deyex3hxjs2td" path="res://assets/sprites/games/rvl_boardmeeting/Screenshot_Wii_Board_Meeting.png" id="18_6i542"]
+[ext_resource type="Resource" uid="uid://b6vsh001xxm0o" path="res://assets/sprites/games/rvl_boardmeeting/rotation_bg.tres" id="18_puubu"]
+[ext_resource type="Resource" uid="uid://pkw7f6vxjmp2" path="res://assets/sprites/games/rvl_boardmeeting/secretary_00.tres" id="19_n3kjd"]
+[ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="22_5yg2r"]
+[ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="23_soafo"]
+
+[node name="BoardMeeting" unique_id=630922295 node_paths=PackedStringArray("pigs") instance=ExtResource("1_jcstt")]
+script = ExtResource("2_7uucg")
+pigs = [NodePath("Visuals/Pig0"), NodePath("Visuals/Pig1"), NodePath("Visuals/Pig2"), NodePath("Visuals/Pig3")]
+screen_size = Vector2(834, 456)
+
+[node name="Visuals" type="Node2D" parent="." index="1" unique_id=1254621850]
+
+[node name="BG" parent="Visuals" index="0" unique_id=1553359997 instance=ExtResource("2_h50bt")]
+position = Vector2(-95, -285)
+bxcad = ExtResource("18_puubu")
+render_mode = 1
+
+[node name="ScreenshotWiiBoardMeeting" type="Sprite2D" parent="Visuals" index="1" unique_id=606773068]
+visible = false
+modulate = Color(1, 1, 1, 0.5529412)
+texture = ExtResource("18_6i542")
+centered = false
+
+[node name="Secretary" parent="Visuals" index="2" unique_id=1831733878 instance=ExtResource("2_h50bt")]
+position = Vector2(-346, -242)
+bxcad = ExtResource("19_n3kjd")
+frame = 30.0
+render_mode = 1
+
+[node name="Shadow" parent="Visuals/Secretary" index="0" unique_id=2088087914 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
+position = Vector2(1, 59)
+bxcad = ExtResource("19_n3kjd")
+index = 15
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals/Secretary" index="1" unique_id=1529555661 node_paths=PackedStringArray("renderer") instance=ExtResource("22_5yg2r")]
+position = Vector2(513, 369)
+renderer = NodePath("..")
+offset_position = Vector2(4, 4)
+
+[node name="Head" parent="Visuals/Secretary/HeadPivot" index="0" unique_id=1094168218 instance=ExtResource("2_h50bt")]
+position = Vector2(-512, -514)
+bxcad = ExtResource("19_n3kjd")
+index = 2
+render_mode = 1
+
+[node name="Pig0" parent="Visuals" index="3" unique_id=2098638032 instance=ExtResource("2_h50bt")]
+position = Vector2(-226, -224)
+bxcad = ExtResource("3_7fbkt")
+index = 1
+frame = 20.0
+render_mode = 1
+
+[node name="Shadow" parent="Visuals/Pig0" index="0" unique_id=1767713102 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
+position = Vector2(0, 40)
+bxcad = ExtResource("3_7fbkt")
+index = 12
+frame = 4.0
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals/Pig0" index="1" unique_id=94454230 node_paths=PackedStringArray("renderer") instance=ExtResource("22_5yg2r")]
+position = Vector2(514, 442)
+renderer = NodePath("..")
+offset_position = Vector2(6, 2)
+
+[node name="Head" parent="Visuals/Pig0/HeadPivot" index="0" unique_id=2011267266 instance=ExtResource("2_h50bt")]
+position = Vector2(-514, -510)
+bxcad = ExtResource("3_7fbkt")
+index = 8
+render_mode = 1
+
+[node name="Pig1" parent="Visuals" index="4" unique_id=2138020665 instance=ExtResource("2_h50bt")]
+position = Vector2(-105, -224)
+bxcad = ExtResource("3_7fbkt")
+index = 1
+frame = 20.0
+render_mode = 1
+
+[node name="Shadow" parent="Visuals/Pig1" index="0" unique_id=1205675823 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
+position = Vector2(0, 40)
+bxcad = ExtResource("3_7fbkt")
+index = 12
+frame = 4.0
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals/Pig1" index="1" unique_id=1156130272 node_paths=PackedStringArray("renderer") instance=ExtResource("22_5yg2r")]
+position = Vector2(514, 442)
+renderer = NodePath("..")
+offset_position = Vector2(6, 2)
+
+[node name="Head" parent="Visuals/Pig1/HeadPivot" index="0" unique_id=1091567731 instance=ExtResource("2_h50bt")]
+position = Vector2(-514, -510)
+bxcad = ExtResource("3_7fbkt")
+index = 8
+render_mode = 1
+
+[node name="Pig2" parent="Visuals" index="5" unique_id=1281401576 instance=ExtResource("2_h50bt")]
+position = Vector2(15, -224)
+bxcad = ExtResource("3_7fbkt")
+render_mode = 1
+
+[node name="Shadow" parent="Visuals/Pig2" index="0" unique_id=8169029 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
+position = Vector2(0, 40)
+bxcad = ExtResource("3_7fbkt")
+index = 12
+frame = 4.0
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals/Pig2" index="1" unique_id=595193360 node_paths=PackedStringArray("renderer") instance=ExtResource("22_5yg2r")]
+position = Vector2(514, 442)
+renderer = NodePath("..")
+offset_position = Vector2(6, 2)
+
+[node name="Head" parent="Visuals/Pig2/HeadPivot" index="0" unique_id=319657545 instance=ExtResource("2_h50bt")]
+position = Vector2(-514, -510)
+bxcad = ExtResource("3_7fbkt")
+index = 8
+render_mode = 1
+
+[node name="Pig3" parent="Visuals" index="6" unique_id=1093967026 instance=ExtResource("2_h50bt")]
+position = Vector2(135, -224)
+bxcad = ExtResource("3_7fbkt")
+index = 1
+frame = 20.0
+render_mode = 1
+
+[node name="Shadow" parent="Visuals/Pig3" index="0" unique_id=1771127933 instance=ExtResource("2_h50bt")]
+show_behind_parent = true
+position = Vector2(0, 40)
+bxcad = ExtResource("3_7fbkt")
+index = 12
+frame = 4.0
+render_mode = 1
+
+[node name="HeadPivot" parent="Visuals/Pig3" index="1" unique_id=543632970 node_paths=PackedStringArray("renderer") instance=ExtResource("22_5yg2r")]
+position = Vector2(514, 442)
+renderer = NodePath("..")
+offset_position = Vector2(6, 2)
+
+[node name="Head" parent="Visuals/Pig3/HeadPivot" index="0" unique_id=1266663057 instance=ExtResource("2_h50bt")]
+position = Vector2(-514, -510)
+bxcad = ExtResource("3_7fbkt")
+index = 8
+render_mode = 1
+
+[node name="You" parent="Visuals" index="7" unique_id=1818538601 instance=ExtResource("2_h50bt")]
+position = Vector2(135, -124)
+bxcad = ExtResource("23_soafo")
+index = 14
+render_mode = 1
+
+[node name="Sounds" type="Node" parent="." index="2" unique_id=328865180]
+
+[node name="Chair" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=1321510413]
+stream = ExtResource("2_ira0o")
+bus = &"Game0"
+
+[node name="Spin1" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=522410951]
+stream = ExtResource("4_n3kjd")
+bus = &"Game0"
+
+[node name="Spin2" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=847975067]
+stream = ExtResource("5_puubu")
+bus = &"Game0"
+
+[node name="Spin3" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=1144551639]
+stream = ExtResource("6_7uucg")
+bus = &"Game0"
+
+[node name="Spin4" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=124936669]
+stream = ExtResource("7_5yg2r")
+bus = &"Game0"
+
+[node name="StartPrepare" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1254817001]
+stream = ExtResource("8_soafo")
+bus = &"Game0"
+
+[node name="Stop1" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=778337510]
+stream = ExtResource("9_lsraq")
+bus = &"Game0"
+
+[node name="Stop2" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=62606762]
+stream = ExtResource("10_f3tjs")
+bus = &"Game0"
+
+[node name="Stop3" type="AudioStreamPlayer" parent="Sounds" index="8" unique_id=142592595]
+stream = ExtResource("11_nlses")
+bus = &"Game0"
+
+[node name="Stop4" type="AudioStreamPlayer" parent="Sounds" index="9" unique_id=1216085857]
+stream = ExtResource("12_tdj7y")
+bus = &"Game0"
+
+[node name="StopAll" type="AudioStreamPlayer" parent="Sounds" index="10" unique_id=1770357401]
+stream = ExtResource("13_o405v")
+bus = &"Game0"
+
+[node name="One" type="AudioStreamPlayer" parent="Sounds" index="11" unique_id=1282449089]
+stream = ExtResource("3_6i542")
+bus = &"Game0"
+
+[node name="Two" type="AudioStreamPlayer" parent="Sounds" index="12" unique_id=1882725706]
+stream = ExtResource("15_vhs0r")
+bus = &"Game0"
+
+[node name="Three" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1059225299]
+stream = ExtResource("14_hciaw")
+bus = &"Game0"

@@ -1,0 +1,13 @@
+#define rotation_wait	0	// (null)
+#define rotation_beat	1	// (null)
+#define rotation_ready	2	// (null)
+#define rotation_rotate	3	// (null)
+#define rotation_rotate_loop	4	// (null)
+#define rotation_stop_just	5	// (null)
+#define rotation_stop_miss	6	// (null)
+#define rotation_stop_through	7	// (null)
+#define rotation_face_smile	8	// 成功後の表情
+#define rotation_face_smile_last	9	// ↑ラストだけ、この表情
+#define rotation_face_miss	10	// 失敗後の表情
+#define rotation_face_miss_last	11	// ↑ラストだけこの表情
+#define rotation_shadow	12	// (null)

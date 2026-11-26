@@ -1,5 +1,6 @@
 # RhythmHeavenGodot
 A project to recreate various Rhythm Heaven minigames from across the series in Godot Game Engine.
+Thanks to chrislo27 for maintaining the [RHRE-database](https://github.com/chrislo27/RHRE-database/tree/master) which is the source of most sound effects.
 
 ## Game engine codenames
 ### `ctr` (Megamix, 3DS)

@@ -5,10 +5,17 @@ func _ready() -> void:
 	$HSlider.value = AudioServer.get_bus_volume_linear(0)
 	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
+	'''
 	var b = BreadFactory.new()
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_00.brcad")
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_02.brcad")
-	#b.bxcad_to_resource("res://assets/sprites/games/rvl_flockstep/birds_stage_effect_01.brcad")
+	var list = [
+		"res://assets/sprites/games/rvl_boardmeeting/rotation.brcad",
+		"res://assets/sprites/games/rvl_boardmeeting/rotation_bg.brcad",
+		"res://assets/sprites/games/rvl_boardmeeting/secretary_00.brcad",
+	]
+	
+	for x in list:
+		b.bxcad_to_resource(x)
+	'''
 
 
 func _on_quit_pressed() -> void:
