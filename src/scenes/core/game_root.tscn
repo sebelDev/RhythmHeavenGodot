@@ -58,7 +58,6 @@ metronome = NodePath("../Metronome")
 
 [node name="Beep" type="AudioStreamPlayer" parent="." unique_id=2042389976]
 stream = ExtResource("4_weih2")
-volume_db = -80.0
 
 [node name="Song" type="AudioStreamPlayer" parent="." unique_id=1937351678]
 

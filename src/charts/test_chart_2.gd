@@ -47,13 +47,13 @@ func run(engine: GameEngine = null) -> void:
 	
 	print("Testing posing with countout")
 	engine.c_start_posing(current_tick)
-	await rest_b(9)
+	await rest_b(5)
 	engine.c_countout(current_tick)
 	
 	await rest_b(6)
 	print("Testing dance with countout")
 	engine.c_start_dance(current_tick)
-	await rest_b(9)
+	await rest_b(5)
 	engine.c_countout(current_tick)
 	
 	print("Testing posing into dancing with countout")
@@ -67,9 +67,9 @@ func run(engine: GameEngine = null) -> void:
 	await rest_b(6)
 	print("Testing dancing into posing with countout")
 	engine.c_start_dance(current_tick)
-	await rest_b(4)
+	await rest_b(5)
 	engine.c_start_posing(current_tick)
-	await rest_b(3)
+	await rest_b(5)
 	engine.c_countout(current_tick)
 	await rest_b(5)
 	
@@ -87,9 +87,13 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_flashy_move(current_tick)
 	await rest_b(6)
 	engine.c_flashy_move(current_tick)
-	await rest_b(4)
+	await rest_b(2)
+	
 	engine.c_start_posing(current_tick)
 	await rest_b(4)
 	engine.c_flashy_move(current_tick)
-	await rest_b(3)
+	await rest_b(5)
 	engine.c_countout(current_tick)
+	
+	await rest_b(5)
+	engine.c_flashy_move(current_tick)

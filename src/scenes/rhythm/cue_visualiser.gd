@@ -76,3 +76,4 @@ func _draw() -> void:
 				colour = Color(0.5, 0.5, 0.5)
 		
 		draw_circle(Vector2(x - (radius/2.0), (size.y/2.0) - (radius/2.0)), radius, colour)
+		draw_string(font, Vector2(x - (radius/2.0) - 2.0, 0.0 + size.y/2.0), str(cue.actions.get(0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0, 0, 0))

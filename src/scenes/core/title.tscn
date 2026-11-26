@@ -66,6 +66,8 @@
 [ext_resource type="Script" uid="uid://dlxnmgl4nnf0t" path="res://src/charts/sweeperstar.gd" id="64_7ifmg"]
 [ext_resource type="AudioStream" uid="uid://jiqb67036a2s" path="res://assets/audio/bgm/xci_remix5.wav" id="65_b6ncg"]
 [ext_resource type="Script" uid="uid://cn7bse02ywvsl" path="res://src/charts/xci_remix5.gd" id="65_uxjnq"]
+[ext_resource type="Script" uid="uid://0qrx4xyvxrcj" path="res://src/charts/xci_backupspotlight.gd" id="67_4qf8a"]
+[ext_resource type="AudioStream" uid="uid://d4k4gjjtfosr6" path="res://assets/audio/bgm/xci_backupspotlight.wav" id="67_bwnex"]
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -473,6 +475,25 @@ wavmark = SubResource("Resource_umfyn")
 chart = ExtResource("65_uxjnq")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_lwrhh"]
+script = ExtResource("10_8x5ib")
+bpm = 128.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_017pf"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("67_bwnex")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_lwrhh")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_qud7j"]
+script = ExtResource("7_paxtu")
+name = "Backup Spotlight"
+id = "xci_backupspotlight"
+wavmark = SubResource("Resource_017pf")
+chart = ExtResource("67_4qf8a")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -717,11 +738,19 @@ theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_uw7b7")
 
 [node name="TestRemix3" parent="ScrollContainer/VBoxContainer" unique_id=704794171 instance=ExtResource("2_5lblj")]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_4qf8a")
+
+[node name="BackupSpotlight" parent="ScrollContainer/VBoxContainer" unique_id=1749581992 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_qud7j")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

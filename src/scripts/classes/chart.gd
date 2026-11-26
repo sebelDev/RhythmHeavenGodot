@@ -46,6 +46,12 @@ func rest_b(beats: int) -> void:
 	await rest_until(complete_tick)
 
 
+func rest_until_b(beat: int) -> void:
+	
+	var complete_tick: int = (beat * 48)
+	await rest_until(complete_tick)
+
+
 ## Code to be executed before [method run] is called. Typically used to set [member preloads]
 func setup():
 	
