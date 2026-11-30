@@ -10,6 +10,8 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	# 0 means frog, 1 means tadpole
 	
 	if abs(result) < 3:
+		
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		print("Nice!")
 		$Sounds/JumpJust00_fj.play()
 		

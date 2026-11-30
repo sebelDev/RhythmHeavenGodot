@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://jape1x30jbfv"
-path="res://.godot/imported/CHEN.wav-c8b7b498ed57a52638ce65ce1d3e54c5.sample"
+path="res://.godot/imported/rvl_boardmeeting.wav-917dcc996598a904dcc798e52163a9c7.sample"
 
 [deps]
 
-source_file="res://assets/audio/bgm/CHEN.wav"
-dest_files=["res://.godot/imported/CHEN.wav-c8b7b498ed57a52638ce65ce1d3e54c5.sample"]
+source_file="res://assets/audio/bgm/rvl_boardmeeting.wav"
+dest_files=["res://.godot/imported/rvl_boardmeeting.wav-917dcc996598a904dcc798e52163a9c7.sample"]
 
 [params]
 

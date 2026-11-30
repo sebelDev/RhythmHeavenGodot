@@ -11,7 +11,7 @@ extends ColorRect
 
 @export var font: Font
 
-var x_offset: float = 64.0
+var x_offset: float = 128.0
 
 func _ready() -> void:
 	queue_redraw()

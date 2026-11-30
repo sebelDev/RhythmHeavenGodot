@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dqdv0u3vdd86w" path="res://src/charts/xci_hooptrundling.gd" id="1_eehms"]
 [ext_resource type="Script" uid="uid://bcdt4tu8oaef2" path="res://src/scripts/classes/resources/game_meta.gd" id="1_icleg"]
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="2_0x73q"]
+[ext_resource type="PackedScene" uid="uid://ifms4isiw5d7" path="res://src/scenes/hud/groove_hud.tscn" id="2_cbjax"]
 [ext_resource type="Texture2D" uid="uid://iq83t7r02yra" path="res://assets/sprites/menu/icons/icn_xci_hooptrundling.png" id="2_hcwnu"]
 [ext_resource type="AudioStream" uid="uid://dace7k3754xc7" path="res://assets/audio/bgm/xci_hooptrundling.wav" id="4_eehms"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="5_petmo"]
@@ -25,6 +26,6 @@ name = "Hoop Trundling"
 description = "Time for a jog! Keep the beat and jump through hoops. The key? Listen for \"pa pi pu pe po\" and jump on the last one. "
 id = "xci_hooptrundling"
 wavmark = SubResource("Resource_icleg")
+hud = ExtResource("2_cbjax")
 chart = ExtResource("1_eehms")
-seconds_before_start = 0.01
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"

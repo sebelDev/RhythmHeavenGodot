@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://x0rbr7dwx27i"]
+
+[ext_resource type="PackedScene" uid="uid://bhuhdrqccsmic" path="res://src/scenes/engines/xci_backupspotlight/backup_spotlight.tscn" id="1_2f62q"]
+[ext_resource type="Texture2D" uid="uid://bgqnudw0jnmf4" path="res://assets/sprites/games/xci_backupspotlight/Screenshot_Switch_Backup_Spotlight_2_Practice.jpg" id="2_lgobw"]
+
+[node name="BackupSpotlight" unique_id=630922295 instance=ExtResource("1_2f62q")]
+
+[node name="ScreenshotSwitchBackupSpotlight" parent="." index="2" unique_id=237378033]
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("2_lgobw")

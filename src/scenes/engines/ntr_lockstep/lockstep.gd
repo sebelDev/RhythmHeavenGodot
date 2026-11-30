@@ -30,7 +30,7 @@ func c_switch_to_offbeat(current_tick: int, voice: int = 4) -> void:
 		for i in 3:
 			single_step()
 	
-	next_step = current_tick + 120
+	next_step = current_tick + 96 + root.metronome.swing
 	rhythm = 1
 
 
@@ -61,6 +61,7 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	var meta = cue.metadata as Dictionary
 	
 	if abs(result) < 3:
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		if meta.get("type") == 0:
 			$Sounds/OnbeatHit.play()
 		elif meta.get("type") == 1:

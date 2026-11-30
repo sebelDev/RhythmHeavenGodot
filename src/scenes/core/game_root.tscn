@@ -126,10 +126,11 @@ editor_description = "Most Keep the Beat game engines are set up in a way where 
 song = NodePath("../Song")
 
 [node name="CueVisualiser" parent="." unique_id=110154270 node_paths=PackedStringArray("metronome", "input_tracker") instance=ExtResource("17_ccc0v")]
-offset_left = 499.0
+offset_left = 381.0
 offset_top = 901.0
 offset_right = 1809.0
 offset_bottom = 1025.0
+beats_visible = 12
 metronome = NodePath("../Metronome")
 input_tracker = NodePath("../InputTracker")
 

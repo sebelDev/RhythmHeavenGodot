@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://grny5ani0jaf"]
+
+[ext_resource type="PackedScene" uid="uid://bmh6vdxlwvnc4" path="res://src/scenes/hud/base_hud.tscn" id="1_2xrun"]
+[ext_resource type="Script" uid="uid://cqnlnsc6hh0kd" path="res://src/scenes/hud/fever_hud.gd" id="2_88u6r"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_qrhkb"]
+[ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="3_88u6r"]
+[ext_resource type="AudioStream" uid="uid://b6lg0ti5blgqg" path="res://assets/audio/common/rh_wii_common_perfect_fail.wav" id="3_qhdbs"]
+
+[node name="FeverHUD" unique_id=739301091 instance=ExtResource("1_2xrun")]
+script = ExtResource("2_88u6r")
+
+[node name="PerfectLoss" type="AudioStreamPlayer" parent="." index="0" unique_id=88609658]
+stream = ExtResource("3_qhdbs")
+bus = &"SFX"
+
+[node name="PerfectBlinkTimer" type="Timer" parent="." index="1" unique_id=289180067]
+autostart = true
+
+[node name="Viewport" parent="." index="2" unique_id=376582464]
+transparent_bg = true
+size_2d_override = Vector2i(834, 456)
+
+[node name="PerfectDisplay" type="Node2D" parent="Viewport" index="0" unique_id=175776622]
+visible = false
+
+[node name="P" parent="Viewport/PerfectDisplay" index="0" unique_id=1553359997 instance=ExtResource("2_qrhkb")]
+position = Vector2(-460.2495, -460.2741)
+bxcad = ExtResource("3_88u6r")
+index = 28
+frame = 30.0
+render_mode = 1
+
+[node name="GoForPerfect" parent="Viewport/PerfectDisplay" index="1" unique_id=1247579644 instance=ExtResource("2_qrhkb")]
+position = Vector2(-460.2495, -460.2741)
+bxcad = ExtResource("3_88u6r")
+index = 30
+render_mode = 1
+
+[connection signal="timeout" from="PerfectBlinkTimer" to="." method="_on_perfect_blink_timeout"]

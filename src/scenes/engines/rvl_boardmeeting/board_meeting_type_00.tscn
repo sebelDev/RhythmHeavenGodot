@@ -23,6 +23,8 @@
 [ext_resource type="Resource" uid="uid://pkw7f6vxjmp2" path="res://assets/sprites/games/rvl_boardmeeting/secretary_00.tres" id="19_n3kjd"]
 [ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="22_5yg2r"]
 [ext_resource type="Resource" uid="uid://blp7whus2ukcg" path="res://assets/sprites/hud/fever/permanent.tres" id="23_soafo"]
+[ext_resource type="AudioStream" uid="uid://wxelxqljpqqc" path="res://assets/audio/sfx/rvl_boardmeeting/cough0.wav" id="24_lsraq"]
+[ext_resource type="AudioStream" uid="uid://ctsiscq8p8kn5" path="res://assets/audio/sfx/rvl_boardmeeting/cough1_.wav" id="25_f3tjs"]
 
 [node name="BoardMeeting" unique_id=630922295 node_paths=PackedStringArray("pigs") instance=ExtResource("1_jcstt")]
 script = ExtResource("2_7uucg")
@@ -165,7 +167,8 @@ offset_position = Vector2(6, 2)
 [node name="Head" parent="Visuals/Pig3/HeadPivot" index="0" unique_id=1266663057 instance=ExtResource("2_h50bt")]
 position = Vector2(-514, -510)
 bxcad = ExtResource("3_7fbkt")
-index = 8
+index = 10
+frame = 100.0
 render_mode = 1
 
 [node name="You" parent="Visuals" index="7" unique_id=1818538601 instance=ExtResource("2_h50bt")]
@@ -230,4 +233,12 @@ bus = &"Game0"
 
 [node name="Three" type="AudioStreamPlayer" parent="Sounds" index="13" unique_id=1059225299]
 stream = ExtResource("14_hciaw")
+bus = &"Game0"
+
+[node name="Cough0" type="AudioStreamPlayer" parent="Sounds" index="14" unique_id=1850529668]
+stream = ExtResource("24_lsraq")
+bus = &"Game0"
+
+[node name="Cough1" type="AudioStreamPlayer" parent="Sounds" index="15" unique_id=1679711165]
+stream = ExtResource("25_f3tjs")
 bus = &"Game0"

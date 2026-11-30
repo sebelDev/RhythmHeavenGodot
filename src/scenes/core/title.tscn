@@ -12,6 +12,8 @@
 [ext_resource type="Script" uid="uid://byxk0t1djlfqn" path="res://src/scripts/classes/resources/wavmark.gd" id="8_y1gsc"]
 [ext_resource type="AudioStream" uid="uid://drm11cos6cj3k" path="res://assets/audio/bgm/ntr_remix5.mp3" id="9_epmwi"]
 [ext_resource type="Script" uid="uid://xo0bmgan8njw" path="res://src/scripts/classes/resources/tempochange.gd" id="10_8x5ib"]
+[ext_resource type="Script" uid="uid://dynudrkv7e1wd" path="res://src/charts/xci_hooptrundling2.gd" id="10_u6lcj"]
+[ext_resource type="AudioStream" uid="uid://dd5dtqxxcras7" path="res://assets/audio/bgm/xci_hooptrundling2.wav" id="12_fh4qm"]
 [ext_resource type="Resource" uid="uid://rqj0vg6261o3" path="res://src/data/games/doubledate.tres" id="13_uxre0"]
 [ext_resource type="Resource" uid="uid://cyi5gw3a5wcv7" path="res://src/data/games/gleeclub.tres" id="14_v5tjr"]
 [ext_resource type="Script" uid="uid://bm7u60wbgfl7n" path="res://src/charts/test_chart.gd" id="15_5sedd"]
@@ -48,10 +50,13 @@
 [ext_resource type="Script" uid="uid://dbh5126ww1oia" path="res://src/charts/test_chart_2.gd" id="42_uet6c"]
 [ext_resource type="Texture2D" uid="uid://csl8uayxixgrl" path="res://assets/sprites/menu/icons/icn_xci_fruitflex.png" id="42_uyq7u"]
 [ext_resource type="AudioStream" uid="uid://c6bi2voprocwq" path="res://assets/audio/practice/groove/tutorial_common_A_10_bpm126.cwv.wav" id="44_uet6c"]
+[ext_resource type="PackedScene" uid="uid://cj84b0yuxm5g1" path="res://src/scenes/hud/gold_hud.tscn" id="49_5xblk"]
 [ext_resource type="Script" uid="uid://j7d2ntv77jrb" path="res://src/charts/rvl_donkdonk.gd" id="49_bqqw8"]
 [ext_resource type="AudioStream" uid="uid://puusi28ae7cv" path="res://assets/audio/practice/fever/ATTACK.wav" id="50_7uiih"]
 [ext_resource type="Texture2D" uid="uid://dtidsuhgxincd" path="res://assets/sprites/menu/icons/icn_rvl_donkdonk.png" id="50_buqap"]
+[ext_resource type="AudioStream" uid="uid://2dtb0d3gwpus" path="res://assets/audio/bgm/ntr_lockstep2.mp3" id="52_km1dl"]
 [ext_resource type="Script" uid="uid://ds6dc87hcr8nq" path="res://src/charts/mewmew.gd" id="52_m0wja"]
+[ext_resource type="Script" uid="uid://bv48tut7r4mk2" path="res://src/charts/ntr_lockstep2.gd" id="52_n7kar"]
 [ext_resource type="AudioStream" uid="uid://5rl2bdkvgfsv" path="res://assets/audio/bgm/dt5_mewmew.mp3" id="52_oliye"]
 [ext_resource type="AudioStream" uid="uid://bl7oufw7phi33" path="res://assets/audio/practice/fever/ROBOT.wav" id="52_qbx4y"]
 [ext_resource type="Script" uid="uid://bistr1fwssdfq" path="res://src/charts/rvl_screwbotfactory.gd" id="52_x4kt5"]
@@ -60,14 +65,44 @@
 [ext_resource type="Script" uid="uid://clx78mi4a4kfb" path="res://src/charts/tambourine.gd" id="54_las5k"]
 [ext_resource type="Texture2D" uid="uid://cl5365dlesg28" path="res://assets/sprites/menu/icons/icn_rvl_tambourine.png" id="55_u0klp"]
 [ext_resource type="Script" uid="uid://dgxi8oi720e7q" path="res://src/charts/board_meeting.gd" id="60_3vuhf"]
+[ext_resource type="PackedScene" uid="uid://grny5ani0jaf" path="res://src/scenes/hud/fever_hud.tscn" id="61_8aiwy"]
+[ext_resource type="Texture2D" uid="uid://cxglxg5kesaw" path="res://assets/sprites/menu/icons/icn_rvl_boardmeeting.png" id="61_13awp"]
+[ext_resource type="AudioStream" uid="uid://jape1x30jbfv" path="res://assets/audio/bgm/rvl_boardmeeting.wav" id="61_017pf"]
 [ext_resource type="AudioStream" uid="uid://bfohhjdisrdq0" path="res://assets/audio/practice/groove/tutorial_common_D_13_bpm118.cwv.wav" id="61_kq52o"]
 [ext_resource type="Script" uid="uid://d1ri23sr6j2xx" path="res://src/charts/flutterspeed.gd" id="61_sqgfv"]
-[ext_resource type="AudioStream" uid="uid://cvb3fq26sl3vf" path="res://assets/audio/practice/fever/KURUKURU.wav" id="61_uw7b7"]
+[ext_resource type="Texture2D" uid="uid://cl788glnu5a6b" path="res://assets/sprites/menu/icons/icn_xci_flutterspeed.png" id="63_dje15"]
 [ext_resource type="Script" uid="uid://dlxnmgl4nnf0t" path="res://src/charts/sweeperstar.gd" id="64_7ifmg"]
-[ext_resource type="AudioStream" uid="uid://jiqb67036a2s" path="res://assets/audio/bgm/xci_remix5.wav" id="65_b6ncg"]
-[ext_resource type="Script" uid="uid://cn7bse02ywvsl" path="res://src/charts/xci_remix5.gd" id="65_uxjnq"]
+[ext_resource type="AudioStream" uid="uid://b5tj8t6p4ufi1" path="res://assets/audio/bgm/xci_sweeperstar2.wav" id="65_lwrhh"]
+[ext_resource type="Texture2D" uid="uid://behx3tciujc4" path="res://assets/sprites/menu/icons/icn_xci_sweeperstar2.png" id="65_y7oww"]
 [ext_resource type="Script" uid="uid://0qrx4xyvxrcj" path="res://src/charts/xci_backupspotlight.gd" id="67_4qf8a"]
 [ext_resource type="AudioStream" uid="uid://d4k4gjjtfosr6" path="res://assets/audio/bgm/xci_backupspotlight.wav" id="67_bwnex"]
+[ext_resource type="Texture2D" uid="uid://bylkliaqqkq26" path="res://assets/sprites/menu/icons/icn_xci_backupspotlight.png" id="68_umfyn"]
+[ext_resource type="Script" uid="uid://dec4p0axwwdcj" path="res://src/charts/ctr_citrusremix.gd" id="69_13awp"]
+[ext_resource type="AudioStream" uid="uid://db8u8ep040p0n" path="res://assets/audio/bgm/ctr_citrusremix.wav" id="69_dje15"]
+[ext_resource type="Texture2D" uid="uid://kl4obq5fjfo0" path="res://assets/sprites/menu/icons/icn_xci_backupspotlight2.png" id="70_3yokv"]
+[ext_resource type="Script" uid="uid://d0im2cqxm2f5r" path="res://src/charts/xci_backupspotlight2.gd" id="70_017pf"]
+[ext_resource type="AudioStream" uid="uid://cdqktyqrip2nb" path="res://assets/audio/bgm/xci_backupspotlight2.wav" id="71_qud7j"]
+[ext_resource type="PackedScene" uid="uid://ifms4isiw5d7" path="res://src/scenes/hud/groove_hud.tscn" id="76_mvauw"]
+
+[sub_resource type="Resource" id="Resource_1hafq"]
+script = ExtResource("10_8x5ib")
+bpm = 117.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_n7kar"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("12_fh4qm")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_1hafq")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_ormt5"]
+script = ExtResource("7_paxtu")
+name = "Hoop Trundling 2"
+id = "xci_hooptrundling2"
+wavmark = SubResource("Resource_n7kar")
+hud = ExtResource("76_mvauw")
+chart = ExtResource("10_u6lcj")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_48r72"]
 script = ExtResource("10_8x5ib")
@@ -87,6 +122,7 @@ description = "A wild jumble of previous games. (No practice.)"
 id = "ntr_remix5"
 has_skill_star = true
 wavmark = SubResource("Resource_fsdx5")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("7_epmwi")
 features = PackedStringArray("remix")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
@@ -108,6 +144,7 @@ icon = ExtResource("16_gsrs7")
 name = "Lightning Bolting"
 description = "Nothing can stop you from dancing—not even lightning! Warp to the beat and keep moving your feet. "
 wavmark = SubResource("Resource_q0ysi")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("15_8fnvy")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -128,6 +165,7 @@ icon = ExtResource("18_0mil5")
 name = "Lightning Bolting 2"
 description = "Warp to the beat and avoid the lightning. Nervous? Your alien physiology can probably survive lightning. Yeah. "
 wavmark = SubResource("Resource_0mil5")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("18_55ucn")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -147,6 +185,7 @@ name = "Test Chart"
 description = "testing purposes only, of course"
 id = "test"
 wavmark = SubResource("Resource_5sedd")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("15_5sedd")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -166,6 +205,7 @@ script = ExtResource("7_paxtu")
 name = "Test Remix 2"
 description = "Oops"
 wavmark = SubResource("Resource_wpg3o")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("23_45pap")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -185,6 +225,7 @@ icon = ExtResource("29_4dmbh")
 name = "Tap Troupe"
 id = "rvl_taptroupe"
 wavmark = SubResource("Resource_r8mnv")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("25_wpg3o")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -206,6 +247,7 @@ name = "Germ Aerobics"
 description = "Join a colony of germs and learn the value of moving together! You're an important part of this forest's ecosystem. "
 id = "xci_germaerobics"
 wavmark = SubResource("Resource_nd5yw")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("27_r8mnv")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -227,6 +269,7 @@ name = "Germ Aerobics 2"
 description = "Nothing like some group exercise to motivate germs! Dark, spooky forests are good for motivation too...right? "
 id = "xci_germaerobics2"
 wavmark = SubResource("Resource_uet6c")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("34_w2qet")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -248,6 +291,7 @@ name = "Flock Step"
 description = "It's amazing to see so many birds migrating together. Of course, to avoid stepping on each others' toes, they'll need good rhythm... "
 id = "rvl_flockstep"
 wavmark = SubResource("Resource_olmpe")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("30_eda8u")
 beats_before_song = 2.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
@@ -270,6 +314,7 @@ name = "Ribbit Rocket"
 description = "Help the frogs hit new heights! Match the beat and turn that lily pad into a launch pad for your froggy friends. "
 id = "xci_ribbitrocket"
 wavmark = SubResource("Resource_4dmbh")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("37_gdp6d")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -291,6 +336,7 @@ name = "Test Chart 2"
 description = "biceps"
 id = "xci_fruitflex"
 wavmark = SubResource("Resource_bmee6")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("42_uet6c")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -311,7 +357,28 @@ icon = ExtResource("40_w2qet")
 name = "Lockstep"
 id = "ntr_lockstep"
 wavmark = SubResource("Resource_rq0ck")
+hud = ExtResource("49_5xblk")
 chart = ExtResource("40_rq0ck")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_u6lcj"]
+script = ExtResource("10_8x5ib")
+bpm = 135.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_5xblk"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("52_km1dl")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_u6lcj")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_nn872"]
+script = ExtResource("7_paxtu")
+name = "Lockstep 2"
+id = "ntr_lockstep2"
+wavmark = SubResource("Resource_5xblk")
+hud = ExtResource("49_5xblk")
+chart = ExtResource("52_n7kar")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_oliye"]
@@ -332,6 +399,7 @@ name = "Donk Donk"
 description = "Uhh yeah."
 id = "rvl_donkdonk"
 wavmark = SubResource("Resource_buqap")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("49_bqqw8")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -353,6 +421,7 @@ name = "Screwbot Factory"
 description = "Robot assembly is a precise task. You'll need to tighten the final screw just the right amount."
 id = "rvl_screwbotfactory"
 wavmark = SubResource("Resource_m0wja")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("52_x4kt5")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -374,6 +443,7 @@ name = "Tambourine"
 description = "Tambourine"
 id = "rvl_tambourine"
 wavmark = SubResource("Resource_x4kt5")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("54_las5k")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -394,6 +464,7 @@ name = "DELTARUNE: Cutie Mew Mew Magic"
 description = "lol"
 has_skill_star = true
 wavmark = SubResource("Resource_3vuhf")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("52_m0wja")
 beats_before_song = 8.0
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
@@ -405,15 +476,17 @@ metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
 [sub_resource type="Resource" id="Resource_b6ncg"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("61_uw7b7")
+song = ExtResource("61_017pf")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_7ifmg")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_6xftm"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("61_13awp")
 name = "Board Meeting"
 id = "rvl_boardmeeting"
 wavmark = SubResource("Resource_b6ncg")
+hud = ExtResource("61_8aiwy")
 chart = ExtResource("60_3vuhf")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
@@ -430,49 +503,33 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_4ofpq"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("63_dje15")
 name = "Flutter Speed"
 id = "xci_flutterspeed"
 wavmark = SubResource("Resource_wbu5h")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("61_sqgfv")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
-[sub_resource type="Resource" id="Resource_f40y7"]
+[sub_resource type="Resource" id="Resource_mvauw"]
 script = ExtResource("10_8x5ib")
-bpm = 126.0
+bpm = 123.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
-[sub_resource type="Resource" id="Resource_uxjnq"]
+[sub_resource type="Resource" id="Resource_017pf"]
 script = ExtResource("8_y1gsc")
-song = ExtResource("44_uet6c")
-tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_f40y7")])
+song = ExtResource("65_lwrhh")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_mvauw")])
 metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_uw7b7"]
 script = ExtResource("7_paxtu")
-name = "Sweeper Star"
+icon = ExtResource("65_y7oww")
+name = "Sweeper Star 2"
 id = "xci_sweeperstar"
-wavmark = SubResource("Resource_uxjnq")
+wavmark = SubResource("Resource_017pf")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("64_7ifmg")
-metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
-
-[sub_resource type="Resource" id="Resource_3yokv"]
-script = ExtResource("10_8x5ib")
-bpm = 181.0
-metadata/_custom_type_script = "uid://xo0bmgan8njw"
-
-[sub_resource type="Resource" id="Resource_umfyn"]
-script = ExtResource("8_y1gsc")
-song = ExtResource("65_b6ncg")
-tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_3yokv")])
-metadata/_custom_type_script = "uid://byxk0t1djlfqn"
-
-[sub_resource type="Resource" id="Resource_4qf8a"]
-script = ExtResource("7_paxtu")
-name = "Test Remix 3"
-description = "ahahaha"
-id = "xci_remix5"
-wavmark = SubResource("Resource_umfyn")
-chart = ExtResource("65_uxjnq")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_lwrhh"]
@@ -480,7 +537,7 @@ script = ExtResource("10_8x5ib")
 bpm = 128.0
 metadata/_custom_type_script = "uid://xo0bmgan8njw"
 
-[sub_resource type="Resource" id="Resource_017pf"]
+[sub_resource type="Resource" id="Resource_8aiwy"]
 script = ExtResource("8_y1gsc")
 song = ExtResource("67_bwnex")
 tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_lwrhh")])
@@ -488,10 +545,56 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 
 [sub_resource type="Resource" id="Resource_qud7j"]
 script = ExtResource("7_paxtu")
+icon = ExtResource("68_umfyn")
 name = "Backup Spotlight"
+description = "Pump up the energy in the arena as a backup dancer for a pop idol! Just...try not to bump into the other dancers..."
 id = "xci_backupspotlight"
-wavmark = SubResource("Resource_017pf")
+wavmark = SubResource("Resource_8aiwy")
+hud = ExtResource("76_mvauw")
 chart = ExtResource("67_4qf8a")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_13awp"]
+script = ExtResource("10_8x5ib")
+bpm = 130.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_dje15"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("71_qud7j")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_13awp")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_km1dl"]
+script = ExtResource("7_paxtu")
+icon = ExtResource("70_3yokv")
+name = "Backup Spotlight 2"
+description = "Pump up the energy in the arena with some new choreography! Your pop idol says it'll be tricky... "
+id = "xci_backupspotlight2"
+wavmark = SubResource("Resource_dje15")
+hud = ExtResource("76_mvauw")
+chart = ExtResource("70_017pf")
+beats_before_song = 4.0
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
+[sub_resource type="Resource" id="Resource_d2enk"]
+script = ExtResource("10_8x5ib")
+bpm = 128.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_y7oww"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("69_dje15")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_d2enk")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_fh4qm"]
+script = ExtResource("7_paxtu")
+name = "Test remix 4"
+id = "ctr_citrusremix"
+wavmark = SubResource("Resource_y7oww")
+hud = ExtResource("76_mvauw")
+chart = ExtResource("69_13awp")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
@@ -582,6 +685,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = ExtResource("4_l3s4b")
+
+[node name="HoopTrundling2" parent="ScrollContainer/VBoxContainer" unique_id=4115733 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_ormt5")
 
 [node name="Fillbots" parent="ScrollContainer/VBoxContainer" unique_id=528573585 instance=ExtResource("2_5lblj")]
 layout_mode = 2
@@ -688,6 +798,13 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_q44sx")
 
+[node name="Lockstep2" parent="ScrollContainer/VBoxContainer" unique_id=163989202 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_nn872")
+
 [node name="DonkDonk" parent="ScrollContainer/VBoxContainer" unique_id=2123502809 instance=ExtResource("2_5lblj")]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -737,20 +854,26 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_uw7b7")
 
-[node name="TestRemix3" parent="ScrollContainer/VBoxContainer" unique_id=704794171 instance=ExtResource("2_5lblj")]
-visible = false
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme = ExtResource("2_mu1ci")
-game = SubResource("Resource_4qf8a")
-
 [node name="BackupSpotlight" parent="ScrollContainer/VBoxContainer" unique_id=1749581992 instance=ExtResource("2_5lblj")]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_qud7j")
+
+[node name="BackupSpotlight2" parent="ScrollContainer/VBoxContainer" unique_id=1350588479 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_km1dl")
+
+[node name="TestRemix4" parent="ScrollContainer/VBoxContainer" unique_id=1417385824 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_fh4qm")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

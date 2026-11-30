@@ -67,7 +67,7 @@ func on_step_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 		$Sounds/Step.play()
 		
@@ -120,7 +120,7 @@ func on_squat_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		print("Tweet")
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 	else:
 		$Sounds/Boing.play()
 		$Sounds/Smack.play()
@@ -134,7 +134,7 @@ func on_jump_input(cue: InputTracker.Cue, result: int) -> void:
 	if abs(result) < 3:
 		print("SQUAWK!")
 		$Sounds/JumpCue3.play()
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
 		var time = root.metronome.get_spb()
 		if _player_step_i % 2 == 0:

@@ -1,5 +1,7 @@
 class_name XciSweeperStar extends GameEngine
 
+# Bugs: voice volume issues
+
 @export var sweep_voice_offset: int = -6
 
 var _next_hit: int = -1
@@ -114,8 +116,11 @@ func on_sweep_miss(cue) -> void:
 
 func on_spin(cue: InputTracker.Cue, result: int) -> void:
 	
+	$Sounds/HitSoft.stop()
+	
 	_spin_is_valid = true
 	if abs(result) < 3:
+		_next_hit = -1
 		$Sounds/TurnCool.play()
 	else:
 		root.input_tracker.perfect_loss.emit()
@@ -123,12 +128,15 @@ func on_spin(cue: InputTracker.Cue, result: int) -> void:
 
 
 func on_spin_miss(cue) -> void:
+	
+	_next_hit = 1
 	$Sounds/HitSoft.play()
 	root.input_tracker.perfect_loss.emit()
 
 
 func on_pose(cue: InputTracker.Cue, result: int) -> void:
 	
+	_next_hit = -1
 	if abs(result) < 3:
 		$Sounds/FinishCool.play()
 	else:
@@ -138,6 +146,7 @@ func on_pose(cue: InputTracker.Cue, result: int) -> void:
 
 func on_pose_miss(cue) -> void:
 	root.input_tracker.perfect_loss.emit()
+	_next_hit = 1
 
 
 func single_step() -> void:

@@ -39,9 +39,9 @@ func run(engine: GameEngine = null) -> void:
 	
 	engine.queue_free()
 	engine = preloads["spotlight"].instantiate() as XciBackupSpotlight
+	engine.root = root
 	root.main_viewport_container.viewport.add_child(engine)
 	root.main_viewport_container.resize_to_engine(engine)
-	engine.root = root
 	
 	await rest_b(2)
 	

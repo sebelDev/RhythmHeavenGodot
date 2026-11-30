@@ -20,7 +20,7 @@ var monkey_is_playing := false
 func on_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
-		root.input_tracker.accurate_input.emit(result)
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 	else:
 		on_miss()
 		print("Barely")

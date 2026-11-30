@@ -28,6 +28,9 @@ func get_side_at_tick(tick: int) -> int:
 		if c.metadata.get("type") == "Turn":
 			side = c.metadata.get("side")
 	
+	if side == 0:
+		return -1
+	
 	return side * -1
 
 
@@ -158,6 +161,7 @@ func play_directional_sign() -> void:
 func on_pose_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		$Sounds/Clap.play()
 	else:
 		root.input_tracker.perfect_loss.emit()
@@ -168,6 +172,7 @@ func on_pose_input(cue: InputTracker.Cue, result: int) -> void:
 func on_turn_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		$Sounds/StepA.play()
 	else:
 		root.input_tracker.perfect_loss.emit()

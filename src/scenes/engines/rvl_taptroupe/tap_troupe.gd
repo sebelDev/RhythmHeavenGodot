@@ -143,6 +143,7 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		$Sounds/Step0.play()
 		if cue.metadata.get("whip"):
 			$Sounds/Whip.play()
@@ -152,11 +153,14 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 		if side_eye_timer.time_left <= 0.0:
 			set_other_tapper_faces(3)
 		
+		root.input_tracker.perfect_loss.emit()
 		side_eye_timer.start()
 		$Sounds/Outofsync.play()
 
 
 func on_miss(cue: InputTracker.Cue = null) -> void:
+	
+	root.input_tracker.perfect_loss.emit()
 	
 	if cue != null:
 		_last_animation = cue.metadata.get("animation")

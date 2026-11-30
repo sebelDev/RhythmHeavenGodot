@@ -152,6 +152,8 @@ func on_hold_input(cue: InputTracker.Cue, result: int) -> void:
 	if abs(result) > 2:
 		root.input_tracker.perfect_loss.emit()
 		$Sounds/Slip.play()
+	else:
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 	
 	screwing = true
 	$Sounds/Claw.play()
@@ -184,6 +186,8 @@ func on_release_input(cue: InputTracker.Cue, result: int) -> void:
 	_robots_on_conveyor.append(new_robot)
 	
 	if abs(result) < 3:
+		
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		$Sounds/WhirRelease.play()
 		$Sounds/Complete.play()
 		

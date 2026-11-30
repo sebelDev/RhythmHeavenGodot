@@ -23,6 +23,8 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	
 	if abs(result) < 3:
 		
+		root.input_tracker.accurate_input.emit(result, cue.tick)
+		
 		$Visuals/TheseGuys/Effect1B.play_animation(10, root.metronome.get_spb())
 		$Visuals/TheseGuys/Effect2B.play_animation(10, root.metronome.get_spb())
 		

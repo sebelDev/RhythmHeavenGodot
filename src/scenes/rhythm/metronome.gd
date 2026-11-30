@@ -126,7 +126,7 @@ func get_playback_position(delta: float) -> float:
 	if song.playing:
 		_playback_position = song.get_playback_position() + (beats_before_song * get_spb())
 	else:
-		_playback_position += delta
+		_playback_position += delta * song.pitch_scale
 	
 	return _playback_position
 

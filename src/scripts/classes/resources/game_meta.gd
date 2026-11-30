@@ -22,6 +22,9 @@ class_name GameMetadata extends Resource
 ## Indicates tempo changes and song
 @export var wavmark: WAVMark
 
+## Which HUD scene to load. Must be of class [BaseHUD].
+@export var hud: PackedScene
+
 ## Which [Chart] script to use.
 @export var chart: Script
 

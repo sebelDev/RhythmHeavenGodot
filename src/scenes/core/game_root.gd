@@ -33,6 +33,10 @@ signal complete
 var chart: Chart
 var first_engine: GameEngine
 
+var hud: BaseHUD
+
+var going_for_perfect: bool = false
+
 func _ready() -> void:
 	
 	$Debug.visible = OS.has_feature("debug") and $Debug.visible
@@ -47,6 +51,20 @@ func setup() -> void:
 	for f in game_meta.features:
 		features[f] = true
 	$Debug.text = "Features: " + str(game_meta.features)
+	
+	features.set("perfect", true)
+	going_for_perfect = features.get("perfect") == true
+	
+	hud = game_meta.hud.instantiate() as BaseHUD
+	hud.z_index = 10
+	add_child(hud)
+	
+	input_tracker.perfect_loss.connect(func():
+		if going_for_perfect:
+			hud.on_perfect_loss()
+			going_for_perfect = false
+	)
+	input_tracker.accurate_input.connect(hud.on_accurate_input)
 	
 	chart = game_meta.chart.new(self)
 	
@@ -80,8 +98,10 @@ func start() -> void:
 	metronome.wavmark = game_meta.wavmark
 	metronome.process_mode = Node.PROCESS_MODE_INHERIT
 	
+	if going_for_perfect:
+		hud.start_perfect()
+	
 	chart.setup()
-	#song.play()
 	
 	await chart.run(first_engine)
 
@@ -91,6 +111,7 @@ func _process(delta: float) -> void:
 	# Gradually speed up the song if the fast forward action is held. Otherwise, reset the speed
 	if Input.is_action_pressed("fastforward"):
 		song.pitch_scale += 0.1
+		song.pitch_scale = min(song.pitch_scale, 10.0)
 		ff_indicator.visible = true
 		ff_indicator.text = "x%s speed" % song.pitch_scale
 	else:
@@ -102,9 +123,3 @@ func _on_song_finished() -> void:
 	
 	print("Song complete")
 	complete.emit()
-
-
-func _on_input_tracker_perfect_loss() -> void:
-	
-	if features.get("perfect"):
-		$PerfectLoss.play()

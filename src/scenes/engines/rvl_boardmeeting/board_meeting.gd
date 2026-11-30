@@ -27,6 +27,7 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	var player_i = pigs.size() - 1
 	if abs(result) < 3:
 		
+		root.input_tracker.accurate_input.emit(result, cue.tick)
 		$Sounds/Chair.stop()
 		if cue.metadata:
 			$Sounds/StopAll.play()
@@ -34,6 +35,7 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 		
 		stop_pig(player_i, cue.metadata)
 	else:
+		
 		on_miss(cue)
 
 
@@ -41,7 +43,9 @@ func on_miss(cue) -> void:
 	
 	var player_i = pigs.size() - 1
 	
+	$Sounds/Cough1.play()
 	$Sounds/Chair.stop()
+	root.input_tracker.perfect_loss.emit()
 	
 	if spin_state[player_i] == false:
 		return
@@ -53,7 +57,6 @@ func on_miss(cue) -> void:
 	get_node("Sounds/Spin" + str(player_i)).stop()
 	
 	pigs[-1].play_animation(7, root.metronome.get_spb())
-	root.input_tracker.perfect_loss.emit()
 
 
 func _ready() -> void:
@@ -148,6 +151,30 @@ func c_all_stop_onbeat(current_tick: int) -> void:
 	root.input_tracker.cues.append(cue)
 
 
+func c_all_stop_offbeat(current_tick: int) -> void:
+	
+	
+	root.metronome.schedule_callable(current_tick + root.metronome.swing, $Sounds/One.play)
+	root.metronome.schedule_callable(current_tick + root.metronome.swing, func():
+		secretary.play_animation(1, root.metronome.get_spb())
+	)
+	
+	root.metronome.schedule_callable(current_tick + 48, $Sounds/Two.play)
+	root.metronome.schedule_callable(current_tick + 48 + root.metronome.swing, $Sounds/Three.play)
+	
+	var i = 0
+	for p in pigs:
+		root.metronome.schedule_callable(current_tick + 96 + root.metronome.swing, stop_pig, [i, true])
+		i += 1
+		if i == pigs.size() - 1:
+			break
+	
+	var cue = InputTracker.Cue.new(current_tick+96 + root.metronome.swing, on_input, on_miss, self)
+	cue.label = "Allstop"
+	cue.metadata = true
+	root.input_tracker.cues.append(cue)
+
+
 func engine_process() -> void:
 	
 	for p in pigs:
@@ -177,6 +204,11 @@ func engine_handle_inputs() -> void:
 		var responses = root.input_tracker.process_button("a", self)
 		
 		if responses.is_empty():
+			$Sounds/Cough0.play()
 			pigs[-1].play_animation(7, root.metronome.get_spb())
+			
+			# Dizzy face
+			pigs[-1].get_node("HeadPivot/Head").play_animation(10, root.metronome.get_spb() * 2.0)
+			
 			root.input_tracker.perfect_loss.emit()
 			print("Unnecessary stop.")

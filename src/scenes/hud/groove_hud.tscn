@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://ifms4isiw5d7"]
+
+[ext_resource type="PackedScene" uid="uid://bmh6vdxlwvnc4" path="res://src/scenes/hud/base_hud.tscn" id="1_0laop"]
+[ext_resource type="Script" uid="uid://cflou317ulpml" path="res://src/scenes/hud/groove_hud.gd" id="2_7owla"]
+[ext_resource type="AudioStream" uid="uid://buxn24dfgdtp2" path="res://assets/audio/common/groove/common_perfect_start.cwv.wav" id="3_3qphx"]
+[ext_resource type="AudioStream" uid="uid://chvnjo7b7k66i" path="res://assets/audio/common/groove/common_perfect_fail.cwv.wav" id="4_fua51"]
+[ext_resource type="AudioStream" uid="uid://rfmah8aonvva" path="res://assets/audio/common/groove/common_perfect_finish.cwv.wav" id="5_fua51"]
+
+[node name="GrooveHUD" unique_id=739301091 instance=ExtResource("1_0laop")]
+script = ExtResource("2_7owla")
+
+[node name="PerfectStart" type="AudioStreamPlayer" parent="." index="0" unique_id=981188459]
+stream = ExtResource("3_3qphx")
+bus = &"SFX"
+
+[node name="PerfectFail" type="AudioStreamPlayer" parent="." index="1" unique_id=1100761777]
+stream = ExtResource("4_fua51")
+bus = &"SFX"
+
+[node name="PerfectEnd" type="AudioStreamPlayer" parent="." index="2" unique_id=606893593]
+stream = ExtResource("5_fua51")
+bus = &"SFX"
+
+[node name="Label" type="Label" parent="Viewport" parent_id_path=PackedInt32Array(376582464) index="0" unique_id=22007469]
+visible = false
+offset_left = 12.0
+offset_top = 11.0
+offset_right = 78.0
+offset_bottom = 34.0
+text = "(perfect)"
