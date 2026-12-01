@@ -95,7 +95,7 @@ func c_purple_cloud(tick: int, strikes: int = 1) -> void:
 		root.metronome.schedule_callable(root.metronome.get_tick_swung(tick), $Sounds/Purple0.play)
 		tick += 24
 		
-		var cue = InputTracker.Cue.new(tick, lightning_response, lightning_miss, self)
+		var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick), lightning_response, lightning_miss, self)
 		root.input_tracker.cues.append(cue)
 		root.metronome.schedule_callable(
 			root.metronome.get_tick_swung(tick), 

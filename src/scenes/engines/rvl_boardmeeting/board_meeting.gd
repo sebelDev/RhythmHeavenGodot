@@ -65,6 +65,7 @@ func _ready() -> void:
 		if auto_beat: beat_animation()
 	)
 	
+	_next_step = root.metronome.tick
 	var i = 0
 	for p in pigs:
 		spin_state[i] = false

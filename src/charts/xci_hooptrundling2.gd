@@ -58,3 +58,23 @@ func run(engine: GameEngine = null) -> void:
 	await rest_until_b(79)
 	engine.c_spawn_hoop(current_tick, [false, true, true, true])
 	await rest_until_b(84)
+	engine.c_spawn_hoop(current_tick)
+	await rest_until_b(88)
+	engine.c_spawn_hoop(current_tick)
+	await rest_until_b(92)
+	engine.c_spawn_hoop(current_tick, [false, false, false, false])
+	await rest_until_b(95)
+	
+	# ...
+	engine.c_spawn_hoop(current_tick, [true, true, false, false])
+	await rest_until_b(97)
+	engine.c_spawn_hoop(current_tick, [false, false, false, false])
+	await rest_until_b(101)
+	engine.c_spawn_hoop(current_tick)
+	
+	# There was stuff in between here but i dont remember
+	await rest_until_b(108)
+	
+	engine.c_spawn_hoop(current_tick)
+	
+	await rest_until_b(115)

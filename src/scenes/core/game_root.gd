@@ -53,16 +53,15 @@ func setup() -> void:
 	$Debug.text = "Features: " + str(game_meta.features)
 	
 	features.set("perfect", true)
-	going_for_perfect = features.get("perfect") == true
 	
 	hud = game_meta.hud.instantiate() as BaseHUD
 	hud.z_index = 10
 	add_child(hud)
 	
 	input_tracker.perfect_loss.connect(func():
-		if going_for_perfect:
+		if self.going_for_perfect:
 			hud.on_perfect_loss()
-			going_for_perfect = false
+			self.going_for_perfect = false
 	)
 	input_tracker.accurate_input.connect(hud.on_accurate_input)
 	
@@ -98,8 +97,25 @@ func start() -> void:
 	metronome.wavmark = game_meta.wavmark
 	metronome.process_mode = Node.PROCESS_MODE_INHERIT
 	
-	if going_for_perfect:
-		hud.start_perfect()
+	if features.get("perfect") == true:
+		
+		var end_tick: int = game_meta.perfect_end_tick
+		
+		if end_tick < 0:
+			var end_beat = (game_meta.wavmark.song.get_length() / metronome.get_spb()) - 2
+			end_tick = end_beat * 48.0
+		
+		metronome.schedule_callable(game_meta.perfect_start_tick, func():
+			hud.start_perfect()
+			going_for_perfect = true
+		)
+		metronome.schedule_callable(end_tick, func():
+			
+			if self.going_for_perfect:
+				hud.end_perfect()
+				going_for_perfect = false
+			
+		)
 	
 	chart.setup()
 	

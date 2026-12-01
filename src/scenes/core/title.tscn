@@ -207,6 +207,7 @@ description = "Oops"
 wavmark = SubResource("Resource_wpg3o")
 hud = ExtResource("61_8aiwy")
 chart = ExtResource("23_45pap")
+perfect_start_tick = 480
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_wffdh"]
@@ -467,6 +468,7 @@ wavmark = SubResource("Resource_3vuhf")
 hud = ExtResource("61_8aiwy")
 chart = ExtResource("52_m0wja")
 beats_before_song = 8.0
+perfect_start_tick = 192
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [sub_resource type="Resource" id="Resource_7ifmg"]
@@ -601,14 +603,14 @@ metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 script = ExtResource("1_bvl2j")
 
 [node name="Icon" type="Sprite2D" parent="." unique_id=1601718922]
-position = Vector2(1639, 500)
+position = Vector2(1682, 523)
 texture = ExtResource("2_maf35")
 
 [node name="Label2" type="Label" parent="." unique_id=1065087431]
-offset_left = 1545.0
-offset_top = 739.0
-offset_right = 1726.0
-offset_bottom = 770.0
+offset_left = 1588.0
+offset_top = 762.0
+offset_right = 1769.0
+offset_bottom = 793.0
 theme = ExtResource("2_mu1ci")
 text = "this is tibby"
 
