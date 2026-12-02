@@ -77,6 +77,8 @@ func run(engine: GameEngine = null) -> void:
 	await rest_until_b(239)
 	
 	engine.c_triple_sweep(current_tick)
+	await rest_until_b(244-2)
+	engine.c_spin(current_tick)
 	
 	await rest_until_b(248)
 	engine.c_stop_sweeping(current_tick)
