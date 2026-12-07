@@ -1,0 +1,184 @@
+[gd_scene format=3 uid="uid://tctt52syr0wf"]
+
+[ext_resource type="PackedScene" uid="uid://dw15noxr2gnps" path="res://src/scenes/engines/game_engine.tscn" id="1_etcv1"]
+[ext_resource type="AudioStream" uid="uid://dm0mudvbcoso" path="res://assets/audio/sfx/rvl_builttoscale/left.ogg" id="2_333dr"]
+[ext_resource type="PackedScene" uid="uid://dcs60jlb60to6" path="res://src/scenes/cellanim/bxcad_renderer.tscn" id="2_tg30p"]
+[ext_resource type="Script" uid="uid://d03vinlxor4nq" path="res://src/scenes/engines/rvl_builttoscale/built_to_scale_type_00.gd" id="2_x1ahl"]
+[ext_resource type="Resource" uid="uid://d2hxmq10hebjt" path="res://assets/sprites/games/rvl_builttoscale/assembly_bg.tres" id="3_6xuo5"]
+[ext_resource type="AudioStream" uid="uid://bo0dql83l54ph" path="res://assets/audio/sfx/rvl_builttoscale/middleLeft.ogg" id="3_x1ahl"]
+[ext_resource type="Resource" uid="uid://b8p2phet1gm1b" path="res://assets/sprites/games/rvl_builttoscale/assembly_com.tres" id="4_2p7dd"]
+[ext_resource type="Texture2D" uid="uid://5nslg3rrg1eg" path="res://assets/sprites/games/rvl_builttoscale/Screenshot_Wii_Built_to_Scale.png" id="4_6xuo5"]
+[ext_resource type="Resource" uid="uid://b7t6308k8k6p" path="res://assets/sprites/games/rvl_builttoscale/assembly.tres" id="4_280um"]
+[ext_resource type="AudioStream" uid="uid://bc5ldmcfhculn" path="res://assets/audio/sfx/rvl_builttoscale/middleRight.ogg" id="4_gwia7"]
+[ext_resource type="PackedScene" uid="uid://cttbmd0673r03" path="res://src/scenes/cellanim/unk_attach.tscn" id="5_bp6eb"]
+[ext_resource type="AudioStream" uid="uid://cdcqrb47tecbr" path="res://assets/audio/sfx/rvl_builttoscale/right.ogg" id="5_p2xgr"]
+[ext_resource type="AudioStream" uid="uid://dspeqc4y3rm5p" path="res://assets/audio/sfx/rvl_builttoscale/playerRetract.ogg" id="6_81on0"]
+[ext_resource type="AudioStream" uid="uid://by4eip5vsvnj8" path="res://assets/audio/sfx/rvl_builttoscale/prepare.ogg" id="7_38sn2"]
+[ext_resource type="Resource" uid="uid://dc2fqba011hv7" path="res://assets/sprites/games/rvl_builttoscale/assembly_parts.tres" id="7_mtkl4"]
+[ext_resource type="AudioStream" uid="uid://bcyktv8gctkry" path="res://assets/audio/sfx/rvl_builttoscale/shoot.ogg" id="8_nqies"]
+[ext_resource type="AudioStream" uid="uid://b8p518pjbtl4s" path="res://assets/audio/common/boing.wav" id="10_gwia7"]
+
+[sub_resource type="Curve2D" id="Curve2D_mtkl4"]
+_data = {
+"points": PackedVector2Array(-69.03227, 241.17535, 69.03227, -241.17535, 0, 0, 0, 0, 0, 0, 144, -49)
+}
+point_count = 2
+
+[node name="BuiltToScale" unique_id=630922295 instance=ExtResource("1_etcv1")]
+script = ExtResource("2_x1ahl")
+screen_size = Vector2(834, 456)
+
+[node name="Sounds" type="Node" parent="." index="1" unique_id=1218469583]
+
+[node name="Bounce0" type="AudioStreamPlayer" parent="Sounds" index="0" unique_id=265930419]
+stream = ExtResource("2_333dr")
+bus = &"Game0"
+
+[node name="Bounce1" type="AudioStreamPlayer" parent="Sounds" index="1" unique_id=946069262]
+stream = ExtResource("3_x1ahl")
+bus = &"Game0"
+
+[node name="Bounce2" type="AudioStreamPlayer" parent="Sounds" index="2" unique_id=737332121]
+stream = ExtResource("4_gwia7")
+bus = &"Game0"
+
+[node name="Bounce3" type="AudioStreamPlayer" parent="Sounds" index="3" unique_id=866741668]
+stream = ExtResource("5_p2xgr")
+bus = &"Game0"
+
+[node name="PlayerRetract" type="AudioStreamPlayer" parent="Sounds" index="4" unique_id=1243348556]
+stream = ExtResource("6_81on0")
+bus = &"Game0"
+
+[node name="Prepare" type="AudioStreamPlayer" parent="Sounds" index="5" unique_id=1784070403]
+stream = ExtResource("7_38sn2")
+bus = &"Game0"
+
+[node name="Shoot" type="AudioStreamPlayer" parent="Sounds" index="6" unique_id=1450059294]
+stream = ExtResource("8_nqies")
+bus = &"Game0"
+
+[node name="BounceSlip" type="AudioStreamPlayer" parent="Sounds" index="7" unique_id=762857886]
+stream = ExtResource("10_gwia7")
+bus = &"Game0"
+
+[node name="Visuals" type="Node2D" parent="." index="2" unique_id=1546646193]
+
+[node name="FarPlatform" parent="Visuals" index="0" unique_id=990862348 instance=ExtResource("2_tg30p")]
+z_index = -2
+position = Vector2(-97, -284)
+bxcad = ExtResource("3_6xuo5")
+render_mode = 1
+
+[node name="Platform" parent="Visuals" index="1" unique_id=1553359997 instance=ExtResource("2_tg30p")]
+z_index = -2
+position = Vector2(-95, -284)
+bxcad = ExtResource("3_6xuo5")
+index = 1
+render_mode = 1
+
+[node name="NearPlatform" parent="Visuals" index="2" unique_id=853078462 instance=ExtResource("2_tg30p")]
+z_index = 2
+position = Vector2(-141, -268)
+bxcad = ExtResource("3_6xuo5")
+index = 2
+render_mode = 1
+
+[node name="Spring0" parent="Visuals" index="3" unique_id=1593243156 instance=ExtResource("2_tg30p")]
+position = Vector2(-319, -127)
+bxcad = ExtResource("4_2p7dd")
+index = 5
+render_mode = 1
+
+[node name="UnkAttach" parent="Visuals/Spring0" index="0" unique_id=94454230 node_paths=PackedStringArray("renderer") instance=ExtResource("5_bp6eb")]
+show_behind_parent = true
+position = Vector2(532, 533)
+renderer = NodePath("..")
+offset_position = Vector2(24, 25)
+
+[node name="Box" parent="Visuals/Spring0/UnkAttach" index="0" unique_id=584828321 instance=ExtResource("2_tg30p")]
+position = Vector2(-532, -534)
+bxcad = ExtResource("4_2p7dd")
+render_mode = 1
+
+[node name="Spring1" parent="Visuals" index="4" unique_id=334004434 instance=ExtResource("2_tg30p")]
+position = Vector2(-175, -175)
+bxcad = ExtResource("4_2p7dd")
+index = 5
+render_mode = 1
+
+[node name="UnkAttach" parent="Visuals/Spring1" index="0" unique_id=1846924433 node_paths=PackedStringArray("renderer") instance=ExtResource("5_bp6eb")]
+show_behind_parent = true
+position = Vector2(532, 533)
+renderer = NodePath("..")
+offset_position = Vector2(24, 25)
+
+[node name="Box" parent="Visuals/Spring1/UnkAttach" index="0" unique_id=1253821682 instance=ExtResource("2_tg30p")]
+position = Vector2(-532, -534)
+bxcad = ExtResource("4_2p7dd")
+render_mode = 1
+
+[node name="Spring2" parent="Visuals" index="5" unique_id=117436525 instance=ExtResource("2_tg30p")]
+position = Vector2(-31, -224)
+bxcad = ExtResource("4_280um")
+index = 5
+render_mode = 1
+
+[node name="UnkAttach" parent="Visuals/Spring2" index="0" unique_id=477932411 node_paths=PackedStringArray("renderer") instance=ExtResource("5_bp6eb")]
+show_behind_parent = true
+position = Vector2(532, 533)
+renderer = NodePath("..")
+offset_position = Vector2(24, 25)
+
+[node name="Box" parent="Visuals/Spring2/UnkAttach" index="0" unique_id=1258568327 instance=ExtResource("2_tg30p")]
+position = Vector2(-531, -533)
+bxcad = ExtResource("4_280um")
+render_mode = 1
+
+[node name="Spring3" parent="Visuals" index="6" unique_id=990376692 instance=ExtResource("2_tg30p")]
+position = Vector2(113, -272)
+bxcad = ExtResource("4_2p7dd")
+index = 5
+render_mode = 1
+
+[node name="UnkAttach" parent="Visuals/Spring3" index="0" unique_id=1942356421 node_paths=PackedStringArray("renderer") instance=ExtResource("5_bp6eb")]
+show_behind_parent = true
+position = Vector2(532, 533)
+renderer = NodePath("..")
+offset_position = Vector2(24, 25)
+
+[node name="Box" parent="Visuals/Spring3/UnkAttach" index="0" unique_id=2085187720 instance=ExtResource("2_tg30p")]
+position = Vector2(-532, -534)
+bxcad = ExtResource("4_2p7dd")
+render_mode = 1
+
+[node name="RodTemplate" type="PathFollow2D" parent="Visuals" index="7" unique_id=1472757823]
+visible = false
+position = Vector2(192, 363)
+rotates = false
+cubic_interp = false
+loop = false
+
+[node name="Sprite" parent="Visuals/RodTemplate" index="0" unique_id=1501634426 instance=ExtResource("2_tg30p")]
+position = Vector2(-512, -516)
+bxcad = ExtResource("7_mtkl4")
+frame = 32.0
+render_mode = 1
+
+[node name="Path0" type="Path2D" parent="Visuals" index="8" unique_id=142830621]
+position = Vector2(192, 363)
+curve = SubResource("Curve2D_mtkl4")
+
+[node name="Path1" type="Path2D" parent="Visuals" index="9" unique_id=244166138]
+position = Vector2(336, 314)
+curve = SubResource("Curve2D_mtkl4")
+
+[node name="Path2" type="Path2D" parent="Visuals" index="10" unique_id=697653017]
+position = Vector2(480, 265)
+curve = SubResource("Curve2D_mtkl4")
+
+[node name="ScreenshotWiiBuiltToScale" type="Sprite2D" parent="." index="3" unique_id=2096968397]
+visible = false
+modulate = Color(1, 1, 1, 0.3529412)
+texture = ExtResource("4_6xuo5")
+centered = false

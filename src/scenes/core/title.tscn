@@ -83,6 +83,7 @@
 [ext_resource type="Script" uid="uid://d0im2cqxm2f5r" path="res://src/charts/xci_backupspotlight2.gd" id="70_017pf"]
 [ext_resource type="AudioStream" uid="uid://cdqktyqrip2nb" path="res://assets/audio/bgm/xci_backupspotlight2.wav" id="71_qud7j"]
 [ext_resource type="PackedScene" uid="uid://ifms4isiw5d7" path="res://src/scenes/hud/groove_hud.tscn" id="76_mvauw"]
+[ext_resource type="Script" uid="uid://fmhj6no08wsb" path="res://src/charts/rvl_builttoscale.gd" id="84_ormt5"]
 
 [sub_resource type="Resource" id="Resource_1hafq"]
 script = ExtResource("10_8x5ib")
@@ -599,6 +600,26 @@ hud = ExtResource("76_mvauw")
 chart = ExtResource("69_13awp")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
+[sub_resource type="Resource" id="Resource_3r4je"]
+script = ExtResource("10_8x5ib")
+bpm = 118.0
+metadata/_custom_type_script = "uid://xo0bmgan8njw"
+
+[sub_resource type="Resource" id="Resource_p47bp"]
+script = ExtResource("8_y1gsc")
+song = ExtResource("54_4h10g")
+tempo_changes = Array[ExtResource("10_8x5ib")]([SubResource("Resource_3r4je")])
+metadata/_custom_type_script = "uid://byxk0t1djlfqn"
+
+[sub_resource type="Resource" id="Resource_x1ahl"]
+script = ExtResource("7_paxtu")
+name = "Built to Scale"
+id = "rvl_builttoscale"
+wavmark = SubResource("Resource_p47bp")
+hud = ExtResource("61_8aiwy")
+chart = ExtResource("84_ormt5")
+metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
+
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
 script = ExtResource("1_bvl2j")
 
@@ -876,6 +897,13 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_fh4qm")
+
+[node name="BuiltToScaleWii" parent="ScrollContainer/VBoxContainer" unique_id=211332360 instance=ExtResource("2_5lblj")]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme = ExtResource("2_mu1ci")
+game = SubResource("Resource_x1ahl")
 
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
 [connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

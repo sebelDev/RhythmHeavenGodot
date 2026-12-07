@@ -8,9 +8,10 @@ func _ready() -> void:
 	'''
 	var b = BreadFactory.new()
 	var list = [
-		"res://assets/sprites/games/rvl_boardmeeting/rotation.brcad",
-		"res://assets/sprites/games/rvl_boardmeeting/rotation_bg.brcad",
-		"res://assets/sprites/games/rvl_boardmeeting/secretary_00.brcad",
+		"res://assets/sprites/games/rvl_builttoscale/assembly.brcad",
+		"res://assets/sprites/games/rvl_builttoscale/assembly_bg.brcad",
+		"res://assets/sprites/games/rvl_builttoscale/assembly_com.brcad",
+		"res://assets/sprites/games/rvl_builttoscale/assembly_parts.brcad",
 	]
 	
 	for x in list:
