@@ -93,7 +93,7 @@ func beat_animation() -> void:
 		his_crush.play_animation(5, 0.3)
 
 
-## Soccer ball cue. Sound effect is one beat after the given tick, and the input is 2 beats after.
+## Soccer ball cue. Sound effect is one interval after the given tick, and the input is 2 interval after.
 ## For remix purposes tick can be set earlier
 func c_soccerball(tick: int, interval: int = 48) -> int:
 	
@@ -111,7 +111,7 @@ func c_soccerball(tick: int, interval: int = 48) -> int:
 	return cue.tick
 
 
-## Basketball cue. Sound effect is one beat after the given beat, and the input is 2 beats after.
+## Basketball cue. Sound effect is one interval after the given beat, and the input is 2 intervals after.
 ## This one does NOT support swing and is timed with hardcoded values
 func c_basketball(tick: int, interval: int = 48) -> int:
 	

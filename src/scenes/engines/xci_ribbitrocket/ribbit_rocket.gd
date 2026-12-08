@@ -56,7 +56,8 @@ func c_spawn_frog(tick: int, starting_pad: int = 0) -> void:
 		root.metronome.schedule_callable(tick + 144, $Sounds/KaeruSign01_fj.play)
 
 
-## Spawns a tadpole. Automatically places itself 24 swung ticks after [param tick].
+## Spawns a tadpole. Automatically places itself 24 swung ticks after [param tick].[br]
+## Input is 4 beats and 24 swung ticks after [param tick].
 func c_spawn_tadpole(tick: int, starting_pad: int = 0) -> void:
 	
 	var cue = InputTracker.Cue.new(root.metronome.get_tick_swung(tick + 192+24), on_input, on_miss, self)

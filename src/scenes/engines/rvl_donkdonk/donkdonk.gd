@@ -2,8 +2,9 @@ class_name RvlDonkDonk extends GameEngine
 
 var next_step: int = -1
 var switch_step: int = -1
+var stop_step: int = -1
 
-## -1 means none. 0 means donk donk. 1 means deet deet dah.
+## -1 means none. 0 means donk donk. 1 means deet deet dah. 10 means stopping.
 var rhythm: int = -1
 
 func on_input(cue: InputTracker.Cue, result: int) -> void:
@@ -22,6 +23,9 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 	$Visuals/TheseGuys/Pivot/Body1.play_animation(4, root.metronome.get_spb() * 1.2)
 	
 	if abs(result) < 3:
+		
+		if cue.metadata.get("rhythm") == 10:
+			$Sounds/Blastoff.play()
 		
 		root.input_tracker.accurate_input.emit(result, cue.tick)
 		
@@ -90,6 +94,8 @@ func create_input(tick: int, input_rhythm: int, sound: AudioStreamPlayer = null)
 
 func single_step() -> void:
 	
+	var stopping = next_step == stop_step
+	
 	next_step += 96
 	
 	var sound_0
@@ -97,7 +103,7 @@ func single_step() -> void:
 	var sound_2
 	
 	var switching = next_step == switch_step
-	if not switching:
+	if not (switching or stopping):
 		if rhythm == 0:
 			sound_0 = $Sounds/DonkDonk1
 			sound_1 = $Sounds/DonkDonk2
@@ -106,7 +112,17 @@ func single_step() -> void:
 			sound_1 = $Sounds/DeetDeetDuh2
 			sound_2 = $Sounds/DeetDeetDuh3
 	
+	if stopping:
+		rhythm = 10
+	
 	create_input(next_step, rhythm, sound_0)
+	
+	if stopping:
+		next_step = -1
+		stop_step = -1
+		switch_step = -1
+		return
+	
 	create_input(next_step+32, rhythm, sound_1)
 	
 	if rhythm == 1:

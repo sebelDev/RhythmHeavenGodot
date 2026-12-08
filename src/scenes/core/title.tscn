@@ -27,7 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://cf2l67oxa2mg7" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting2.png" id="18_0mil5"]
 [ext_resource type="Script" uid="uid://cm2r6nhovto17" path="res://src/charts/xci_lightningbolting2.gd" id="18_55ucn"]
 [ext_resource type="AudioStream" uid="uid://bx8mx2mc1c3e" path="res://assets/audio/bgm/xci_lightningbolting2.wav" id="19_3u05n"]
-[ext_resource type="Script" uid="uid://rsjlnvpghky7" path="res://src/charts/ntr_remix6.gd" id="23_45pap"]
+[ext_resource type="Script" uid="uid://rsjlnvpghky7" path="res://src/charts/rvl_remix6.gd" id="23_45pap"]
 [ext_resource type="AudioStream" uid="uid://bwxtm25ft1faa" path="res://assets/audio/bgm/rvl_remix6.wav" id="23_mi8x1"]
 [ext_resource type="AudioStream" uid="uid://bxdn0cea6e2pb" path="res://assets/audio/practice/fever/TAP.wav" id="25_sfeex"]
 [ext_resource type="Script" uid="uid://dvm1atu1ufket" path="res://src/charts/rvl_taptest.gd" id="25_wpg3o"]
@@ -267,7 +267,7 @@ metadata/_custom_type_script = "uid://byxk0t1djlfqn"
 [sub_resource type="Resource" id="Resource_w2qet"]
 script = ExtResource("7_paxtu")
 icon = ExtResource("35_k17vf")
-name = "Germ Aerobics 2"
+name = "Germ Aerobics 2 but with the slow cue"
 description = "Nothing like some group exercise to motivate germs! Dark, spooky forests are good for motivation too...right? "
 id = "xci_germaerobics2"
 wavmark = SubResource("Resource_uet6c")

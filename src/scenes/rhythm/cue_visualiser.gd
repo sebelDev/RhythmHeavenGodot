@@ -27,12 +27,25 @@ func _process(delta: float) -> void:
 	queue_redraw()
 
 
+func get_x_at_beat(beat: float, beat_width: float) -> float:
+	
+	var x: float = (beat*beat_width) - (metronome.beat * beat_width) + x_offset
+	
+	return x
+
+
+func get_x_at_tick(tick: int, beat_width: float) -> float:
+	
+	return get_x_at_beat(float(tick) / 48.0, beat_width)
+
+
 func _draw() -> void:
 	
 	draw_rect(Rect2(x_offset - 1, 0, 2, size.y), Color.WHITE)
 	
 	var beat_width = size.x / beats_visible
 	for i in beats_visible + 1:
+		
 		var x = (i * beat_width) - (fmod(metronome.beat, 1) * beat_width) + x_offset - 6.0
 		
 		if x < 0.0 or x > size.x:
@@ -45,7 +58,7 @@ func _draw() -> void:
 	
 	# Draw callables as triangles
 	for tick in metronome.schedule:
-		var x = (float(tick)/48.0*beat_width) - (metronome.beat * beat_width) + x_offset
+		var x = get_x_at_tick(tick, beat_width)
 		if x < 0.0 or x > size.x:
 			continue
 		
@@ -61,7 +74,7 @@ func _draw() -> void:
 	# Draw cues as dots
 	for cue in input_tracker.cues:
 		var radius = 15.0
-		var x = (float(cue.tick)/48.0*beat_width) - (metronome.beat * beat_width) + x_offset
+		var x = get_x_at_tick(cue.tick, beat_width)
 		
 		var colour: Color = Color.WHITE
 		
@@ -77,3 +90,7 @@ func _draw() -> void:
 		
 		draw_circle(Vector2(x - (radius/2.0), (size.y/2.0) - (radius/2.0)), radius, colour)
 		draw_string(font, Vector2(x - (radius/2.0) - 2.0, 0.0 + size.y/2.0), str(cue.actions.get(0)), HORIZONTAL_ALIGNMENT_LEFT, -1, 20, Color(0, 0, 0))
+	
+	# Draw skill star
+	if input_tracker.is_collecting_skillstar:
+		draw_string(font, Vector2(get_x_at_tick(input_tracker.skillstar_end, beat_width), -12.0), "Skill Star", HORIZONTAL_ALIGNMENT_CENTER, -1, 16, Color.BLACK)

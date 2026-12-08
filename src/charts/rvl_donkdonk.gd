@@ -38,3 +38,6 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_switch(current_tick)
 	await rest_b(4)
 	engine.c_switch(current_tick)
+	
+	await rest_b(8)
+	engine.stop_step = current_tick + 96

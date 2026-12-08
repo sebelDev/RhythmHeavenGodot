@@ -250,22 +250,28 @@ func get_valid_cues(action: String, engine: GameEngine = null, type: Cue.InputTy
 	return valid
 
 
-## Returns cues that were responded to.[br]
-## If [param engine] is not provided, games can respond to cues from other ones. Watch out.
+## Handles events that occur when a cue is responded to by the player depending on accuracy.[br]
+## If [param engine] is not provided, games can respond to cues from other ones. Watch out.[br]
+## Multiple cues one the same tick can be responded to, but others which technically meet the timing window while still being on different ticks will be ignored.[br]
 func process_button(action: String, engine: GameEngine = null, type: Cue.InputType = Cue.InputType.PRESS) -> Array[Cue]:
 	
 	if inputs_disabled:
 		return []
 	
 	var responses: Array[Cue]
+	var tick: int = -1
 	
 	for cue in get_valid_cues(action, engine, type):
+		
+		if tick != cue.tick and tick > -1:
+			continue
 		
 		var result = cue.get_result(metronome.tick, self)
 		
 		if result == GHOST_INPUT:
 			continue
 		
+		tick = cue.tick
 		cue.results.append(result)
 		cue.actions_left.erase(action)
 		
@@ -324,13 +330,13 @@ func remove_cues_at(tick: int, engine: GameEngine = null) -> Array[Cue]:
 	return removed
 
 
-## Sets up the skill star to be collected
-func set_skill_star(current_tick: int, at: int) -> void:
+## Sets up the skill star to be collected [param after] ticks after [param current_tick]
+func set_skill_star(current_tick: int, after: int) -> void:
 	
 	print("🌟")
 	is_collecting_skillstar = true
 	skillstar_start = current_tick
-	skillstar_end = current_tick + at
+	skillstar_end = current_tick + after
 
 
 func cancel_skill_star() -> void:
@@ -363,6 +369,7 @@ func _on_accurate_input(result: int, tick: int) -> void:
 		if result == 0:
 			$SkillStar.play()
 			is_skillstar_collected = true
+			is_collecting_skillstar = false
 			print("⭐ Skill star")
 		else:
 			# Do not cancel the skill star here because there may be 2 inputs on one tick and the other one can skill be aced.

@@ -58,7 +58,7 @@ func run(engine: GameEngine = null) -> void:
 	engine.c_purple_cloud(current_tick, 2)
 	await rest_b(3)
 	await rest(24)
-	root.input_tracker.set_skill_star(current_tick, 96)
+	root.input_tracker.set_skill_star(current_tick, 96+(root.metronome.swing-24))
 	engine.c_yellow_cloud(current_tick)
 	await rest_b(1)
 	engine.c_purple_cloud(current_tick)
