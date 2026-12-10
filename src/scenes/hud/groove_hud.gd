@@ -1,20 +1,23 @@
 extends BaseHUD
 
-@onready var plabel: Label = $Viewport/Label
+@onready var perfect_animator: AnimationPlayer = $Viewport/PerfectAnimator
 
 func start_perfect() -> void:
 	
-	plabel.visible = true
 	$PerfectStart.play()
+	
+	perfect_animator.play("start")
+	await perfect_animator.animation_finished
+	perfect_animator.play("loop")
 
 
 func on_perfect_loss() -> void:
 	
-	plabel.visible = false
+	perfect_animator.play("fail", -1, 3.0)
 	$PerfectFail.play()
 
 
 func end_perfect() -> void:
 	
-	plabel.visible = false
+	perfect_animator.play("start", -1, -1.0, true)
 	$PerfectEnd.play()

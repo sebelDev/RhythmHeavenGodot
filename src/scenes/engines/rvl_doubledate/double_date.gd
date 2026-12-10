@@ -122,7 +122,7 @@ func c_basketball(tick: int, interval: int = 48) -> int:
 	root.input_tracker.cues.append(cue)
 	
 	root.metronome.schedule_callable(tick + interval, $Sounds/Basketball0.play)
-	root.metronome.schedule_callable(tick + interval*(1.0 + 2.0/3.0), $Sounds/Basketball0.play)
+	root.metronome.schedule_callable(tick + interval*(1.0 + 0.75), $Sounds/Basketball0.play)
 	
 	return cue.tick
 

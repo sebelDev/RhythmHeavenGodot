@@ -21,6 +21,8 @@ func on_input(cue: InputTracker.Cue, result: int) -> void:
 			$Sounds/HopperCatched00.play()
 		
 	else:
+		
+		root.input_tracker.perfect_loss.emit()
 		if meta.get("insect") == InsectType.DRAGONFLY:
 			$Sounds/DragonflyTouched00.play()
 		if meta.get("insect") == InsectType.BUTTERFLY:
