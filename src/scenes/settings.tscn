@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://b8v6as1yoxtq0"]
+
+[ext_resource type="Script" uid="uid://d1y8qlxthiowk" path="res://src/scenes/settings.gd" id="1_5dqyl"]
+[ext_resource type="Theme" uid="uid://c4fbu6elt218j" path="res://src/main_theme.tres" id="1_26su3"]
+[ext_resource type="PackedScene" uid="uid://bq3hhhyq4f2wb" path="res://src/scenes/ui/ui_polish.tscn" id="1_fyow5"]
+
+[node name="Settings" type="CanvasLayer" unique_id=1330886304]
+process_mode = 3
+layer = 10
+script = ExtResource("1_5dqyl")
+
+[node name="UiPolish" parent="." unique_id=1134653357 node_paths=PackedStringArray("target") instance=ExtResource("1_fyow5")]
+target = NodePath("../Menu")
+
+[node name="Menu" type="ColorRect" parent="." unique_id=806613372]
+z_index = 10
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_26su3")
+color = Color(0, 0, 0, 0.70980394)
+
+[node name="MarginContainer" type="MarginContainer" parent="Menu" unique_id=1004609115]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Elements" type="VBoxContainer" parent="Menu/MarginContainer" unique_id=271463538]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+alignment = 1
+
+[node name="Controls" type="Label" parent="Menu/MarginContainer/Elements" unique_id=358711068]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "A - Left Click
+B - Right Click
+Directional Buttons - WASD/Arrow Keys"
+
+[node name="HSeparator" type="HSeparator" parent="Menu/MarginContainer/Elements" unique_id=353405733]
+custom_minimum_size = Vector2(0, 49.99)
+layout_mode = 2
+
+[node name="VolumeLabel" type="Label" parent="Menu/MarginContainer/Elements" unique_id=733683230]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Volume"
+
+[node name="VolumeSlider" type="HSlider" parent="Menu/MarginContainer/Elements" unique_id=2099272602]
+layout_mode = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("1_26su3")
+max_value = 2.0
+step = 0.2
+value = 1.0
+scrollable = false
+
+[node name="DoneButton" type="Button" parent="Menu/MarginContainer" unique_id=1971989968]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "Done"
+
+[connection signal="value_changed" from="Menu/MarginContainer/Elements/VolumeSlider" to="." method="_on_volume_slider_value_changed"]

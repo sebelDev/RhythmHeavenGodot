@@ -8,6 +8,8 @@ func polish_control(node: Node) -> void:
 		if node is Button:
 			node.focus_entered.connect($MenuCursor.play)
 			node.mouse_entered.connect($MenuCursor.play)
+		elif node is HSlider:
+			node.value_changed.connect($Click.play)
 	
 	for child in node.get_children():
 		

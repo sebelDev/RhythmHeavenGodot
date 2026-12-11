@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://0vyt2cgq5jb5"
 [autoload]
 
 Global="*uid://b4snmpkqafnr8"
+Settings="*uid://b8v6as1yoxtq0"
 
 [display]
 

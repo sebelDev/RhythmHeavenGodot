@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dw15noxr2gnps"]
 
 [ext_resource type="Script" uid="uid://b38rqnpq6ykwj" path="res://src/scenes/engines/game_engine.gd" id="1_44bfb"]
-[ext_resource type="PackedScene" uid="uid://dmia671nje2pb" path="res://src/scenes/controller.tscn" id="2_vhvql"]
+[ext_resource type="PackedScene" uid="uid://dmia671nje2pb" path="res://src/scenes/utils/controller.tscn" id="2_vhvql"]
 
 [node name="GameEngine" type="CanvasLayer" unique_id=630922295]
 follow_viewport_enabled = true

@@ -2,9 +2,9 @@ extends CanvasLayer
 
 func _ready() -> void:
 	
-	$HSlider.value = AudioServer.get_bus_volume_linear(0)
 	$ScrollContainer/VBoxContainer/DiscDog.grab_focus.call_deferred()
 	
+	@warning_ignore("standalone_expression")
 	'''
 	var b = BreadFactory.new()
 	var list = [
@@ -23,6 +23,6 @@ func _on_quit_pressed() -> void:
 	get_tree().quit()
 
 
-func _on_h_slider_value_changed(value: float) -> void:
-	AudioServer.set_bus_volume_linear(0, value)
-	$SoundTest.play()
+func _on_settings_pressed() -> void:
+	
+	Settings.show_menu()

@@ -8,7 +8,9 @@ func start_perfect() -> void:
 	
 	perfect_animator.play("start")
 	await perfect_animator.animation_finished
-	perfect_animator.play("loop")
+	
+	if $Viewport/PerfectHeart.visible:
+		perfect_animator.play("loop")
 
 
 func on_perfect_loss() -> void:

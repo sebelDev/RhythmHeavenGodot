@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://penbg65otmqp" path="res://src/scenes/core/title.gd" id="1_bvl2j"]
 [ext_resource type="PackedScene" uid="uid://cfywooa16m82y" path="res://src/scenes/core/game_button.tscn" id="2_5lblj"]
+[ext_resource type="AudioStream" uid="uid://b3l8bh84j8xqf" path="res://assets/audio/museum.mp3" id="2_d2enk"]
 [ext_resource type="Texture2D" uid="uid://cqkd1v1r2riol" path="res://icon.png" id="2_maf35"]
 [ext_resource type="Theme" uid="uid://c4fbu6elt218j" path="res://src/main_theme.tres" id="2_mu1ci"]
 [ext_resource type="Resource" uid="uid://iqdrm80wvjmt" path="res://src/data/games/discdog.tres" id="4_j8rlk"]
@@ -23,7 +24,6 @@
 [ext_resource type="Texture2D" uid="uid://c6qwajxvx0ovq" path="res://assets/sprites/menu/Rhythm_Heaven_Logo.svg.webp" id="16_acym7"]
 [ext_resource type="Texture2D" uid="uid://dbf0bxi4v82kt" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting.png" id="16_gsrs7"]
 [ext_resource type="AudioStream" uid="uid://b72comubxqjjc" path="res://assets/audio/bgm/xci_lightningbolting.wav" id="16_q0ysi"]
-[ext_resource type="AudioStream" uid="uid://cb7xttodpbb2j" path="res://assets/audio/common/groove/common_send_mes_00.cwv.wav" id="16_v5tjr"]
 [ext_resource type="Texture2D" uid="uid://cf2l67oxa2mg7" path="res://assets/sprites/menu/icons/icn_xci_lightningbolting2.png" id="18_0mil5"]
 [ext_resource type="Script" uid="uid://cm2r6nhovto17" path="res://src/charts/xci_lightningbolting2.gd" id="18_55ucn"]
 [ext_resource type="AudioStream" uid="uid://bx8mx2mc1c3e" path="res://assets/audio/bgm/xci_lightningbolting2.wav" id="19_3u05n"]
@@ -621,19 +621,42 @@ chart = ExtResource("84_ormt5")
 metadata/_custom_type_script = "uid://bcdt4tu8oaef2"
 
 [node name="Title" type="CanvasLayer" unique_id=1220300514]
+layer = -1
 script = ExtResource("1_bvl2j")
 
-[node name="Icon" type="Sprite2D" parent="." unique_id=1601718922]
+[node name="BGM" type="AudioStreamPlayer" parent="." unique_id=1835285830]
+stream = ExtResource("2_d2enk")
+volume_db = -8.0
+autoplay = true
+bus = &"Music"
+
+[node name="UiPolish" parent="." unique_id=1134653357 node_paths=PackedStringArray("target") instance=ExtResource("15_uxre0")]
+target = NodePath("..")
+
+[node name="Logo" type="Sprite2D" parent="." unique_id=238748980]
+position = Vector2(958.00006, 148)
+scale = Vector2(0.19020973, 0.19020979)
+texture = ExtResource("16_acym7")
+
+[node name="Tibby" type="Sprite2D" parent="." unique_id=1601718922]
 position = Vector2(1682, 523)
 texture = ExtResource("2_maf35")
 
-[node name="Label2" type="Label" parent="." unique_id=1065087431]
+[node name="Label" type="Label" parent="." unique_id=1065087431]
 offset_left = 1588.0
 offset_top = 762.0
 offset_right = 1769.0
 offset_bottom = 793.0
 theme = ExtResource("2_mu1ci")
 text = "this is tibby"
+
+[node name="Settings" type="Button" parent="." unique_id=2057204452]
+offset_left = 20.0
+offset_top = 872.0
+offset_right = 271.0
+offset_bottom = 953.0
+theme = ExtResource("2_mu1ci")
+text = "Settings"
 
 [node name="Quit" type="Button" parent="." unique_id=1595520503]
 offset_left = 20.0
@@ -643,49 +666,9 @@ offset_bottom = 1036.0
 theme = ExtResource("2_mu1ci")
 text = "Quit"
 
-[node name="UiPolish" parent="." unique_id=1134653357 node_paths=PackedStringArray("target") instance=ExtResource("15_uxre0")]
-target = NodePath("..")
-
-[node name="RhythmHeavenLogo_svg" type="Sprite2D" parent="." unique_id=238748980]
-position = Vector2(976.00006, 150)
-scale = Vector2(0.19020973, 0.19020979)
-texture = ExtResource("16_acym7")
-
-[node name="HSlider" type="HSlider" parent="." unique_id=1527416461]
-offset_left = 36.0
-offset_top = 99.0
-offset_right = 395.0
-offset_bottom = 115.0
-theme = ExtResource("2_mu1ci")
-max_value = 2.0
-step = 0.2
-value = 1.0
-scrollable = false
-
-[node name="Label" type="Label" parent="HSlider" unique_id=5753852]
-layout_mode = 0
-offset_left = 3.0
-offset_top = -46.0
-offset_right = 120.0
-offset_bottom = -15.0
-text = "Volume"
-
-[node name="Label2" type="Label" parent="HSlider" unique_id=1933939373]
-layout_mode = 0
-offset_left = -5.0
-offset_top = 52.0
-offset_right = 112.0
-offset_bottom = 83.0
-text = "(A) - Left Click
-(B) - Right Click
-Directional Buttons - WASD/Arrow Keys"
-
-[node name="SoundTest" type="AudioStreamPlayer" parent="." unique_id=1071090622]
-stream = ExtResource("16_v5tjr")
-
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=168417094]
 offset_left = 489.0
-offset_top = 324.0
+offset_top = 398.0
 offset_right = 1456.0
 offset_bottom = 1044.0
 
@@ -905,5 +888,5 @@ size_flags_vertical = 3
 theme = ExtResource("2_mu1ci")
 game = SubResource("Resource_x1ahl")
 
+[connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="Quit" to="." method="_on_quit_pressed"]
-[connection signal="value_changed" from="HSlider" to="." method="_on_h_slider_value_changed"]

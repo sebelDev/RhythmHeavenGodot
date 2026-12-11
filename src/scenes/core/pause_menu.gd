@@ -2,28 +2,43 @@ class_name PauseMenu extends CanvasLayer
 
 @export var can_pause := true
 
+#var _current_tween: Tween
+
+@onready var button_resume: Button = $Elements/Buttons/Resume
+@onready var button_title: Button = $Elements/Buttons/Resume
+
+@onready var cooldown: Timer = $Cooldown
+
 func pause() -> void:
 	
 	if not can_pause:
 		return
 	
+	if cooldown.time_left > 0.0:
+		return
+	
+	cooldown.start()
 	$PauseBegin.play()
 	
 	get_tree().paused = true
 	visible = true
-	$Buttons/Resume.grab_focus.call_deferred()
+	button_resume.grab_focus.call_deferred()
 
 
 func resume() -> void:
 	
+	if Settings.menu.visible:
+		return
+	
 	$PauseEnd.play()
+	cooldown.start()
 	
 	get_tree().paused = false
 	visible = false
-	$Buttons/Resume.release_focus()
+	button_resume.release_focus()
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	
 	if Input.is_action_just_pressed("pause"):
 		
@@ -37,7 +52,12 @@ func _on_title_pressed() -> void:
 	
 	$PauseToMenu.play()
 	
-	$Buttons/Resume.disabled = true
-	$Buttons/Title.disabled = true
+	button_resume.disabled = true
+	button_title.disabled = true
 	
 	Global.cut_to_title()
+
+
+func _on_settings_pressed() -> void:
+	
+	Settings.show_menu()
